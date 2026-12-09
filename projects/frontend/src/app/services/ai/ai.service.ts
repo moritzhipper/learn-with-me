@@ -41,7 +41,7 @@ import {
   providedIn: 'root'
 })
 export class AiService {
-  private readonly model: ChatModel = 'gpt-5.4'
+  private readonly model: ChatModel = 'gpt-6.1-terra'
   private readonly settingsStore = inject(SettingsStore)
 
   private oAi = computed(

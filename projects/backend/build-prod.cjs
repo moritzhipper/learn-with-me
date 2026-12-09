@@ -1,5 +1,4 @@
 const esbuild = require('esbuild')
-const esbuildPluginPino = require('esbuild-plugin-pino')
 const fs = require('fs')
 const path = require('path')
 
@@ -25,11 +24,10 @@ esbuild
     tsconfig: './projects/backend/tsconfig.prod.json',
 
     // Necessary for Node to handle __dirname and require() inside ESM files
-    // As we bundle pino as separate files, this is necessary
+    // Pino transports can't be bundled into one file, see pinojs/pino docs/bundling.md
     banner: {
       js: `import { createRequire } from 'module';const require = createRequire(import.meta.url);`
     },
-    plugins: [esbuildPluginPino()],
     external: []
   })
   .then(() => {

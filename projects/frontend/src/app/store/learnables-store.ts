@@ -1,4 +1,4 @@
-import { withStorageSync } from '@angular-architects/ngrx-toolkit'
+import { withStorageSync } from '@ngrx-toolkit/core'
 import { computed } from '@angular/core'
 import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals'
 import { withBankCrud } from './features/bank-crud'
