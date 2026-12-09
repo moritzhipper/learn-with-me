@@ -1,14 +1,14 @@
-<liz-swiper-page-layout lizAnimDelayWrapper applyClass="fly-in-x-wide">
+<liz-swiper-page-layout lizAnimDelayWrapper applyClass="fly-in-x">
   <div swiper-top>
     @switch (nav.activePage()) {
       @case (0) {
         <h1 #animItem>
           {{ sharedBank().name }}
         </h1>
-        <p #animItem>was shared with you!</p>
+        <p #animItem class="underline">was shared with you</p>
 
         <p #animItem>
-          Maybe thats a hint someone wants to use
+          Maybe its a hint that someone wants to use
 
           @for (card of randomLearnables(); track card.id) {
             @if ($index < $count - 2) {
@@ -31,18 +31,24 @@
         <p #animItem>
           <strong>{{ bank.collections.length }} collections </strong> and <br />
           <strong>{{ bank.learnables.length }} cards </strong> of <br />
-          <strong>{{ bank.language.learning }} words and phrases </strong> with <br />
-          {{ bank.language.speaking }}
+          <strong>{{ bank.language.learning }} </strong> words and phrases with <br />
+          <strong>
+            {{ bank.language.speaking }}
+          </strong>
           translations.
         </p>
 
-        <p #animItem>Open it to start practicing or just have a look at what it contains.</p>
+        <p #animItem>
+          Open it to have a look. If you feel extraordinary motivated, you can also start to
+          practice right now. (No pressure though)
+        </p>
       }
     }
   </div>
 
   <liz-onboarding-nav
     #nav
+    #animItem
     class="fly-in-x-wide"
     swiper-navigation
     [pageCount]="2"

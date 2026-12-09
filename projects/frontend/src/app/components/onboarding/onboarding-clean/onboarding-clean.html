@@ -1,4 +1,4 @@
-<liz-swiper-page-layout lizAnimDelayWrapper applyClass="fly-in-x-wide">
+<liz-swiper-page-layout lizAnimDelayWrapper applyClass="fly-in-x">
   <div swiper-top>
     @switch (nav.activePage()) {
       @case (0) {
@@ -14,18 +14,19 @@
         <p #animItem>
           When you use the translator,
           <strong> cards are created for every translation you make.</strong> Practice those to
-          build a vocabulary as close to your life as possible.
+          build a vocabulary that fits your everyday life.
         </p>
       }
       @case (2) {
         <h2 #animItem>It's also effective!</h2>
 
         <p #animItem>
-          Lingolizard remembers your confidence in each card and when you practiced it.
+          Lingolizard remembers which cards you get know better or worse and when you practiced
+          them.
         </p>
 
         <p #animItem>
-          Based on this, it suggests practice decks with
+          This way you can
           <strong> focus on cards you can improve on most </strong> or cards timed best for a
           <strong> spaced repetition </strong> run. This way you get the most out of the time spent
           learning.
@@ -34,9 +35,9 @@
       @case (3) {
         <h2 #animItem>Wanna try?</h2>
         <p #animItem>
-          Just add the
+          Add the
           <strong> language you speak </strong>
-          and the <strong> language you want to learn </strong>!
+          and the <strong> language you want to learn </strong> so you ar eready to go.
         </p>
         <form #animItem>
           <label>
@@ -58,6 +59,7 @@
     }
   </div>
   <liz-onboarding-nav
+    #animItem
     [labels]="['But how?', 'Is that it?', 'Wow!', 'Show me the stuff!']"
     swiper-navigation
     [pageCount]="4"

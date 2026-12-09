@@ -31,11 +31,26 @@ p {
     margin-bottom: var(--distance-0);
   }
 
+  &.underline {
+    font-size: var(--font-size-3);
+    line-height: var(--line-height-3);
+  }
+
   strong {
     color: var(--col-text);
   }
 }
 
+.fly-in-x {
+  animation: fly-in-x var(--duration-2) var(--soft-ease) backwards;
+}
+
+@keyframes fly-in-x {
+  from {
+    opacity: 0;
+    translate: -10px;
+  }
+}
 @include isPhone {
   h1 {
     margin-bottom: var(--distance-6);
