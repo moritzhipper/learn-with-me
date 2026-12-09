@@ -5,14 +5,14 @@
 
     <liz-practice-stats [guesses]="sum.guesses" class="pt-2 pb-5 text size-2" />
 
-    <p class="header size-3 bold pb-2">You got {{ sum.guessedRightPercent }}% right!</p>
-    <p class="header bold light">{{ subHeader[sum.rating] }}</p>
+    <p class="size-3 bold pb-6">You got {{ sum.guessedRightPercent }}% right!</p>
+    <p class="size-2 bold light">{{ subHeader[sum.rating] }}</p>
   </div>
   <div swiper-navigation>
     @if (sum.rating !== 'excellent') {
       <liz-info-card title="Improve this rating?" #animItem>
-        Put the {{ sum.guesses.unanswered + sum.guesses.wrong }} cards you didnt get right back on
-        the stack and continue.
+        Put the {{ sum.guesses.unanswered + sum.guesses.wrong }} cards you didnt get back on the
+        stack and continue.
       </liz-info-card>
     }
     @if (sum.rating === 'excellent') {
