@@ -20,12 +20,14 @@
     opacity: 0;
 
     button {
-      font-size: var(--font-size-3);
       opacity: var(--opacity-1);
 
       ng-icon {
+        font-size: var(--font-size-3);
+
         transition: rotate var(--duration-0) ease-out;
         rotate: 90deg;
+        display: block;
 
         &.rotated {
           rotate: -90deg;
@@ -77,9 +79,6 @@
     transition-property: height;
     font-style: italic;
     overflow: hidden;
-    .switch {
-      position: absolute;
-    }
 
     span {
       display: block;

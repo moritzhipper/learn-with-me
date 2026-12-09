@@ -1,4 +1,4 @@
-import { withStorageSync } from '@angular-architects/ngrx-toolkit'
+import { withStorageSync } from '@ngrx-toolkit/core'
 import { patchState, signalStore, withMethods, withState } from '@ngrx/signals'
 import { SettingsStoreType } from '../types/store-types'
 import { initialSettings } from './initial-states'

@@ -9,6 +9,7 @@ import {
   LearnableTypeEnumCategorizationSchema
 } from '@shared/schemas'
 import { LearnableBase, LearnableFromAI } from '@shared/types'
+import { zodTextFormat } from 'openai/helpers/zod'
 import {
   EasyInputMessage,
   ResponseInputMessageContentList,
@@ -29,7 +30,7 @@ import {
 import z from 'zod'
 import { SettingsStore } from '../../store/settings-store'
 import { LearnableCreationConfig, TranslateFastConfig } from '../../types/types'
-import { zodTextFormat } from '../../utils/genaral-utils'
+// import { zodTextFormat } from '../../utils/genaral-utils'
 import { mapPhrasesFromInputToChunks } from './ai-utils'
 import {
   getCategorizeCardPrompt,
@@ -41,7 +42,7 @@ import {
   providedIn: 'root'
 })
 export class AiService {
-  private readonly model: ChatModel = 'gpt-5.4'
+  private readonly model: ChatModel = 'gpt-6.1-terra'
   private readonly settingsStore = inject(SettingsStore)
 
   private oAi = computed(

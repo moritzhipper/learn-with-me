@@ -39,7 +39,7 @@ services:
       start_period: 10s
 
   db:
-    image: postgres:latest
+    image: postgres:17
     env_file: ./../../.env
     volumes:
       - pgdata:/var/lib/postgresql
