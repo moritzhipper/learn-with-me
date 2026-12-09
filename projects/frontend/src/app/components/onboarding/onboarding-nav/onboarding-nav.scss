@@ -1,0 +1,61 @@
+:host {
+  display: grid;
+  transition-property: grid-template-columns;
+  grid-template-columns: 0fr 2fr;
+
+  .back {
+    background-color: rgb(from var(--col-accent) r g b / var(--opacity-0));
+    overflow: hidden;
+    padding: 0;
+
+    &[disabled] {
+      opacity: 0;
+      color: transparent;
+    }
+  }
+
+  &:not(:has(.back[disabled])) {
+    grid-template-columns: 1fr 2fr;
+
+    .back {
+      margin-right: var(--distance-4);
+    }
+  }
+
+  .next {
+    display: grid;
+    place-items: center;
+    span {
+      grid-area: 1 / 1;
+    }
+  }
+}
+
+:host,
+.back,
+.next,
+.next span {
+  transition-duration: var(--duration-1);
+  transition-timing-function: var(--soft-ease);
+}
+
+.next {
+  transition-property: outline, background-color, opacity;
+  overflow: hidden;
+
+  span {
+    display: block;
+
+    transition-property: color, scale;
+
+    @starting-style {
+      scale: 0.9;
+      color: transparent;
+    }
+
+    &.leave {
+      scale: 0.9;
+      color: transparent;
+    }
+  }
+}

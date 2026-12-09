@@ -5,6 +5,7 @@ import {
   remixArrowRightLine,
   remixArrowUpCircleFill,
   remixBookMarkedFill,
+  remixCalendar2Fill,
   remixCalendarScheduleFill,
   remixCamera4Fill,
   remixCheckboxCircleFill,
@@ -38,6 +39,7 @@ import {
   remixSpeedFill,
   remixStarFill,
   remixStarLine,
+  remixSunFill,
   remixTranslate,
   remixUserFollowLine,
   remixUserVoiceLine,
@@ -59,6 +61,7 @@ export const infoIcon = remixInformationFill
 export const cardsPageIcon = remixPantoneFill
 export const settingsPageIcon = remixSettings3Fill
 export const translatePageIcon = remixTranslate
+export const onboardingIcon = remixSunFill
 
 // Practice
 export const imageExtractIcon = remixCamera4Fill
@@ -94,6 +97,7 @@ export const favoriteIcon = remixHeartsFill
 export const starRatingIcon = remixStarFill
 export const emptyStarRatingIcon = remixStarLine
 export const meteorRatingIcon = remixMeteorFill
+export const calendarIcon = remixCalendar2Fill
 
 // Interface
 export const magicIcon = remixMagicFill

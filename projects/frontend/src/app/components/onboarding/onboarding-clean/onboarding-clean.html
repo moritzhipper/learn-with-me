@@ -1,0 +1,67 @@
+<liz-swiper-page-layout lizAnimDelayWrapper applyClass="fly-in-x">
+  <div swiper-top>
+    @switch (nav.activePage()) {
+      @case (0) {
+        <p #animItem class="overline">This is</p>
+        <h1 #animItem>{{ config.appNameLong }}</h1>
+        <p #animItem class="underline">A simple helper for learning a new language.</p>
+      }
+      @case (1) {
+        <h2 #animItem>It's easy to use</h2>
+        <p #animItem>
+          Dive in directly with a pre-made bank from the community or create your own.
+        </p>
+        <p #animItem>
+          <strong> Cards are also created for every translation you make.</strong> Practice those to
+          build a vocabulary that fits your everyday life.
+        </p>
+      }
+      @case (2) {
+        <h2 #animItem>It's effective</h2>
+
+        <p #animItem>
+          Lingolizard knows which cards need more practice and the time you practiced.
+        </p>
+
+        <p #animItem>
+          This way you can
+          <strong> focus on cards you can improve on most </strong> or cards timed best for a
+          <strong> spaced repetition </strong> run. So you can get the most out of the time spend
+          learning.
+        </p>
+      }
+      @case (3) {
+        <h2 #animItem>Wanna try?</h2>
+        <p #animItem>
+          Add the
+          <strong> language you speak </strong>
+          and the <strong> language you want to learn </strong> so you ar eready to go.
+        </p>
+        <form #animItem>
+          <label>
+            <span>
+              <ng-icon [svg]="icons.speakLanguageIcon" />
+              Speaking
+            </span>
+            <input class="dark" type="text" [formField]="languageForm.speaking" />
+          </label>
+          <label>
+            <span>
+              <ng-icon [svg]="icons.learnLanguageIcon" />
+              Learning
+            </span>
+            <input class="dark" type="text" [formField]="languageForm.learning" />
+          </label>
+        </form>
+      }
+    }
+  </div>
+  <liz-onboarding-nav
+    [labels]="['But how?', 'Is that it?', 'Wow!', 'Show me the stuff!']"
+    swiper-navigation
+    [pageCount]="4"
+    (done)="goToDashboard()"
+    [disableNext]="nav.activePage() === 3 && languageForm().invalid()"
+    #nav
+  />
+</liz-swiper-page-layout>

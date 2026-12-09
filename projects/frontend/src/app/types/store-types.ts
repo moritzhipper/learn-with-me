@@ -6,7 +6,8 @@ import { CollectionUpdater } from '../store/features/collections-crud'
 export type SettingsStoreType = {
   apiKey: string
   tokensUsed: number
-  userID: string
+  userID: string | null
+  onboardingBankID: string | null
 }
 
 export type LearnablesStoreType = {

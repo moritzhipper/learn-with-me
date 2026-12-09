@@ -1,0 +1,69 @@
+@use '../../../style/mixins' as *;
+
+[swiper-top] {
+  min-height: 300px;
+  width: 900px;
+  max-width: 100%;
+  place-self: start;
+  display: flex;
+  place-self: stretch;
+  flex-direction: column;
+}
+
+h1 {
+  font-size: var(--font-size-5);
+  line-height: var(--line-height-5);
+}
+
+h2 {
+  font-size: var(--font-size-3);
+  line-height: var(--line-height-3);
+}
+
+p {
+  font-size: var(--font-size-2);
+  line-height: var(--line-height-2);
+  font-weight: var(--font-weight-bold);
+  color: var(--col-primary);
+  margin-bottom: var(--distance-5);
+
+  &.overline {
+    margin-bottom: var(--distance-0);
+  }
+
+  &.underline {
+    font-size: var(--font-size-3);
+    line-height: var(--line-height-3);
+  }
+
+  strong {
+    color: var(--col-text);
+  }
+}
+
+.fly-in-x {
+  animation: fly-in-x var(--duration-2) var(--soft-ease) backwards;
+}
+
+@keyframes fly-in-x {
+  from {
+    opacity: 0;
+    translate: -10px;
+  }
+}
+@include isPhone {
+  h1 {
+    margin-bottom: var(--distance-6);
+  }
+  h2 {
+    margin-bottom: var(--distance-7);
+  }
+}
+@include isDesktop {
+  h1 {
+    margin-bottom: var(--distance-5);
+  }
+  h2 {
+    margin-bottom: var(--distance-6);
+  }
+}

@@ -1,6 +1,5 @@
 import { DatePipe } from '@angular/common'
 import { Component, computed, inject } from '@angular/core'
-import { NgIcon } from '@ng-icons/core'
 import { PracticeSummary } from '@shared/types'
 import { completedTimelineIcon, statsIcon } from '../../../icon-registry'
 import { LearnablesStore } from '../../../store/learnables-store'
@@ -36,7 +35,6 @@ type RatingSummary = {
     PracticeTimeline,
     PageWrapper,
     InfoCard,
-    NgIcon,
     PracticeStats,
     PracticeRatingComp
   ],

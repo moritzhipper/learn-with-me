@@ -1,5 +1,7 @@
 <app-page-wrapper icon="dashboard" [icon]="bookIcon">
-  <app-page-header-comp title="Home" />
+  <app-page-header-comp [title]="bank().name">
+    <liz-language-match [languageConfig]="bank().language" />
+  </app-page-header-comp>
   @if (bankHasCards()) {
     <div class="sections">
       <section class="quick-links full-width-scroll">
@@ -13,14 +15,14 @@
         </div>
       </section>
       <section class="quick-actions">
-        <app-header-link label="My Collections" route="cards" />
-        <div class="caroussel-wrapper">
+        <app-header-link label="Collections" route="collections" />
+        <div class="caroussel-wrapper wide">
           <app-cards-quick-selector />
         </div>
       </section>
       <section class="quick-actions">
         <app-header-link label="Community Banks" route="community" />
-        <div class="caroussel-wrapper">
+        <div class="caroussel-wrapper wide">
           @if (sharedBanks.hasValue()) {
             @if (sharedBanks.value().length > 0) {
               @for (bank of sharedBanks.value(); track bank.id) {
@@ -54,10 +56,10 @@
   } @else {
     <liz-info-card title="Add cards to start learning" fullPage>
       <p>
-        Find a bank to learn in the community section, import cards from your translation history or
-        create your own.
+        Find a bank to practice in the community section, import cards from your translation history
+        or create your own.
       </p>
-      <div class="quick-links pt-4">
+      <div class="quick-links pt-5">
         <liz-quick-links [types]="['create', 'community', 'translate', 'generate']" />
       </div>
     </liz-info-card>

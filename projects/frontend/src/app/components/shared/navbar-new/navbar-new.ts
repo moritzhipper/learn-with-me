@@ -2,12 +2,14 @@ import { Component, computed, DOCUMENT, HostListener, inject, signal } from '@an
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop'
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router'
 import { NgIcon } from '@ng-icons/core'
+import { BankUser } from '@shared/types'
 import { config } from '../../../../config'
 import {
   dashboardPageIcon,
   infoIcon,
   languageSwapIcon,
   navigationMenuIcon,
+  onboardingIcon,
   practicePageIcon,
   settingsPageIcon,
   translatePageIcon
@@ -31,12 +33,15 @@ export class NavbarNew {
     navigationMenuIcon,
     practicePageIcon,
     settingsPageIcon,
-    translatePageIcon
+    translatePageIcon,
+    onboardingIcon
   }
-  private readonly DIM_ON_PAGES = ['practice', 'translate']
+  private readonly DIM_ON_PAGES = ['practice', 'translate', 'onboarding']
 
   protected readonly ls = inject(LearnablesStore)
-  protected readonly hasActivePractice = computed(() => !!this.ls.activeBank().practice.active)
+  protected activeBank = computed<BankUser | undefined>(() => this.ls.activeBank())
+  // protected readonly hasActivePractice = computed(() => !!this.ls.activeBank()?.practice?.active)
+  // protected readonly language = computed(() => this.ls.activeBank().language)
 
   @HostListener('mouseleave', [])
   protected onleave() {
@@ -50,7 +55,6 @@ export class NavbarNew {
 
   currentUrl = toSignal(this.currentUrl$)
 
-  protected readonly language = computed(() => this.ls.activeBank().language)
   readonly isOpen = signal(false)
   protected readonly isOnDimmablePage = signal(false)
 

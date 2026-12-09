@@ -12,41 +12,10 @@
   transform-origin: top left;
   position: relative;
 
-  .full-width-scroll {
-    display: flex;
-  }
-
   h1 {
     font-weight: var(--font-weight-bold);
-    word-break: keep-all;
-    white-space: nowrap;
-    line-height: var(--line-height-4);
-    font-size: var(--font-size-4);
   }
-  a {
-    display: flex;
-    align-items: center;
-    z-index: 2;
 
-    span,
-    .icon {
-      transition: translate var(--duration-1);
-    }
-
-    .icon {
-      rotate: -90deg;
-    }
-
-    &:hover,
-    &:focus-visible {
-      span {
-        translate: calc(-1 * var(--distance-1));
-      }
-      .icon {
-        translate: calc(-1 * var(--distance-2));
-      }
-    }
-  }
   .content {
     padding-top: var(--distance-2);
   }
@@ -57,6 +26,24 @@
     width: 100%;
     place-items: center;
     text-align: center;
+
+    h1 {
+      width: 100%;
+      hyphens: auto;
+
+      &.big {
+        line-height: var(--line-height-5);
+        font-size: var(--font-size-5);
+      }
+      &.medium {
+        line-height: var(--line-height-4);
+        font-size: var(--font-size-4);
+      }
+      &.small {
+        line-height: var(--line-height-3);
+        font-size: var(--font-size-3);
+      }
+    }
   }
 }
 
@@ -64,5 +51,10 @@
   :host {
     padding-left: var(--distance-7);
     white-space: nowrap;
+
+    h1 {
+      line-height: var(--line-height-5);
+      font-size: var(--font-size-5);
+    }
   }
 }

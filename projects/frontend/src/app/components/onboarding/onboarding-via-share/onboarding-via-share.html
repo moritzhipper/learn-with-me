@@ -1,0 +1,57 @@
+<liz-swiper-page-layout lizAnimDelayWrapper applyClass="fly-in-x">
+  <div swiper-top>
+    @switch (nav.activePage()) {
+      @case (0) {
+        <h1 #animItem>
+          {{ sharedBank().name }}
+        </h1>
+        <p #animItem class="underline">was shared with you</p>
+
+        <p #animItem>
+          Maybe its a hint that someone wants to use
+
+          @for (card of randomLearnables(); track card.id) {
+            @if ($index < $count - 2) {
+              <strong>{{ card.lexeme }}</strong
+              >,
+            } @else if ($index === $count - 2) {
+              <strong>{{ card.lexeme }} </strong> and
+            } @else {
+              <strong>
+                {{ card.lexeme }}
+              </strong>
+            }
+          }
+          with you in a conversation!
+        </p>
+      }
+      @case (1) {
+        @let bank = sharedBank();
+        <h2 #animItem>This bank holds</h2>
+        <p #animItem>
+          <strong>{{ bank.collections.length }} collections </strong> and <br />
+          <strong>{{ bank.learnables.length }} cards </strong> of <br />
+          <strong>{{ bank.language.learning }} </strong> words and phrases with <br />
+          <strong>
+            {{ bank.language.speaking }}
+          </strong>
+          translations.
+        </p>
+
+        <p #animItem>
+          Open it to have a look. If you feel extraordinary motivated, you can also start to
+          practice right now. (No pressure though)
+        </p>
+      }
+    }
+  </div>
+
+  <liz-onboarding-nav
+    #nav
+    class="fly-in-x-wide"
+    swiper-navigation
+    [pageCount]="2"
+    [labels]="['What?', 'Open bank']"
+    (done)="openBank()"
+  />
+</liz-swiper-page-layout>

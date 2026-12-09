@@ -2,13 +2,30 @@
 
 - show the quick practice cards more restrictive -> less overlap with collections
 
-## Onboarding / About
+## Onboarding / About -> RIGHTNOW
 
-- create fast entry: if no collection and whatever set, allow direct import of bank as start
-  - create quickstart, when user is new but came from link
-  - somehow handle onboarding then
-- Put what i put in notes on about page
-  -> scenarios, how helps with learning
+THEN THIS
+
+- close button on bank and shared bank not working when opened directly -> just do real breadcrumbs
+
+NICE OKAY WE DONE NOW
+
+- make all cards view central, say card bank name instead of 'Collections'
+- generally, clean up only one card collection views!
+- provide 'No api key page placeholder in preparation for more'
+
+- rename sqiper layout
+
+- shared via link
+  - cards rotatet as list in background
+  - set minimum cards amount in shared bank to not hold spam: 15 cards
+  - dynamic text: someone shared this bank with you
+  - allows learning things like x and y in dutch to german
+  - make buttons fit the open page ('take hint' | 'lets got')
+  - use output?
+  - buttons in the end:
+    - Jump into practice
+    - Just look at the bank
 
 ## Today
 
@@ -36,8 +53,14 @@
 - confidence formula: card \* card confidence -> so beintraechtigt hinzufuegen von karten nicht die confidence
 - confidence = confidence per cards = higher score, higher impressiveness!
 
+## Design system
+
+- migrate to non opacity based color system
+- migrate onboarding texts to use b or strong instead of making unimportant things light
+
 ## General
 
+- this is longolarry in intro -> cutesy, sympathetic
 - replace .has-icon with :has(ng-icon), then make ng-icon a bit bigger than 1rem
 - when fetchin collections from be, parse schemas in array, log warnings for failed ones
 - ids are only rotated on api upload

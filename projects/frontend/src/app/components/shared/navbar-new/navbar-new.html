@@ -15,44 +15,55 @@
     <div class="entry header">
       {{ appName }}
     </div>
-    <div class="entry language ellipsis">
-      <span class="ellipsis">
-        {{ language().learning }}
-      </span>
-      <ng-icon [svg]="icons.languageSwapIcon" />
-      <span class="ellipsis">
-        {{ language().speaking }}
-      </span>
-    </div>
-    <a
-      routerLink="/"
-      class="entry big"
-      routerLinkActive="active"
-      [routerLinkActiveOptions]="{ exact: true }"
-    >
-      <ng-icon [svg]="icons.dashboardPageIcon" />
-      <span>Home</span>
-    </a>
-    <a class="entry big" routerLink="practice" routerLinkActive="active">
-      <ng-icon [svg]="icons.practicePageIcon" />
+    @if (activeBank(); as bank) {
+      <a
+        routerLink="/"
+        class="entry big"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <ng-icon [svg]="icons.dashboardPageIcon" />
+        <span>Bank</span>
+      </a>
 
-      <span>
-        <span> Practice </span>
-        @if (hasActivePractice()) {
-          <span>•</span>
-        }
-      </span>
-    </a>
-    <a class="entry big" routerLink="translate" routerLinkActive="active">
-      <ng-icon [svg]="icons.translatePageIcon" />
+      @if (bank.learnables.length) {
+        <a class="entry big" routerLink="practice" routerLinkActive="active">
+          <ng-icon [svg]="icons.practicePageIcon" />
 
-      <span>Translate</span>
-    </a>
+          <span>
+            <span> Practice </span>
+            @if (activeBank()?.practice?.active) {
+              <span>•</span>
+            }
+          </span>
+        </a>
+      }
+      <a class="entry big" routerLink="translate" routerLinkActive="active">
+        <ng-icon [svg]="icons.translatePageIcon" />
 
-    <a routerLink="settings" class="entry small mt-auto" routerLinkActive="active">
-      <ng-icon [svg]="icons.settingsPageIcon" />
-      <span>Settings</span>
-    </a>
+        <span>Translate</span>
+      </a>
+
+      <div class="flex-spacer"></div>
+
+      <a routerLink="settings" class="entry small" routerLinkActive="active">
+        <ng-icon [svg]="icons.settingsPageIcon" />
+        <span>Settings</span>
+      </a>
+    } @else {
+      <a
+        routerLink="/onboarding"
+        class="entry big mt-7"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <ng-icon [svg]="icons.onboardingIcon" />
+        <span>Onboarding</span>
+      </a>
+
+      <div class="flex-spacer"></div>
+    }
+
     <a routerLink="about" class="entry small" routerLinkActive="active">
       <ng-icon [svg]="icons.aboutPageIcon" />
 
