@@ -35,6 +35,7 @@ export class BulkEditComp extends BaseModalDirective {
   private readonly _fb = inject(NonNullableFormBuilder)
 
   learnables = input<UserLearnable[]>()
+  singleEdit = input<boolean>(false)
   deletedLIDs = signal<string[]>([])
   learnablesForm = this._fb.group({
     learnables: this._fb.array<LearnableBase>([])

@@ -60,17 +60,19 @@
         }
       </span>
     </div>
-    <button
-      type="button"
-      (click)="addLearnable()"
-      [disabled]="!learnablesForm.valid"
-      class="add big"
-      #animItem
-    >
-      Add
-      <ng-icon [svg]="icons.addIcon" />
-    </button>
-    <button type="button" class="big" #animItem (click)="cancel()">Cancel</button>
+    @if (!singleEdit()) {
+      <button
+        type="button"
+        (click)="addLearnable()"
+        [disabled]="!learnablesForm.valid"
+        class="add small has-icon"
+        #animItem
+      >
+        Add
+        <ng-icon [svg]="icons.addIcon" />
+      </button>
+    }
+    <button type="button" class="big cancel" #animItem (click)="cancel()">Cancel</button>
     <button
       type="submit"
       class="submit"
