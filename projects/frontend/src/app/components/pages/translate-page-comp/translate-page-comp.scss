@@ -38,13 +38,15 @@
 .history {
   display: flex;
   flex-direction: column;
-  // gap: var(--distance-4);
 
   .history-entry {
     display: grid;
     grid-template: 1fr / auto min-content;
-    gap: var(--distance-0) var(--distance-4);
+    gap: var(--distance-1) var(--distance-4);
 
+    .lexeme {
+      align-self: center;
+    }
     .translation {
       grid-column: span 2;
     }
@@ -53,6 +55,36 @@
       padding-top: var(--distance-4);
       margin-top: var(--distance-4);
       border-top: 1px solid rgb(from var(--col-text) r g b / var(--opacity-0));
+    }
+
+    button.select {
+      display: grid;
+      place-items: center;
+
+      > * {
+        grid-area: 1 / 1;
+        transition: color var(--duration-1);
+      }
+
+      ng-icon {
+        display: block;
+      }
+
+      &:not(.selected) {
+        ng-icon {
+          color: transparent;
+        }
+      }
+
+      &.selected {
+        span {
+          color: transparent;
+        }
+        ng-icon {
+          color: var(--col-bg);
+        }
+        background-color: var(--col-primary);
+      }
     }
   }
 }

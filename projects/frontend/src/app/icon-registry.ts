@@ -8,8 +8,11 @@ import {
   remixCalendar2Fill,
   remixCalendarScheduleFill,
   remixCamera4Fill,
+  remixCheckboxBlankLine,
   remixCheckboxCircleFill,
+  remixCheckboxFill,
   remixCheckboxMultipleLine,
+  remixCheckFill,
   remixCloseCircleFill,
   remixCloseLine,
   remixDeleteBinLine,
@@ -52,6 +55,9 @@ export const collapseIcon = remixArrowDownSLine
 export const languageSwapIcon = remixArrowLeftRightLine
 export const nextIcon = remixArrowRightLine
 export const continuePracticeIcon = remixArrowUpCircleFill
+export const checkboxBlank = remixCheckboxBlankLine
+export const checbkoxSelected = remixCheckboxFill
+export const checkMark = remixCheckFill
 
 // Navigation
 export const dashboardPageIcon = remixBookMarkedFill

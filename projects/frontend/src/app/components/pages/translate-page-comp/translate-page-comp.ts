@@ -1,9 +1,9 @@
 import { Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import { NgIcon } from '@ng-icons/core'
-import { LearnableBase } from '@shared/types'
+import { LearnableBase, LearnableBaseWithID } from '@shared/types'
 import { AnimDelayWrapper } from '../../../directives/anim-delay-wrapper'
-import { addToCollectionIcon, editIcon, magicIcon, translatePageIcon } from '../../../icon-registry'
+import { checkMark, editIcon, magicIcon, translatePageIcon } from '../../../icon-registry'
 import { CardsSelector } from '../../../services/cards-selector'
 import { ModalService } from '../../../services/modal-service'
 import { ToastService } from '../../../services/toast-service'
@@ -47,7 +47,7 @@ export class TranslatePageComp {
   protected readonly icons = {
     editIcon,
     translatePageIcon,
-    addToCollectionIcon,
+    checkMark,
     magicIcon
   }
 
@@ -91,8 +91,9 @@ export class TranslatePageComp {
       const selectedCardsText = this.ls
         .activeBank()
         .translations.history.filter((l) => this.selector.selected().has(l.id))
-        .map((c) => c.lexeme)
+        .map((c) => c.translation)
         .join('\n')
+
       this.magicPreset.set(selectedCardsText)
       this.selectedMode.set('magic')
     } else {
@@ -145,9 +146,23 @@ export class TranslatePageComp {
     }, 50)
   }
 
+  splitHistoryItem(card: LearnableBaseWithID) {
+    this.selector.reset()
+    this.selector.select(card.id)
+
+    this.toggleMode()
+  }
+
   toggleAll() {
-    const allIds = this.cards().map((c) => c.id)
-    this.selector.toggleAll(allIds)
+    let cards = this.cards()
+
+    if (this.selectedMode() === 'translate') {
+      cards = cards.filter((c) => this.allowDirectImport(c))
+    }
+
+    const cardIds = cards.map((c) => c.id)
+
+    this.selector.toggleAll(cardIds)
   }
 
   allowDirectImport(card: LearnableBase): boolean {

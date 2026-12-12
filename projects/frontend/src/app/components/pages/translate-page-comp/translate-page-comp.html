@@ -45,20 +45,23 @@
         </div>
       } @else {
         <h2 class="mb-4" #animItem>History</h2>
-
         <div class="history">
           @for (card of cards(); track card.id) {
             <div class="history-entry" #animItem>
-              <p class="bold ellipsis">
+              <p class="bold ellipsis lexeme">
                 {{ card.lexeme }}
               </p>
               @if (allowDirectImport(card)) {
-                <button class="small has-icon">
-                  Select
-                  <ng-icon [svg]="icons.addToCollectionIcon" />
+                <button
+                  class="select small"
+                  (click)="selector.toggle(card.id)"
+                  [class.selected]="selector.selected().has(card.id)"
+                >
+                  <span>Select</span>
+                  <ng-icon [svg]="icons.checkMark" size="20" />
                 </button>
               } @else {
-                <button class="small has-icon">
+                <button class="small has-icon" (click)="splitHistoryItem(card)">
                   Split
                   <ng-icon [svg]="icons.magicIcon" />
                 </button>
