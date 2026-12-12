@@ -4,7 +4,6 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  height: 250px;
 
   max-width: 100%;
   width: fit-content;
@@ -23,6 +22,7 @@
 
 @include isPhone() {
   :host {
+    height: 200px;
     width: 100%;
     place-items: center;
     text-align: center;
@@ -32,16 +32,16 @@
       hyphens: auto;
 
       &.big {
-        line-height: var(--line-height-5);
-        font-size: var(--font-size-5);
-      }
-      &.medium {
         line-height: var(--line-height-4);
         font-size: var(--font-size-4);
       }
-      &.small {
+      &.medium {
         line-height: var(--line-height-3);
         font-size: var(--font-size-3);
+      }
+      &.small {
+        line-height: var(--line-height-2);
+        font-size: var(--font-size-2);
       }
     }
   }
@@ -51,6 +51,7 @@
   :host {
     padding-left: var(--distance-8);
     white-space: nowrap;
+    height: 230px;
 
     h1 {
       line-height: var(--line-height-5);
