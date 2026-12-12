@@ -34,3 +34,25 @@
   gap: var(--distance-4);
   grid-template-columns: var(--grid-auto-columns);
 }
+
+.history {
+  display: flex;
+  flex-direction: column;
+  // gap: var(--distance-4);
+
+  .history-entry {
+    display: grid;
+    grid-template: 1fr / auto min-content;
+    gap: var(--distance-0) var(--distance-4);
+
+    .translation {
+      grid-column: span 2;
+    }
+
+    &:not(:first-of-type) {
+      padding-top: var(--distance-4);
+      margin-top: var(--distance-4);
+      border-top: 1px solid rgb(from var(--col-text) r g b / var(--opacity-0));
+    }
+  }
+}

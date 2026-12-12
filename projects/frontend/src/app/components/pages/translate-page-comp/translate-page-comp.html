@@ -30,18 +30,46 @@
 
   @if (cards().length !== 0) {
     <div #cardsWrapper lizAnimDelayWrapper applyClass="fly-in-y-wide">
-      <h2 class="indent" #animItem>History</h2>
-      <div class="cards">
-        @for (card of cards(); track card.id) {
-          <button
-            app-learnable-comp
-            #animItem
-            [learnable]="card"
-            (click)="selector.toggle(card.id)"
-            [isSelected]="selector.selected().has(card.id)"
-          ></button>
-        }
-      </div>
+      @if (selectedMode() === 'magic') {
+        <h2 class="indent" #animItem>Cards</h2>
+        <div class="cards">
+          @for (card of cards(); track card.id) {
+            <button
+              app-learnable-comp
+              #animItem
+              [learnable]="card"
+              (click)="selector.toggle(card.id)"
+              [isSelected]="selector.selected().has(card.id)"
+            ></button>
+          }
+        </div>
+      } @else {
+        <h2 class="mb-4" #animItem>History</h2>
+
+        <div class="history">
+          @for (card of cards(); track card.id) {
+            <div class="history-entry" #animItem>
+              <p class="bold ellipsis">
+                {{ card.lexeme }}
+              </p>
+              @if (allowDirectImport(card)) {
+                <button class="small has-icon">
+                  Select
+                  <ng-icon [svg]="icons.addToCollectionIcon" />
+                </button>
+              } @else {
+                <button class="small has-icon">
+                  Split
+                  <ng-icon [svg]="icons.magicIcon" />
+                </button>
+              }
+              <p class="italic translation">
+                {{ card.translation }}
+              </p>
+            </div>
+          }
+        </div>
+      }
     </div>
   } @else {
     <liz-info-card title="No history available yet" fullPage class="fly-in-y-wide">

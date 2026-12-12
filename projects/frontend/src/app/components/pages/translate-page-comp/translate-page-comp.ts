@@ -1,8 +1,9 @@
 import { Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import { NgIcon } from '@ng-icons/core'
+import { LearnableBase } from '@shared/types'
 import { AnimDelayWrapper } from '../../../directives/anim-delay-wrapper'
-import { editIcon, translatePageIcon } from '../../../icon-registry'
+import { addToCollectionIcon, editIcon, magicIcon, translatePageIcon } from '../../../icon-registry'
 import { CardsSelector } from '../../../services/cards-selector'
 import { ModalService } from '../../../services/modal-service'
 import { ToastService } from '../../../services/toast-service'
@@ -41,9 +42,13 @@ export class TranslatePageComp {
   private readonly toastS = inject(ToastService)
   private readonly modalService = inject(ModalService)
 
+  protected readonly ADD_DIRECTLY_LETTER_THRESHOLD = 140
+
   protected readonly icons = {
     editIcon,
-    translatePageIcon
+    translatePageIcon,
+    addToCollectionIcon,
+    magicIcon
   }
 
   protected selector = inject(CardsSelector)
@@ -143,5 +148,9 @@ export class TranslatePageComp {
   toggleAll() {
     const allIds = this.cards().map((c) => c.id)
     this.selector.toggleAll(allIds)
+  }
+
+  allowDirectImport(card: LearnableBase): boolean {
+    return card.lexeme.length + card.translation.length < this.ADD_DIRECTLY_LETTER_THRESHOLD
   }
 }
