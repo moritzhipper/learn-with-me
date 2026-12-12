@@ -43,7 +43,7 @@ export class QuickTranslate {
   protected readonly invertDirection = computed(
     () => this.ls.activeBank().translations.invertDirection
   )
-  protected readonly lexemeInput = signal<string>('test')
+  protected readonly lexemeInput = signal<string>('')
   protected readonly translation = signal<string>('')
   protected readonly targetLanguage = computed(() => {
     const { learning, speaking } = this.activeBank().language

@@ -30,7 +30,7 @@
     grid-auto-columns: 380px;
     border-radius: 24px;
     background-color: var(--col-bg);
-    border: 1px solid rgb(from var(--col-text) r g b / var(--opacity-0));
+    // border: 1px solid rgb(from var(--col-text) r g b / var(--opacity-0));
 
     &.wide {
       scroll-padding-left: var(--distance-6);

@@ -58,6 +58,7 @@
   left: 0;
   translate: var(--distance-2) calc(-1 * var(--distance-2));
   rotate: 3deg;
+  background-color: rgb(from var(--col-accent) r g b / var(--opacity-1));
 }
 
 :host {
@@ -65,20 +66,12 @@
     .content {
       background-color: var(--col-accent);
     }
-    .card-bg {
-      background-color: rgb(from var(--col-accent) r g b / var(--opacity-1));
-    }
   }
 
   &.outline {
     .content {
       border: 2px solid rgb(from var(--col-accent) r g b / var(--opacity-1));
       background-color: var(--col-bg);
-    }
-
-    .card-bg {
-      background-color: rgb(from var(--col-accent) r g b / var(--opacity-0));
-      border: 2px solid rgb(from var(--col-accent) r g b / var(--opacity-1));
     }
   }
 }

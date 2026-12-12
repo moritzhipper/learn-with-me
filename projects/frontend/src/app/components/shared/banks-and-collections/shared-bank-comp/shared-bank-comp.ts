@@ -7,13 +7,6 @@ import { dateToTTLTerm } from '../../../../utils/genaral-utils'
 import { LanguageMatch } from '../../language-match/language-match'
 import { SharedBankStats } from '../shared-bank-stats/shared-bank-stats'
 
-type Counter = {
-  cards: string
-  words: string
-  phrases: string
-  collections: string
-}
-
 @Component({
   selector: 'app-shared-bank-comp',
   imports: [DatePipe, LanguageMatch, SharedBankStats],

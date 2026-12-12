@@ -52,7 +52,7 @@
       grid-area: 1 / 1;
       width: 140%;
       height: 130%;
-      border-radius: var(--radius-2);
+      border-radius: var(--radius-3);
       box-sizing: border-box;
       z-index: -1;
 
@@ -73,12 +73,13 @@
   }
 
   &.outline .card-bg {
-    border: 2px solid rgb(from var(--col-accent) r g b / var(--opacity-1));
     &.one {
+      border: 2px solid rgb(from var(--col-accent) r g b / var(--opacity-1));
       background-color: var(--col-bg);
     }
     &.two {
-      background-color: rgb(from var(--col-accent) r g b / var(--opacity-0));
+      opacity: var(--opacity-1);
+      background-color: var(--col-accent);
     }
   }
 }
