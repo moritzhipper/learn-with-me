@@ -3,6 +3,10 @@
 ## Forms
 
 - after all migrate -> test all, check if input disabled and stuff works
+- resolve base form cancel through inject?
+- migrate CVA to signal form api
+- streamline form comp naming schema
+- rename new directive, remove old
 
 - show the quick practice cards more restrictive -> less overlap with collections
 

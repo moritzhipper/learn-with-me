@@ -1,6 +1,5 @@
 <form
-  [formGroup]="form"
-  (ngSubmit)="confirm(form.value)"
+  [formRoot]="form"
   liz-base-form
   (cancel)="cancel()"
   header="Export Bank"
@@ -14,7 +13,7 @@
         { value: false, label: 'Exclude' },
         { value: true, label: 'Include' }
       ]"
-      formControlName="includeUserData"
+      [formField]="form.includeUserData"
     />
   </liz-info-card>
 </form>

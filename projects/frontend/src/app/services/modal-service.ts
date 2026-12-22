@@ -28,10 +28,10 @@ export class ModalService {
   }
 
   async openComp<T>(
-    conf: ModalComponent<T>,
+    component: ModalComponent<T>,
     inputs?: Record<string, unknown>
   ): Promise<ModalResult<T>> {
-    this._openModalConfig.set(conf)
+    this._openModalConfig.set({ component, inputs })
 
     return new Promise<ModalResult<T>>((resolve) => {
       this.resolver = { resolve }

@@ -1,5 +1,6 @@
 import { inject, Injectable } from '@angular/core'
 import { BankUser, LanguageConfig } from '@shared/types'
+import { ExportBankLocalForm } from '../../components/shared/forms/export-bank-local-form/export-bank-local-form'
 import { BankImportOptions } from '../../components/shared/forms/import-form-comp/import-form-comp'
 import { LearnablesStore } from '../../store/learnables-store'
 import { mapBankToExportable } from '../../utils/import-export-utils'
@@ -73,7 +74,7 @@ export class DebugHelper {
   }
 
   async triggerExportBankForm() {
-    this.ms.open('export-bank-local')
+    this.ms.openComp(ExportBankLocalForm)
   }
 
   triggerToast(config: ToastOptions) {

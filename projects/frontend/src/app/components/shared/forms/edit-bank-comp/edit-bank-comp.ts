@@ -1,23 +1,31 @@
-import { Component, effect, inject, input, untracked } from '@angular/core'
-import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms'
-import { BankBase } from '@shared/types'
+import { Component, effect, inject, input, signal, untracked } from '@angular/core'
+import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms'
+import { form, required } from '@angular/forms/signals'
+import { BankBase, LanguageConfig } from '@shared/types'
 import { BaseForm } from '../base-form/base-form'
-import { BaseModalDirective } from '../base-modal-directive'
+
+type EditBankForm = LanguageConfig & {
+  name: string
+}
 
 @Component({
   selector: 'app-edit-bank-comp',
   imports: [ReactiveFormsModule, BaseForm],
   templateUrl: './edit-bank-comp.html'
 })
-export class EditBankComp extends BaseModalDirective {
+export class EditBankComp extends BaseModalDirectiveNew<EditBankForm> {
   private readonly _fb = inject(NonNullableFormBuilder)
 
   preset = input<BankBase>()
 
-  protected form = this._fb.group({
-    name: ['', Validators.required],
-    speaking: ['', Validators.required],
-    learning: ['', Validators.required]
+  protected formModel = signal<EditBankForm>({
+    name: '',
+    speaking: '',
+    learning: ''
+  })
+
+  form = form(this.formModel, (shemaPath) => {
+    required(shemaPath.name)
   })
 
   constructor() {

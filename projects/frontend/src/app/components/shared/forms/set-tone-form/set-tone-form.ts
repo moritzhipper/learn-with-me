@@ -1,6 +1,6 @@
 import { afterNextRender, Component, input, signal } from '@angular/core'
 import { ReactiveFormsModule } from '@angular/forms'
-import { form, required } from '@angular/forms/signals'
+import { form, FormField, FormRoot, required } from '@angular/forms/signals'
 import { BaseForm } from '../base-form/base-form'
 import { BaseModalDirectiveNew } from '../base-modal-directive-signal'
 
@@ -10,7 +10,7 @@ type ToneFormType = {
 
 @Component({
   selector: 'app-text-input-form',
-  imports: [ReactiveFormsModule, BaseForm],
+  imports: [ReactiveFormsModule, BaseForm, FormRoot, FormField],
   templateUrl: './set-tone-form.html',
   styleUrl: './set-tone-form.scss'
 })

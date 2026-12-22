@@ -14,7 +14,7 @@ import { SettingsStore } from '../../../store/settings-store'
 import { BankSettingsComp } from '../../shared/banks-and-collections/bank-settings-comp/bank-settings-comp'
 import { CardsStack } from '../../shared/banks-and-collections/cards-stack/cards-stack'
 import { ConfirmFormComp } from '../../shared/forms/confirm-form-comp/confirm-form-comp'
-import { ExportBankLocalFormResult } from '../../shared/forms/export-bank-local-form/export-bank-local-form'
+import { ExportBankLocalForm } from '../../shared/forms/export-bank-local-form/export-bank-local-form'
 import { PageHeaderComp } from '../../shared/page-header-comp/page-header-comp'
 import { PageWrapper } from '../page-wrapper/page-wrapper'
 import { SettingsItemComp } from './settings-item-comp/settings-item-comp'
@@ -112,7 +112,7 @@ export class SettingsComp {
   }
 
   async deleteBank(id: string) {
-    const result = await this._modalService.open('confirm', {
+    const result = await this._modalService.openComp(ConfirmFormComp, {
       message: `Delete this Bank?`
     })
 
@@ -129,7 +129,7 @@ export class SettingsComp {
   }
 
   async downloadBank(bank: BankUser) {
-    const result = await this._modalService.open<ExportBankLocalFormResult>('export-bank-local')
+    const result = await this._modalService.openComp(ExportBankLocalForm)
     if (result.type !== 'confirm') return
 
     this._sharedBankS.saveBankToDevice(bank, result.value)

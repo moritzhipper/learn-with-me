@@ -5,7 +5,7 @@ import { ModalResult } from './modal-config'
 @Directive()
 export abstract class BaseModalDirectiveNew<T> {
   readonly resolve = output<ModalResult<T>>()
-  abstract form: FieldTree<T>
+  form?: FieldTree<T>
 
   cancel(): void {
     this.resolve.emit({ type: 'cancel' })
