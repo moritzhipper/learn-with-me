@@ -1,16 +1,10 @@
-<form
-  [formGroup]="form"
-  (ngSubmit)="confirm(form.value)"
-  liz-base-form
-  (cancel)="cancel()"
-  header="Add to collection"
->
+<form [formRoot]="form" liz-base-form (cancel)="cancel()" header="Add to collection">
   <p form-description>{{ cardIds().length }} cards selected</p>
 
   <div class="collections">
     @for (collectionVM of collectionsVM(); track collectionVM.id) {
       <label class="radio">
-        <input type="radio" [value]="collectionVM.id" formControlName="addToId" />
+        <input type="radio" [value]="collectionVM.id" [formField]="form.addToId" />
 
         <div class="display-text">
           <p>
@@ -29,8 +23,8 @@
     <input
       type="text"
       class="create"
-      formControlName="createName"
-      [class.selected]="form.value.createName && !form.value.addToId"
+      [formField]="form.createName"
+      [class.selected]="form.createName() && !form.addToId()"
       (input)="resetCollectionSelection()"
       (click)="resetCollectionSelection()"
     />

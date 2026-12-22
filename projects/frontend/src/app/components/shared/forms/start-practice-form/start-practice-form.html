@@ -1,12 +1,6 @@
 @let conf = config();
 
-<form
-  liz-base-form
-  (ngSubmit)="confirm(form.value)"
-  [formGroup]="form"
-  (cancel)="cancel()"
-  header="Start new Practice"
->
+<form liz-base-form (cancel)="cancel()" header="Start new Practice" [formRoot]="form">
   @if (conf.confidence; as confidence) {
     <liz-confidence-stats form-description [confidence]="confidence" />
   }
@@ -21,8 +15,8 @@
   }
 
   <app-radio-comp
+    [formField]="form.guessableField"
     label="Guess"
-    formControlName="guessableField"
     [config]="[
       { value: 'translation', label: conf.languageConfig.speaking, icon: understandIcon },
       { value: 'lexeme', label: conf.languageConfig.learning, icon: speakingIcon }

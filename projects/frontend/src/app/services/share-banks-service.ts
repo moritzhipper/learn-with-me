@@ -1,7 +1,8 @@
 import { DOCUMENT, inject, Injectable } from '@angular/core'
-import { BankShareBase, BankShareConfig, BankShareViaDB, BankUser } from '@shared/types'
+import { BankShareBase, BankShareViaDB, BankUser } from '@shared/types'
 import { config } from '../../config'
 import { BankImportOptions } from '../components/shared/forms/import-form-comp/import-form-comp'
+import { ShareFormComp } from '../components/shared/forms/share-form-comp/share-form-comp'
 import { LearnablesStore } from '../store/learnables-store'
 import {
   BankExportOptions,
@@ -97,7 +98,7 @@ export class ShareBanksService {
 
   async shareBank(bank: BankUser, onlyForCollectionIds?: string[]): Promise<void> {
     const mappedBank = mapBankToExportable(bank, { onlyForCollectionIds, includeUserData: false })
-    const result = await this.modalService.open<BankShareConfig>('bank-share', { bank: mappedBank })
+    const result = await this.modalService.openComp(ShareFormComp, { bank: mappedBank })
 
     if (result.type !== 'confirm') return
 

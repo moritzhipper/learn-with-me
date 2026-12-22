@@ -13,6 +13,7 @@ import { LearnablesStore } from '../../../store/learnables-store'
 import { SettingsStore } from '../../../store/settings-store'
 import { BankSettingsComp } from '../../shared/banks-and-collections/bank-settings-comp/bank-settings-comp'
 import { CardsStack } from '../../shared/banks-and-collections/cards-stack/cards-stack'
+import { ConfirmFormComp } from '../../shared/forms/confirm-form-comp/confirm-form-comp'
 import { ExportBankLocalFormResult } from '../../shared/forms/export-bank-local-form/export-bank-local-form'
 import { PageHeaderComp } from '../../shared/page-header-comp/page-header-comp'
 import { PageWrapper } from '../page-wrapper/page-wrapper'
@@ -73,7 +74,7 @@ export class SettingsComp {
   }
 
   async reset() {
-    const result = await this._modalService.open('confirm', {
+    const result = await this._modalService.openComp(ConfirmFormComp, {
       message: 'Reset everything',
       warning: `All cards, banks, collections and cards will be removed from your device.`,
       label: 'Yup, do it!'

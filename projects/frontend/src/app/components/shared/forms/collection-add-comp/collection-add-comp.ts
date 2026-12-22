@@ -1,8 +1,9 @@
-import { Component, computed, inject, input } from '@angular/core'
+import { Component, computed, inject, input, signal } from '@angular/core'
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms'
+import { form, FormField, FormRoot } from '@angular/forms/signals'
 import { Collection } from '@shared/types'
 import { BaseForm } from '../base-form/base-form'
-import { BaseModalDirective } from '../base-modal-directive'
+import { BaseModalDirectiveNew } from '../base-modal-directive-signal'
 
 export type ConfirmCollectionAddType = {
   createName: string
@@ -15,17 +16,19 @@ type CollectionVM = Collection & {
 
 @Component({
   selector: 'app-collection-add-comp',
-  imports: [ReactiveFormsModule, BaseForm],
+  imports: [ReactiveFormsModule, BaseForm, FormRoot, FormField],
   templateUrl: './collection-add-comp.html',
   styleUrl: './collection-add-comp.scss'
 })
-export class CollectionAddComp extends BaseModalDirective {
+export class CollectionAddComp extends BaseModalDirectiveNew<ConfirmCollectionAddType> {
   private readonly _fb = inject(NonNullableFormBuilder)
 
-  form = this._fb.group({
-    createName: [''],
-    addToId: ['']
+  formModel = signal<ConfirmCollectionAddType>({
+    createName: '',
+    addToId: ''
   })
+
+  form = form(this.formModel, this.bindConfirm())
 
   collections = input.required<Collection[]>()
   cardIds = input.required<string[]>()
@@ -41,6 +44,6 @@ export class CollectionAddComp extends BaseModalDirective {
   })
 
   resetCollectionSelection() {
-    this.form.patchValue({ addToId: '' })
+    this.formModel.update((v) => ({ ...v, addToId: '' }))
   }
 }

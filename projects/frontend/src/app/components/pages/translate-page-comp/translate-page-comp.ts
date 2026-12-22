@@ -11,7 +11,8 @@ import { LearnablesStore } from '../../../store/learnables-store'
 import { LearnableComp } from '../../shared/banks-and-collections/learnable-comp/learnable-comp'
 import { Bubble } from '../../shared/bubbles/bubble/bubble'
 import { Bubbles } from '../../shared/bubbles/bubbles'
-import { ConfirmCollectionAddType } from '../../shared/forms/collection-add-comp/collection-add-comp'
+import { CollectionAddComp } from '../../shared/forms/collection-add-comp/collection-add-comp'
+import { SetToneForm } from '../../shared/forms/set-tone-form/set-tone-form'
 import { InfoCard } from '../../shared/info-card/info-card'
 import { PageWrapper } from '../page-wrapper/page-wrapper'
 import { MagicTranslate } from './magic-translate/magic-translate'
@@ -77,12 +78,12 @@ export class TranslatePageComp {
   protected tone = computed(() => this.ls.activeBank().translations.tone)
 
   protected async setTone() {
-    const result = await this.modalService.open<string>('text-input', {
+    const result = await this.modalService.openComp(SetToneForm, {
       preset: this.tone()
     })
     if (result.type === 'cancel') return
 
-    this.ls.updateTranslateTone(result.value)
+    this.ls.updateTranslateTone(result.value.text)
   }
 
   // toggles mode, puts selected cards as preset for magic mode should they be selected
@@ -119,7 +120,7 @@ export class TranslatePageComp {
 
     const collections = this.ls.activeBank().collections
 
-    const result = await this.modalService.open<ConfirmCollectionAddType>('collection-add', {
+    const result = await this.modalService.openComp(CollectionAddComp, {
       collections,
       cardIds: selectedCards.map((c) => c.id)
     })

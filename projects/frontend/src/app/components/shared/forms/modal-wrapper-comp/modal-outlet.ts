@@ -11,7 +11,6 @@ import {
 } from '@angular/core'
 import { ModalService } from '../../../../services/modal-service'
 import { BaseModalDirective } from '../base-modal-directive'
-import { getModalComponent } from '../modal-config'
 
 @Component({
   selector: 'liz-modal-outlet',
@@ -25,24 +24,7 @@ export class ModalOutletComp {
   private _submitSubscription: OutputRefSubscription | null = null
 
   modalService = inject(ModalService)
-
-  currentModalConfig = computed(() => {
-    const modalConf = this.modalService.currentlyOpenModalConfig()
-    if (!modalConf) return null
-    const component = getModalComponent(modalConf.type)
-    if (!component) return null
-
-    const config = modalConf.config
-
-    if (!config) {
-      return { component }
-    }
-
-    return {
-      inputs: { ...config },
-      component
-    }
-  })
+  modalConf = this.modalService.currentlyOpenModalConfig
 
   constructor() {
     effect(() => {

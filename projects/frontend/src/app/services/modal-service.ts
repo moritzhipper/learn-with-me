@@ -1,7 +1,13 @@
 import { computed, inject, Injectable, signal } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { Router } from '@angular/router'
-import { ModalResult, ModalType, OpenModalConfig } from '../components/shared/forms/modal-config'
+import {
+  ModalComponent,
+  ModalConfigNew,
+  ModalResult
+} from '../components/shared/forms/modal-config'
+
+type Resolver = { resolve(result: ModalResult<any>): void }
 
 @Injectable({
   providedIn: 'root'
@@ -9,29 +15,33 @@ import { ModalResult, ModalType, OpenModalConfig } from '../components/shared/fo
 export class ModalService {
   private readonly router = inject(Router)
 
-  private _openModal = signal<OpenModalConfig | null>(null)
-  readonly currentlyOpenModalConfig = computed(() => this._openModal())
-  resolver: ((result: unknown) => void) | null = null
+  private _openModalConfig = signal<ModalConfigNew<any> | null>(null)
+  readonly currentlyOpenModalConfig = computed(() => this._openModalConfig())
+  resolver: Resolver | null = null
 
   constructor() {
     this.router.events.pipe(takeUntilDestroyed()).subscribe(() => {
-      if (this._openModal()) {
+      if (this._openModalConfig()) {
         this.resolveModal({ type: 'cancel' })
       }
     })
   }
 
-  async open<T>(type: ModalType, config?: unknown): Promise<ModalResult<T>> {
-    this._openModal.set({ type, config })
+  async openComp<T>(
+    conf: ModalComponent<T>,
+    inputs?: Record<string, unknown>
+  ): Promise<ModalResult<T>> {
+    this._openModalConfig.set(conf)
 
     return new Promise<ModalResult<T>>((resolve) => {
-      this.resolver = (result) => resolve(result as ModalResult<T>)
+      this.resolver = { resolve }
     })
   }
 
-  resolveModal<T>(result: ModalResult<T>): void {
+  resolveModal<T>(result: ModalResult<unknown>): void {
     if (this.resolver === null) return
-    this._openModal.set(null)
-    this.resolver(result as ModalResult<T>)
+    this._openModalConfig.set(null)
+    this.resolver.resolve(result)
+    this.resolver = null
   }
 }

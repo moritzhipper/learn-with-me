@@ -1,36 +1,34 @@
-import { Component, effect, inject, input, untracked } from '@angular/core'
+import { afterNextRender, Component, inject, input, signal } from '@angular/core'
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms'
+import { form, FormField, FormRoot } from '@angular/forms/signals'
 import { LanguageConfig } from '@shared/types'
 import { BaseForm } from '../base-form/base-form'
-import { BaseModalDirective } from '../base-modal-directive'
+import { BaseModalDirectiveNew } from '../base-modal-directive-signal'
 
 @Component({
   selector: 'app-select-language-match-comp',
-  imports: [ReactiveFormsModule, BaseForm],
+  imports: [ReactiveFormsModule, BaseForm, FormRoot, FormField],
   templateUrl: './select-language-match-comp.html'
 })
-export class SelectLanguageMatchComp extends BaseModalDirective {
+export class SelectLanguageMatchComp extends BaseModalDirectiveNew<LanguageConfig> {
   private readonly _fb = inject(NonNullableFormBuilder)
 
   preset = input<LanguageConfig>()
 
-  form = this._fb.group({
-    speaking: [''],
-    learning: ['']
+  formModel = signal<LanguageConfig>({
+    speaking: '',
+    learning: ''
   })
+
+  form = form(this.formModel, this.bindConfirm())
 
   constructor() {
     super()
-    effect(() => {
+    afterNextRender(() => {
       const preset = this.preset()
       if (!preset) return
 
-      untracked(() => {
-        this.form.setValue({
-          speaking: preset.speaking ?? '',
-          learning: preset.learning ?? ''
-        })
-      })
+      this.formModel.set(preset)
     })
   }
 }

@@ -1,5 +1,9 @@
 # ToDo
 
+## Forms
+
+- after all migrate -> test all, check if input disabled and stuff works
+
 - show the quick practice cards more restrictive -> less overlap with collections
 
 ## Onboarding / About -> RIGHTNOW

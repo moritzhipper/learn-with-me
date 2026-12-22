@@ -1,6 +1,5 @@
 <form
-  (ngSubmit)="confirm(form.value)"
-  [formGroup]="form"
+  [formRoot]="form"
   liz-base-form
   (cancel)="cancel()"
   [header]="'Share ' + title() + '?'"
