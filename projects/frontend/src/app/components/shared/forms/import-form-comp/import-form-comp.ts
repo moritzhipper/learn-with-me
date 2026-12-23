@@ -1,6 +1,6 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core'
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms'
-import { form } from '@angular/forms/signals'
+import { form, FormField, FormRoot } from '@angular/forms/signals'
 import { NgIcon } from '@ng-icons/core'
 import { BankShareBase, LanguageConfig } from '@shared/types'
 import { learnLanguageIcon, nextIcon, speakLanguageIcon } from '../../../../icon-registry'
@@ -16,7 +16,7 @@ export type BankImportOptions = {
 
 @Component({
   selector: 'app-import-form-comp',
-  imports: [ReactiveFormsModule, RadioComp, InfoCard, NgIcon, BaseForm],
+  imports: [ReactiveFormsModule, RadioComp, InfoCard, NgIcon, BaseForm, FormRoot, FormField],
   templateUrl: './import-form-comp.html',
   styleUrl: './import-form-comp.scss'
 })

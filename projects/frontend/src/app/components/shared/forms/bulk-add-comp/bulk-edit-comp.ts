@@ -13,7 +13,7 @@ import { LearnableBase, UserLearnable, UserLearnablePartial } from '@shared/type
 import { AnimDelayWrapper } from '../../../../directives/anim-delay-wrapper'
 import { addIcon, removeIcon } from '../../../../icon-registry'
 import { RadioComp } from '../../../shared/radio-comp/radio-comp'
-import { BaseModalDirective } from '../base-modal-directive'
+import { BaseModalDirectiveNew } from '../base-modal-directive-signal'
 
 export type ConfirmationType = {
   update: UserLearnablePartial[]
@@ -27,7 +27,7 @@ export type ConfirmationType = {
   templateUrl: './bulk-edit-comp.html',
   styleUrl: './bulk-edit-comp.scss'
 })
-export class BulkEditComp extends BaseModalDirective {
+export class BulkEditComp extends BaseModalDirectiveNew<ConfirmationType> {
   protected readonly icons = {
     addIcon,
     removeIcon

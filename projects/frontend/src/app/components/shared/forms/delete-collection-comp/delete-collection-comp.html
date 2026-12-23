@@ -1,12 +1,6 @@
-<form
-  [formGroup]="form"
-  (ngSubmit)="confirm(form.value)"
-  liz-base-form
-  (cancel)="cancel()"
-  header="Delete collection?"
->
+<form [formRoot]="form" liz-base-form (cancel)="cancel()" header="Delete collection?">
   <app-radio-comp
-    formControlName="deletionType"
+    [formField]="form.deletionType"
     [config]="[
       { value: 'dissolve', label: 'Keep cards' },
       { value: 'remove', label: 'Remove cards' }

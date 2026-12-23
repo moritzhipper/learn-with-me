@@ -1,12 +1,6 @@
-<form
-  [formGroup]="form"
-  (ngSubmit)="confirm(form.value.name)"
-  liz-base-form
-  (cancel)="cancel()"
-  header="Edit collection"
->
+<form [formRoot]="form" liz-base-form (cancel)="cancel()" header="Edit collection">
   <label>
     <span> Name </span>
-    <input type="text" formControlName="name" />
+    <input type="text" [formField]="form.name" />
   </label>
 </form>

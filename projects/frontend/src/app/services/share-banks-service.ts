@@ -1,7 +1,10 @@
 import { DOCUMENT, inject, Injectable } from '@angular/core'
 import { BankShareBase, BankShareViaDB, BankUser } from '@shared/types'
 import { config } from '../../config'
-import { BankImportOptions } from '../components/shared/forms/import-form-comp/import-form-comp'
+import {
+  BankImportOptions,
+  ImportFormComp
+} from '../components/shared/forms/import-form-comp/import-form-comp'
 import { ShareFormComp } from '../components/shared/forms/share-form-comp/share-form-comp'
 import { LearnablesStore } from '../store/learnables-store'
 import {
@@ -121,7 +124,7 @@ export class ShareBanksService {
 
   async importOnlineBank(bank: BankShareViaDB): Promise<void> {
     const activeBankLanguage = this.store.activeBank().language
-    const result = await this.modalService.open<BankImportOptions>('bank-import', {
+    const result = await this.modalService.openComp(ImportFormComp, {
       activeBankLanguage,
       bank
     })
@@ -136,7 +139,7 @@ export class ShareBanksService {
     try {
       const bank = await this.readFile(file)
       const activeBankLanguage = this.store.activeBank().language
-      const result = await this.modalService.open<BankImportOptions>('bank-import', {
+      const result = await this.modalService.openComp(ImportFormComp, {
         activeBankLanguage,
         bank
       })

@@ -1,6 +1,6 @@
 import { afterNextRender, Component, inject, input, signal } from '@angular/core'
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms'
-import { form, required } from '@angular/forms/signals'
+import { form, FormField, FormRoot, required } from '@angular/forms/signals'
 import { BankBase, LanguageConfig } from '@shared/types'
 import { BaseForm } from '../base-form/base-form'
 import { BaseModalDirectiveNew } from '../base-modal-directive-signal'
@@ -11,7 +11,7 @@ type EditBankForm = LanguageConfig & {
 
 @Component({
   selector: 'app-edit-bank-comp',
-  imports: [ReactiveFormsModule, BaseForm],
+  imports: [ReactiveFormsModule, BaseForm, FormRoot, FormField],
   templateUrl: './edit-bank-comp.html'
 })
 export class EditBankComp extends BaseModalDirectiveNew<EditBankForm> {

@@ -1,20 +1,19 @@
 <form
-  (ngSubmit)="submit()"
-  [formGroup]="form"
+  [formRoot]="form"
   liz-base-form
   (cancel)="cancel()"
   [header]="preset() ? 'Edit Bank' : 'Create new Bank'"
 >
   <label>
     <span>Bank Name </span>
-    <input formControlName="name" />
+    <input [formField]="form.name" />
   </label>
   <label>
     <span> Speaking Language </span>
-    <input formControlName="speaking" />
+    <input [formField]="form.speaking" />
   </label>
   <label>
     <span> Learning Language </span>
-    <input formControlName="learning" />
+    <input [formField]="form.learning" />
   </label>
 </form>

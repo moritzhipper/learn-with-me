@@ -13,7 +13,7 @@ import { config } from '../../config'
 
 export type BankExportOptions = {
   onlyForCollectionIds?: string[]
-  includeUserData?: boolean
+  includeUserData: boolean
 }
 
 /**

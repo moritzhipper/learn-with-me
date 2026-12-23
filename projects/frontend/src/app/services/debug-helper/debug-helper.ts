@@ -50,7 +50,10 @@ export class DebugHelper {
     const firstCollectionID = userBank.collections[0].id
     const bank =
       type === 'single'
-        ? mapBankToExportable(userBank, { onlyForCollectionIds: [firstCollectionID] })
+        ? mapBankToExportable(userBank, {
+            onlyForCollectionIds: [firstCollectionID],
+            includeUserData: false
+          })
         : mapBankToExportable(userBank, { includeUserData: true })
 
     const activeBankLang: LanguageConfig = {
