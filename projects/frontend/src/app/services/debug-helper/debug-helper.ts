@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core'
 import { BankUser, LanguageConfig } from '@shared/types'
 import { ExportBankLocalForm } from '../../components/shared/forms/export-bank-local-form/export-bank-local-form'
-import { BankImportOptions } from '../../components/shared/forms/import-form-comp/import-form-comp'
+import { ImportFormComp } from '../../components/shared/forms/import-form-comp/import-form-comp'
 import { LearnablesStore } from '../../store/learnables-store'
 import { mapBankToExportable } from '../../utils/import-export-utils'
 import { ModalService } from '../modal-service'
@@ -58,7 +58,7 @@ export class DebugHelper {
       learning: 'Dutch'
     }
 
-    const result = await this.ms.open<BankImportOptions>('bank-import', {
+    const result = await this.ms.openComp(ImportFormComp, {
       bank,
       activeBankLanguage: activeBankLang
     })

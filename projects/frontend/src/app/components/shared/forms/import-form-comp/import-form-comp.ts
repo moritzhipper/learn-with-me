@@ -1,14 +1,13 @@
-import { Component, computed, effect, inject, input } from '@angular/core'
-import { toSignal } from '@angular/core/rxjs-interop'
+import { Component, computed, effect, inject, input, signal } from '@angular/core'
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms'
+import { form } from '@angular/forms/signals'
 import { NgIcon } from '@ng-icons/core'
 import { BankShareBase, LanguageConfig } from '@shared/types'
-import { map } from 'rxjs'
 import { learnLanguageIcon, nextIcon, speakLanguageIcon } from '../../../../icon-registry'
 import { InfoCard } from '../../info-card/info-card'
 import { RadioComp } from '../../radio-comp/radio-comp'
 import { BaseForm } from '../base-form/base-form'
-import { BaseModalDirective } from '../base-modal-directive'
+import { BaseModalDirectiveNew } from '../base-modal-directive-signal'
 
 export type BankImportOptions = {
   strategy: 'merge' | 'new'
@@ -21,7 +20,7 @@ export type BankImportOptions = {
   templateUrl: './import-form-comp.html',
   styleUrl: './import-form-comp.scss'
 })
-export class ImportFormComp extends BaseModalDirective {
+export class ImportFormComp extends BaseModalDirectiveNew<BankImportOptions> {
   protected readonly icons = {
     learnLanguageIcon,
     nextIcon,
@@ -31,14 +30,12 @@ export class ImportFormComp extends BaseModalDirective {
   bank = input.required<BankShareBase>()
   activeBankLanguage = input.required<LanguageConfig>()
 
-  form = this._fb.group<BankImportOptions>({
+  formModel = signal<BankImportOptions>({
     strategy: 'merge',
     invertLanguageDirection: false
   })
 
-  private formSignal = toSignal(this.form.valueChanges.pipe(map(() => this.form.getRawValue())), {
-    initialValue: this.form.getRawValue()
-  })
+  form = form(this.formModel, this.bindConfirm())
 
   constructor() {
     super()
@@ -46,16 +43,16 @@ export class ImportFormComp extends BaseModalDirective {
       const invertMatch = this.LangMatchInvertDir()
       const match = this.langMatchDefaultDir()
       if (invertMatch) {
-        this.form.controls.invertLanguageDirection.setValue(true)
+        this.form.invertLanguageDirection().value.set(true)
       } else if (!invertMatch && !match) {
-        this.form.controls.strategy.setValue('new')
+        this.form.strategy().value.set('new')
       }
     })
   }
 
-  protected strategy = computed(() => this.formSignal().strategy)
+  protected strategy = computed(() => this.formModel().strategy)
   protected importLanguagesMatch = computed(() => {
-    const invertSelected = this.formSignal().invertLanguageDirection
+    const invertSelected = this.formModel().invertLanguageDirection
     return (
       (this.langMatchDefaultDir() && !invertSelected) ||
       (this.LangMatchInvertDir() && invertSelected)
@@ -64,7 +61,7 @@ export class ImportFormComp extends BaseModalDirective {
 
   protected importLangAfterImport = computed<LanguageConfig>(() => {
     const { speaking, learning } = this.bank().language
-    const invert = this.formSignal().invertLanguageDirection
+    const invert = this.formModel().invertLanguageDirection
 
     return {
       speaking: invert ? learning : speaking,
@@ -76,7 +73,6 @@ export class ImportFormComp extends BaseModalDirective {
     const bankL = this.bank().language
     const activeL = this.activeBankLanguage()
 
-    const strip = (str: string) => str.trim().toLowerCase()
     return (
       this.compare(bankL.learning, activeL.learning) &&
       this.compare(bankL.speaking, activeL.speaking)

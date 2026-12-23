@@ -1,6 +1,5 @@
 <form
-  (ngSubmit)="confirm(form.value)"
-  [formGroup]="form"
+  [formRoot]="form"
   liz-base-form
   (cancel)="cancel()"
   [header]="'Import ' + bank().name"
@@ -60,7 +59,7 @@
   }
 
   <app-radio-comp
-    formControlName="strategy"
+    [formField]="form.strategy"
     label="Import strategy"
     [config]="[
       { value: 'merge', label: 'Merge Banks' },
@@ -69,7 +68,7 @@
   />
 
   <app-radio-comp
-    formControlName="invertLanguageDirection"
+    [formField]="form.strategy"
     label="Language direction"
     [config]="[
       { value: false, label: 'Keep' },

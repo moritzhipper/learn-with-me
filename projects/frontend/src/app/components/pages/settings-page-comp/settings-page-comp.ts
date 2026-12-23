@@ -2,7 +2,7 @@ import { Component, computed, inject } from '@angular/core'
 import { ReactiveFormsModule } from '@angular/forms'
 import { Router } from '@angular/router'
 import { NgIcon } from '@ng-icons/core'
-import { BankBase, BankUser } from '@shared/types'
+import { BankUser } from '@shared/types'
 import { environment } from '../../../../environments/environment'
 import { addIcon, settingsPageIcon, uploadIcon } from '../../../icon-registry'
 import { DebugHelper } from '../../../services/debug-helper/debug-helper'
@@ -14,6 +14,7 @@ import { SettingsStore } from '../../../store/settings-store'
 import { BankSettingsComp } from '../../shared/banks-and-collections/bank-settings-comp/bank-settings-comp'
 import { CardsStack } from '../../shared/banks-and-collections/cards-stack/cards-stack'
 import { ConfirmFormComp } from '../../shared/forms/confirm-form-comp/confirm-form-comp'
+import { EditBankComp } from '../../shared/forms/edit-bank-comp/edit-bank-comp'
 import { ExportBankLocalForm } from '../../shared/forms/export-bank-local-form/export-bank-local-form'
 import { PageHeaderComp } from '../../shared/page-header-comp/page-header-comp'
 import { PageWrapper } from '../page-wrapper/page-wrapper'
@@ -87,10 +88,17 @@ export class SettingsComp {
   }
 
   async createNewBank() {
-    const result = await this._modalService.open<BankBase>('edit-bank')
+    const result = await this._modalService.openComp(EditBankComp)
     if (result.type !== 'confirm') return
+    const { name, learning, speaking } = result.value
 
-    const id = this.ls.createBank(result.value)
+    const id = this.ls.createBank({
+      name,
+      language: {
+        learning,
+        speaking
+      }
+    })
     this.setActiveBank(id)
   }
 
@@ -99,12 +107,22 @@ export class SettingsComp {
   }
 
   async editBank(bank: BankUser) {
-    const result = await this._modalService.open<BankBase>('edit-bank', {
+    const result = await this._modalService.openComp(EditBankComp, {
       preset: bank
     })
     if (result.type !== 'confirm') return
+    const { name, learning, speaking } = result.value
 
-    this.ls.updateBank(result.value, bank.id)
+    this.ls.updateBank(
+      {
+        name,
+        language: {
+          learning,
+          speaking
+        }
+      },
+      bank.id
+    )
   }
 
   async shareBank(bank: BankUser) {

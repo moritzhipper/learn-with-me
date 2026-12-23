@@ -1,8 +1,9 @@
-import { Component, effect, inject, input, signal, untracked } from '@angular/core'
+import { afterNextRender, Component, inject, input, signal } from '@angular/core'
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms'
 import { form, required } from '@angular/forms/signals'
 import { BankBase, LanguageConfig } from '@shared/types'
 import { BaseForm } from '../base-form/base-form'
+import { BaseModalDirectiveNew } from '../base-modal-directive-signal'
 
 type EditBankForm = LanguageConfig & {
   name: string
@@ -24,33 +25,27 @@ export class EditBankComp extends BaseModalDirectiveNew<EditBankForm> {
     learning: ''
   })
 
-  form = form(this.formModel, (shemaPath) => {
-    required(shemaPath.name)
-  })
+  form = form(
+    this.formModel,
+    (shemaPath) => {
+      required(shemaPath.name)
+      required(shemaPath.speaking)
+      required(shemaPath.learning)
+    },
+    this.bindConfirm()
+  )
 
   constructor() {
     super()
-    effect(() => {
+
+    afterNextRender(() => {
       const preset = this.preset()
       if (!preset) return
-
-      untracked(() => {
-        this.form.setValue({
-          name: preset.name,
-          speaking: preset.language.speaking,
-          learning: preset.language.learning
-        })
+      this.formModel.set({
+        name: preset.name,
+        speaking: preset.language.speaking,
+        learning: preset.language.learning
       })
-    })
-  }
-
-  submit() {
-    if (this.form.invalid) return
-    const { name, speaking, learning } = this.form.value
-
-    this.confirm({
-      name,
-      language: { speaking, learning }
     })
   }
 }
