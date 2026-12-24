@@ -8,7 +8,7 @@
   <div class="learnables" #animItem>
     @for (learnable of form.learnables; track learnable.id; let i = $index) {
       <div class="learnable" [formGroupName]="i">
-        <app-radio-comp
+        <liz-radio
           id="type-{{ i }}"
           [formField]="learnable.type"
           [config]="[

@@ -1,7 +1,7 @@
 import { booleanAttribute, Component, input } from '@angular/core'
 
 @Component({
-  selector: 'app-loading-spinner',
+  selector: 'liz-loading-spinner',
   imports: [],
   templateUrl: './loading-spinner.html',
   styleUrl: './loading-spinner.scss',

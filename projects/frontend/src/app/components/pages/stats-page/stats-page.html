@@ -1,5 +1,5 @@
-<app-page-wrapper [icon]="icons.statsIcon">
-  <app-page-header-comp title="Stats" backLink="/" backLinkText="Home" />
+<liz-page-wrapper [icon]="icons.statsIcon">
+  <liz-page-header title="Stats" backLink="/" backLinkText="Home" />
 
   <div class="rating-summary-wrapper">
     @for (entry of ratingSummary(); track entry.rating) {
@@ -8,7 +8,7 @@
         [class.highlight]="entry.rating === 'excellent'"
         [class.is-empty]="entry.count === 0"
       >
-        <app-practice-rating-comp [rating]="entry.rating" />
+        <liz-practice-rating-indicator [rating]="entry.rating" />
         <p class="bold">{{ entry.count }}</p>
       </div>
     }
@@ -19,7 +19,7 @@
       <p>Use this page to see your progress and consistency over time.</p>
     </liz-info-card>
   } @else {
-    <app-practice-timeline
+    <liz-practice-timeline
       [practiceHistory]="practiceHistory()"
       (selectDay)="scrollToDay($event)"
     />
@@ -37,7 +37,7 @@
 
         @for (summary of entry.detailedSummaries; track $index) {
           <div class="summary" [class.highlight]="summary.rating === 'excellent'">
-            <app-practice-rating-comp [rating]="summary.rating" />
+            <liz-practice-rating-indicator [rating]="summary.rating" />
             <liz-practice-stats [guesses]="summary.guesses" hideUnanswered />
             <p class="bold ellipsis">
               @if (summary.type === 'collection') {
@@ -53,4 +53,4 @@
       }
     </div>
   }
-</app-page-wrapper>
+</liz-page-wrapper>

@@ -1,6 +1,6 @@
 @use '../../../../style/mixins.scss' as *;
 
-app-larry-big {
+liz-larry-big {
   position: fixed;
   top: 60dvh;
   right: -400px;
@@ -11,7 +11,7 @@ app-larry-big {
 }
 
 @include isPhone {
-  app-page-wrapper {
+  liz-page-wrapper {
     padding-top: var(--distance-8);
   }
 }

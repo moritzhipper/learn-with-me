@@ -17,7 +17,7 @@ import { ShareBanksService } from '../../../../services/share-banks-service'
 import { ToastService } from '../../../../services/toast-service'
 import { LearnablesStore } from '../../../../store/learnables-store'
 import { aggregateConfidence } from '../../../../utils/genaral-utils'
-import { LearnableComp } from '../../../shared/banks-and-collections/learnable-comp/learnable-comp'
+import { Learnable } from '../../../shared/banks-and-collections/learnable/learnable'
 import { PageHeaderCards } from '../../../shared/banks-and-collections/page-header-cards/page-header-cards'
 import { Bubble } from '../../../shared/bubbles/bubble/bubble'
 import { Bubbles } from '../../../shared/bubbles/bubbles'
@@ -31,19 +31,19 @@ import {
   PracticeStartForm,
   StartPracticeFormConfig
 } from '../../../shared/forms/practice-start-form/practice-start-form'
-import { PracticeRatingComp } from '../../../shared/practice-rating-comp/practice-rating-comp'
+import { PracticeRatingIndicator } from '../../../shared/practice-rating-indicator/practice-rating-indicator'
 import { PageWrapper } from '../../page-wrapper/page-wrapper'
 
 @Component({
   selector: 'liz-user-collection-page',
   imports: [
     PageWrapper,
-    LearnableComp,
+    Learnable,
     Bubbles,
     Bubble,
     PageHeaderCards,
     ConfidenceStats,
-    PracticeRatingComp,
+    PracticeRatingIndicator,
     DatePipe,
     AnimDelayWrapper,
     NgIcon

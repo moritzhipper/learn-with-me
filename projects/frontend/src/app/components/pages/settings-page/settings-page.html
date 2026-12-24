@@ -1,0 +1,85 @@
+<liz-page-wrapper icon="settings" [icon]="icons.settingsPageIcon">
+  <liz-page-header title="Settings" />
+  <h2 class="indent first banks">
+    My Banks
+
+    <button class="ml-auto small has-icon">Import <ng-icon [svg]="icons.uploadIcon" /></button>
+    <button class="small has-icon" (click)="createNewBank()">
+      Create <ng-icon [svg]="icons.addIcon" />
+    </button>
+  </h2>
+  <div class="caroussel-wrapper wide">
+    @for (bank of banks(); track bank.id) {
+      <liz-cards-stack class="caroussel-item" outline>
+        <liz-bank-settings
+          [bank]="bank"
+          [isActive]="activeBankId() === bank.id"
+          (setActive)="setActiveBank(bank.id)"
+          (delete)="deleteBank(bank.id)"
+          (download)="downloadBank(bank)"
+          (edit)="editBank(bank)"
+          (share)="shareBank(bank)"
+        />
+      </liz-cards-stack>
+    }
+  </div>
+  <h2 class="indent">General Settings</h2>
+  <div class="items">
+    <liz-settings-item header="AI Provider">
+      <p class="description">
+        Add your OpenAI API key here to use AI based features such as automatic creation of
+        learnables.
+      </p>
+      <label class="input">
+        <span> OpenAI API-key </span>
+        <input type="password" [value]="apiKey()" (input)="updateKey($event)" />
+      </label>
+    </liz-settings-item>
+
+    <liz-settings-item header="Reset">
+      <p class="description">
+        Delete all of your data from this device. Data you shared with the community will remain.
+      </p>
+      <button class="primary big delete input" (click)="reset()">Reset all data</button>
+    </liz-settings-item>
+    @if (isProduction === false) {
+      <liz-settings-item header="Debug">
+        <p class="description">For development purposes only.</p>
+        <div class="input debug">
+          <button class="primary small" (click)="triggerImportBankForm('single')">
+            Trigger single bank import
+          </button>
+          <button class="primary small" (click)="triggerImportBankForm('multiple')">
+            Trigger multi bank import
+          </button>
+          <button class="primary small" (click)="triggerImportBankForm('multiple', 'invert-match')">
+            Trigger invert match import
+          </button>
+          <button class="primary small" (click)="triggerImportBankForm('multiple', 'no-match')">
+            Trigger non match import
+          </button>
+          <button class="primary small" (click)="triggerImportBankForm('multiple', 'match')">
+            Trigger match import
+          </button>
+
+          <button class="primary small" (click)="triggerExportBankForm()">
+            Trigger export bank
+          </button>
+        </div>
+      </liz-settings-item>
+      <liz-settings-item header="Toasts">
+        <p class="description">For development purposes only.</p>
+        <div class="input debug">
+          <button class="primary small" (click)="triggerToast('info')">Trigger info</button>
+          <button class="primary small" (click)="triggerToast('error')">Trigger error</button>
+          <button class="primary small" (click)="triggerToast('info', true)">
+            Trigger info with header
+          </button>
+          <button class="primary small" (click)="triggerToast('error', true)">
+            Trigger error with header
+          </button>
+        </div>
+      </liz-settings-item>
+    }
+  </div>
+</liz-page-wrapper>

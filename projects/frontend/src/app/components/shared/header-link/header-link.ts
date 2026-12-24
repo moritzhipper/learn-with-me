@@ -4,7 +4,7 @@ import { NgIcon } from '@ng-icons/core'
 import { collapseIcon } from '../../../icon-registry'
 
 @Component({
-  selector: 'app-header-link',
+  selector: 'liz-header-link',
   templateUrl: './header-link.html',
   styleUrl: './header-link.scss',
   imports: [NgIcon, RouterLink]

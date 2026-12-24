@@ -63,7 +63,7 @@ type QuickAction =
   | AddedOnDayQuickAction
 
 @Component({
-  selector: 'app-practice-quick-actions',
+  selector: 'liz-practice-quick-actions',
   imports: [NgIcon, DatePipe, SpacedRepetitionTimeline, ConfidenceStats],
   templateUrl: './practice-quick-actions.html',
   styleUrl: './practice-quick-actions.scss'

@@ -8,7 +8,7 @@ import { AnimDelayWrapper } from '../../../directives/anim-delay-wrapper'
 import { learnLanguageIcon, speakLanguageIcon } from '../../../icon-registry'
 import { LearnablesStore } from '../../../store/learnables-store'
 import { SettingsStore } from '../../../store/settings-store'
-import { SwiperPageLayout } from '../../pages/practice-page-comp/practice/swiper-page-layout/swiper-page-layout'
+import { SwiperPageLayout } from '../../pages/practice-page/practice/swiper-page-layout/swiper-page-layout'
 import { OnboardingNav } from '../onboarding-nav/onboarding-nav'
 
 @Component({

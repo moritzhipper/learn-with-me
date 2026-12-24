@@ -5,7 +5,7 @@
   position: relative;
   width: fit-content;
 
-  app-practice-rating-comp {
+  liz-practice-rating-indicator {
     position: absolute;
     place-self: center;
     opacity: var(--opacity-1);
@@ -22,7 +22,7 @@
   }
 }
 
-app-practice-rating-comp {
+liz-practice-rating-indicator {
   position: absolute;
   height: 100%;
   width: auto;

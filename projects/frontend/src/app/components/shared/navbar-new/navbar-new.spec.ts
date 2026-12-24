@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing'
 
 import { NavbarNew } from './navbar-new'
 
-describe('NavbarNewComp', () => {
+describe('NavbarNew', () => {
   let component: NavbarNew
   let fixture: ComponentFixture<NavbarNew>
 

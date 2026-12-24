@@ -8,7 +8,7 @@ import { ConfidenceAggregate } from '../../../../utils/genaral-utils'
 import { ConfidenceDots } from '../../confidence/confidence-dots/confidence-dots'
 import { ConfidenceStats } from '../../confidence/confidence-stats/confidence-stats'
 import { InfoCard } from '../../info-card/info-card'
-import { RadioComp } from '../../radio-comp/radio-comp'
+import { Radio } from '../../radio/radio'
 import { BaseForm } from '../base-form/base-form'
 import { BaseModalForm } from '../base-modal-form'
 
@@ -23,10 +23,10 @@ export type StartPracticeFormConfig = {
 }
 
 @Component({
-  selector: 'app-practice-start-form',
+  selector: 'liz-practice-start-form',
   imports: [
     ReactiveFormsModule,
-    RadioComp,
+    Radio,
     InfoCard,
     ConfidenceDots,
     ConfidenceStats,

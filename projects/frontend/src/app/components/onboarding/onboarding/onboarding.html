@@ -1,10 +1,10 @@
-<app-page-wrapper fullScreen>
+<liz-page-wrapper fullScreen>
   @if (sharedBank.isLoading()) {
-    <app-loading-spinner cover />
+    <liz-loading-spinner cover />
   } @else if (sharedBank.hasValue()) {
     <liz-onboarding-via-share [sharedBank]="sharedBank.value()" />
   } @else {
     <liz-onboarding-clean />
   }
-</app-page-wrapper>
-<app-larry-big />
+</liz-page-wrapper>
+<liz-larry-big />

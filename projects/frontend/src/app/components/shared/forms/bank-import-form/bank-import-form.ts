@@ -5,7 +5,7 @@ import { NgIcon } from '@ng-icons/core'
 import { BankShareBase, LanguageConfig } from '@shared/types'
 import { learnLanguageIcon, nextIcon, speakLanguageIcon } from '../../../../icon-registry'
 import { InfoCard } from '../../info-card/info-card'
-import { RadioComp } from '../../radio-comp/radio-comp'
+import { Radio } from '../../radio/radio'
 import { BaseForm } from '../base-form/base-form'
 import { BaseModalForm } from '../base-modal-form'
 
@@ -15,8 +15,8 @@ export type BankImportOptions = {
 }
 
 @Component({
-  selector: 'app-bank-import-form',
-  imports: [ReactiveFormsModule, RadioComp, InfoCard, NgIcon, BaseForm, FormRoot, FormField],
+  selector: 'liz-bank-import-form',
+  imports: [ReactiveFormsModule, Radio, InfoCard, NgIcon, BaseForm, FormRoot, FormField],
   templateUrl: './bank-import-form.html',
   styleUrl: './bank-import-form.scss'
 })

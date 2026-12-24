@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core'
 import { ReactiveFormsModule } from '@angular/forms'
 import { form, FormField, FormRoot } from '@angular/forms/signals'
-import { RadioComp } from '../../../shared/radio-comp/radio-comp'
+import { Radio } from '../../../shared/radio/radio'
 import { BaseForm } from '../base-form/base-form'
 import { BaseModalForm } from '../base-modal-form'
 
@@ -10,8 +10,8 @@ export type ConfirmCollectionDeletionType = {
 }
 
 @Component({
-  selector: 'app-collection-delete-form',
-  imports: [ReactiveFormsModule, RadioComp, BaseForm, FormRoot, FormField],
+  selector: 'liz-collection-delete-form',
+  imports: [ReactiveFormsModule, Radio, BaseForm, FormRoot, FormField],
   templateUrl: './collection-delete-form.html',
   styleUrl: './collection-delete-form.scss'
 })

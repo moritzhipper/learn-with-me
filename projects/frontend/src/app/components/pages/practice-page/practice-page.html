@@ -1,0 +1,28 @@
+@let practice = currentPractice();
+
+<liz-page-wrapper [icon]="practiceIcon" fullScreen>
+  <div class="views">
+    <liz-swiper-page-layout>
+      <liz-swiper swiper-full animate.enter="fly-in-y-wide" />
+      @if (practice && !practice.isFinished) {
+        <liz-swiper-nav
+          swiper-navigation
+          (quit)="giveUp()"
+          (edit)="editActiveLearnable()"
+          animate.enter="fly-in-y-wide"
+          animate.leave="fly-in-y-wide-rev"
+        />
+      }
+    </liz-swiper-page-layout>
+    @if (practice && practice.isFinished) {
+      <liz-swiper-summary
+        [practice]="practice"
+        (finish)="finish()"
+        (continue)="continue()"
+        animate.leave="fly-in-y-wide-rev"
+      />
+    } @else if (!practice) {
+      <liz-configure-practice animate.enter="fly-in-y-wide" animate.leave="fly-in-y-wide-rev" />
+    }
+  </div>
+</liz-page-wrapper>

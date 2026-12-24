@@ -15,7 +15,7 @@ type CollectionVM = Collection & {
 }
 
 @Component({
-  selector: 'app-collection-add-form',
+  selector: 'liz-collection-add-form',
   imports: [ReactiveFormsModule, BaseForm, FormRoot, FormField],
   templateUrl: './collection-add-form.html',
   styleUrl: './collection-add-form.scss'

@@ -14,7 +14,7 @@ export type BubbleConfig =
   'magic' | 'translate' | 'remove' | 'bulk-edit' | 'move' | 'trash' | 'checkbox-multiple'
 
 @Component({
-  selector: 'app-bubble',
+  selector: 'liz-bubble',
   imports: [NgIcon],
   templateUrl: './bubble.html',
   styleUrl: './bubble.scss',

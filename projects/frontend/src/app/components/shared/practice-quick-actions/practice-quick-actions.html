@@ -14,7 +14,7 @@
         </h3>
         <liz-confidence-stats [confidence]="action.averageScore" />
 
-        <app-spaced-repetition-timeline [dates]="action.practiceDates" />
+        <liz-spaced-repetition-timeline [dates]="action.practiceDates" />
       }
       @case ('added-on-day') {
         <ng-icon [svg]="icons.practiceScheduleIcon" class="type" />
@@ -24,7 +24,7 @@
         <p class="size-0">
           Maximize effectiveness by catching the spaced repetition interval exactly.
         </p>
-        <app-spaced-repetition-timeline [dates]="action.practiceDates" />
+        <liz-spaced-repetition-timeline [dates]="action.practiceDates" />
       }
       @case ('worst-cards') {
         <ng-icon [svg]="icons.continuePracticeIcon" class="type" />

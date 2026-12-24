@@ -9,7 +9,7 @@ type ToneFormType = {
 }
 
 @Component({
-  selector: 'app-tone-set-form',
+  selector: 'liz-tone-set-form',
   imports: [ReactiveFormsModule, BaseForm, FormRoot, FormField],
   templateUrl: './tone-set-form.html',
   styleUrl: './tone-set-form.scss'

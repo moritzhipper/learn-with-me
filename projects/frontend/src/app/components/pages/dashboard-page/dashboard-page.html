@@ -1,7 +1,7 @@
-<app-page-wrapper icon="dashboard" [icon]="bookIcon">
-  <app-page-header-comp [title]="bank().name">
+<liz-page-wrapper icon="dashboard" [icon]="bookIcon">
+  <liz-page-header [title]="bank().name">
     <liz-language-match [languageConfig]="bank().language" />
-  </app-page-header-comp>
+  </liz-page-header>
   @if (bankHasCards()) {
     <div class="sections">
       <section class="quick-links full-width-scroll">
@@ -9,19 +9,19 @@
       </section>
 
       <section class="quick-actions">
-        <app-header-link label="Practice" route="practice" />
+        <liz-header-link label="Practice" route="practice" />
         <div class="caroussel-wrapper">
-          <app-practice-quick-actions />
+          <liz-practice-quick-actions />
         </div>
       </section>
       <section class="quick-actions">
-        <app-header-link label="Collections" route="collections" />
+        <liz-header-link label="Collections" route="collections" />
         <div class="caroussel-wrapper wide">
-          <app-cards-quick-selector />
+          <liz-cards-quick-selector />
         </div>
       </section>
       <section class="quick-actions">
-        <app-header-link label="Community Banks" route="community" />
+        <liz-header-link label="Community Banks" route="community" />
         <div class="caroussel-wrapper wide">
           @if (sharedBanks.hasValue()) {
             @if (sharedBanks.value().length > 0) {
@@ -32,7 +32,7 @@
                   outline
                   [routerLink]="['/community/bank', bank.id]"
                 >
-                  <app-shared-bank-comp [bank]="bank" />
+                  <liz-shared-bank [bank]="bank" />
                 </a>
               }
             } @else {
@@ -64,4 +64,4 @@
       </div>
     </liz-info-card>
   }
-</app-page-wrapper>
+</liz-page-wrapper>

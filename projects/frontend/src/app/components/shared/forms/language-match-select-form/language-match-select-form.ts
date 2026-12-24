@@ -6,7 +6,7 @@ import { BaseForm } from '../base-form/base-form'
 import { BaseModalForm } from '../base-modal-form'
 
 @Component({
-  selector: 'app-language-match-select-form',
+  selector: 'liz-language-match-select-form',
   imports: [ReactiveFormsModule, BaseForm, FormRoot, FormField],
   templateUrl: './language-match-select-form.html'
 })

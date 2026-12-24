@@ -9,7 +9,7 @@ type RenameCollectionType = {
 }
 
 @Component({
-  selector: 'app-collection-edit-form',
+  selector: 'liz-collection-edit-form',
   imports: [ReactiveFormsModule, BaseForm, FormRoot, FormField],
   templateUrl: './collection-edit-form.html',
   styleUrl: './collection-edit-form.scss'

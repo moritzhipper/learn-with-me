@@ -2,13 +2,13 @@ import { Component, computed, inject, input, signal } from '@angular/core'
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms'
 import { form, FormRoot } from '@angular/forms/signals'
 import { BankShareConfig, BankUser } from '@shared/types'
-import { RadioComp } from '../../radio-comp/radio-comp'
+import { Radio } from '../../radio/radio'
 import { BaseForm } from '../base-form/base-form'
 import { BaseModalForm } from '../base-modal-form'
 
 @Component({
-  selector: 'app-bank-share-form',
-  imports: [ReactiveFormsModule, RadioComp, BaseForm, FormRoot],
+  selector: 'liz-bank-share-form',
+  imports: [ReactiveFormsModule, Radio, BaseForm, FormRoot],
   templateUrl: './bank-share-form.html'
 })
 export class BankShareForm extends BaseModalForm<BankShareConfig> {

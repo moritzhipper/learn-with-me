@@ -11,7 +11,7 @@ import {
 } from '@shared/types'
 import { AnimDelayWrapper } from '../../../../directives/anim-delay-wrapper'
 import { addIcon, removeIcon } from '../../../../icon-registry'
-import { RadioComp } from '../../../shared/radio-comp/radio-comp'
+import { Radio } from '../../../shared/radio/radio'
 import { BaseModalForm } from '../base-modal-form'
 
 export type ConfirmationType = {
@@ -25,11 +25,11 @@ export type LearneblesFormType = {
 }
 
 @Component({
-  selector: 'app-bulk-edit-form',
+  selector: 'liz-bulk-edit-form',
   imports: [
     ReactiveFormsModule,
     CommonModule,
-    RadioComp,
+    Radio,
     NgIcon,
     AnimDelayWrapper,
     FormField,

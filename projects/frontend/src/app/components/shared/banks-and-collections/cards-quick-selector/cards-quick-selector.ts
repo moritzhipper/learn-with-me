@@ -13,7 +13,7 @@ type CollectionWithConfidence = {
 }
 
 @Component({
-  selector: 'app-cards-quick-selector',
+  selector: 'liz-cards-quick-selector',
   imports: [ConfidenceStats, UserCollection, RouterLink, CardsStack],
   templateUrl: './cards-quick-selector.html',
   styleUrls: ['./cards-quick-selector.scss']

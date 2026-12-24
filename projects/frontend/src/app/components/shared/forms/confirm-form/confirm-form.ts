@@ -5,7 +5,7 @@ import { BaseForm } from '../base-form/base-form'
 import { BaseModalForm } from '../base-modal-form'
 
 @Component({
-  selector: 'app-confirm-form',
+  selector: 'liz-confirm-form',
   imports: [ReactiveFormsModule, BaseForm, InfoCard],
   templateUrl: './confirm-form.html'
 })

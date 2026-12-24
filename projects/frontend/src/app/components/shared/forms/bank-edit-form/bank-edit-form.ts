@@ -6,7 +6,7 @@ import { BaseForm } from '../base-form/base-form'
 import { BaseModalForm } from '../base-modal-form'
 
 @Component({
-  selector: 'app-bank-edit-form',
+  selector: 'liz-bank-edit-form',
   imports: [ReactiveFormsModule, BaseForm, FormRoot, FormField],
   templateUrl: './bank-edit-form.html'
 })

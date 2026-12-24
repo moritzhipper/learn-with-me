@@ -1,0 +1,65 @@
+<liz-page-wrapper [icon]="icons.shareIcon">
+  <liz-page-header title="Community" backLink="/" backLinkText="Home" />
+  <div class="preview-sections" lizAnimDelayWrapper applyClass="fly-in-y-wide">
+    @for (section of previewBanks(); track section.title) {
+      <div #animItem>
+        @if (section.type === 'community') {
+          <liz-header-link
+            [label]="section.title"
+            [route]="'/community/explore'"
+            [queryParams]="section.params"
+          />
+          <div class="caroussel-wrapper wide">
+            @for (bank of section.banks; track bank.id) {
+              <a
+                class="caroussel-item"
+                [routerLink]="['/community/bank', bank.id]"
+                liz-cards-stack
+                outline
+              >
+                <liz-shared-bank [bank]="bank" />
+              </a>
+            }
+          </div>
+        } @else {
+          <h2 class="indent" [class.first]="$index === 0">Your recent shares</h2>
+          <div class="caroussel-wrapper wide">
+            @for (bank of section.banks; track bank.id) {
+              <a
+                class="silent caroussel-item user"
+                liz-cards-stack
+                outline
+                [routerLink]="['/community/bank', bank.id]"
+              >
+                <liz-shared-bank [bank]="bank" />
+              </a>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  @if (fetchState() === 'no-data') {
+    <liz-info-card title="No shared Banks available" fullPage>
+      <p>As soon as you or other users share banks, they will appear here.</p>
+    </liz-info-card>
+  }
+
+  @switch (fetchState()) {
+    @case ('loading') {
+      <div class="state-indicator">
+        <liz-loading-spinner class="fly-in-y-wide" />
+      </div>
+    }
+    @case ('error') {
+      <liz-info-card title="Error loading Banks" type="warn" fullPage>
+        <p class="pb-4">
+          Either larry is having a bad day or your internet is down. Either way, please try again
+          later.
+        </p>
+        <button class="big" (click)="fetchBankPreviews()">Retry now</button>
+      </liz-info-card>
+    }
+  }
+</liz-page-wrapper>
