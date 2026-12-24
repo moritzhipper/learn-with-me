@@ -90,15 +90,8 @@ export class SettingsComp {
   async createNewBank() {
     const result = await this._modalService.openComp(EditBankComp)
     if (result.type !== 'confirm') return
-    const { name, learning, speaking } = result.value
 
-    const id = this.ls.createBank({
-      name,
-      language: {
-        learning,
-        speaking
-      }
-    })
+    const id = this.ls.createBank(result.value)
     this.setActiveBank(id)
   }
 
@@ -111,18 +104,8 @@ export class SettingsComp {
       preset: bank
     })
     if (result.type !== 'confirm') return
-    const { name, learning, speaking } = result.value
 
-    this.ls.updateBank(
-      {
-        name,
-        language: {
-          learning,
-          speaking
-        }
-      },
-      bank.id
-    )
+    this.ls.updateBank(result.value, bank.id)
   }
 
   async shareBank(bank: BankUser) {

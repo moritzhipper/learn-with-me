@@ -2,6 +2,8 @@
 
 ## Forms
 
+- clean up bulk edit -> add csv toggle after
+- bulk edit -> clean up add delete rename logic
 - after all migrate -> test all, check if input disabled and stuff works
 - resolve base form cancel through inject?
 - migrate CVA to signal form api

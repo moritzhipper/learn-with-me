@@ -14,23 +14,25 @@ type EditBankForm = LanguageConfig & {
   imports: [ReactiveFormsModule, BaseForm, FormRoot, FormField],
   templateUrl: './edit-bank-comp.html'
 })
-export class EditBankComp extends BaseModalDirectiveNew<EditBankForm> {
+export class EditBankComp extends BaseModalDirectiveNew<BankBase> {
   private readonly _fb = inject(NonNullableFormBuilder)
 
   preset = input<BankBase>()
 
-  protected formModel = signal<EditBankForm>({
+  protected formModel = signal<BankBase>({
     name: '',
-    speaking: '',
-    learning: ''
+    language: {
+      speaking: '',
+      learning: ''
+    }
   })
 
   form = form(
     this.formModel,
     (shemaPath) => {
       required(shemaPath.name)
-      required(shemaPath.speaking)
-      required(shemaPath.learning)
+      required(shemaPath.language.speaking)
+      required(shemaPath.language.learning)
     },
     this.bindConfirm()
   )
@@ -43,8 +45,10 @@ export class EditBankComp extends BaseModalDirectiveNew<EditBankForm> {
       if (!preset) return
       this.formModel.set({
         name: preset.name,
-        speaking: preset.language.speaking,
-        learning: preset.language.learning
+        language: {
+          speaking: preset.language.speaking,
+          learning: preset.language.learning
+        }
       })
     })
   }

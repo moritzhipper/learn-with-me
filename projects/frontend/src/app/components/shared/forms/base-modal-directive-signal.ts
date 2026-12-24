@@ -1,17 +1,23 @@
 import { Directive, output } from '@angular/core'
-import { FieldTree, FormOptions } from '@angular/forms/signals'
+import { FormOptions } from '@angular/forms/signals'
 import { ModalResult } from './modal-config'
 
 @Directive()
-export abstract class BaseModalDirectiveNew<T> {
-  readonly resolve = output<ModalResult<T>>()
-  abstract form: FieldTree<T>
+export abstract class BaseModalDirectiveNew<ReturnT> {
+  readonly resolve = output<ModalResult<ReturnT>>()
 
   cancel(): void {
     this.resolve.emit({ type: 'cancel' })
   }
 
-  bindConfirm(): FormOptions<T> {
+  confirm(value: ReturnT): void {
+    this.resolve.emit({
+      type: 'confirm',
+      value
+    })
+  }
+
+  bindConfirm(): FormOptions<ReturnT> {
     return {
       submission: {
         action: async (field) => {

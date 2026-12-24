@@ -1,16 +1,16 @@
 <form
-  [formGroup]="learnablesForm"
+  [formRoot]="form"
   (ngSubmit)="confirmForm()"
   class="modal"
   lizAnimDelayWrapper
   applyClass="fly-in-y"
 >
-  <div formArrayName="learnables" class="learnables" #animItem>
-    @for (learnable of learnablesFormArray.controls; track learnable.value; let i = $index) {
+  <div class="learnables" #animItem>
+    @for (learnable of form.learnables; track learnable.id; let i = $index) {
       <div class="learnable" [formGroupName]="i">
         <app-radio-comp
           id="type-{{ i }}"
-          formControlName="type"
+          [formField]="learnable.type"
           [config]="[
             { value: 'word', label: 'Word' },
             { value: 'phrase', label: 'Phrase' }
@@ -24,21 +24,21 @@
           <input
             id="lexeme-{{ i }}"
             type="text"
-            formControlName="lexeme"
+            [formField]="learnable.lexeme"
             class="lexeme"
             placeholder="lexeme"
           />
           <input
             id="translation-{{ i }}"
             type="text"
-            formControlName="translation"
+            [formField]="learnable.translation"
             class="translation"
             placeholder="translation"
           />
           <input
             type="text"
             id="notes-{{ i }}"
-            formControlName="notes"
+            [formField]="learnable.notes"
             class="notes"
             placeholder="notes"
           />
@@ -46,7 +46,7 @@
       </div>
     } @empty {
       <div class="empty">
-        press the plus button to add one or select one in the overview and then open this to edit
+        Press the plus button to add one or select one in the overview and then open this to edit
       </div>
     }
   </div>
@@ -64,7 +64,7 @@
       <button
         type="button"
         (click)="addLearnable()"
-        [disabled]="!learnablesForm.valid"
+        [disabled]="form().invalid()"
         class="add small has-icon"
         #animItem
       >
@@ -73,16 +73,6 @@
       </button>
     }
     <button type="button" class="big cancel" #animItem (click)="cancel()">Cancel</button>
-    <button
-      type="submit"
-      class="submit"
-      #animItem
-      [disabled]="
-        !learnablesForm.valid ||
-        (learnablesFormArray.controls.length === 0 && deletedLIDs().length === 0)
-      "
-    >
-      Save
-    </button>
+    <button type="submit" class="submit" #animItem [disabled]="form().invalid()">Save</button>
   </div>
 </form>

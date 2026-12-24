@@ -1,15 +1,14 @@
 import { CommonModule } from '@angular/common'
-import { Component, effect, inject, input, signal, untracked } from '@angular/core'
-import {
-  AbstractControl,
-  FormArray,
-  FormGroup,
-  NonNullableFormBuilder,
-  ReactiveFormsModule,
-  Validators
-} from '@angular/forms'
+import { afterRenderEffect, Component, input, signal } from '@angular/core'
+import { ReactiveFormsModule } from '@angular/forms'
+import { applyEach, form, FormField, FormRoot, minLength, required } from '@angular/forms/signals'
 import { NgIcon } from '@ng-icons/core'
-import { LearnableBase, UserLearnable, UserLearnablePartial } from '@shared/types'
+import {
+  LearnableBase,
+  LearnableBaseWithID,
+  UserLearnable,
+  UserLearnablePartial
+} from '@shared/types'
 import { AnimDelayWrapper } from '../../../../directives/anim-delay-wrapper'
 import { addIcon, removeIcon } from '../../../../icon-registry'
 import { RadioComp } from '../../../shared/radio-comp/radio-comp'
@@ -21,99 +20,119 @@ export type ConfirmationType = {
   deleteIDs: string[]
 }
 
+export type LearneblesFormType = {
+  learnables: LearnableBaseWithID[]
+}
+
 @Component({
   selector: 'app-bulk-edit-comp',
-  imports: [ReactiveFormsModule, CommonModule, RadioComp, NgIcon, AnimDelayWrapper],
+  imports: [
+    ReactiveFormsModule,
+    CommonModule,
+    RadioComp,
+    NgIcon,
+    AnimDelayWrapper,
+    FormField,
+    FormRoot
+  ],
   templateUrl: './bulk-edit-comp.html',
   styleUrl: './bulk-edit-comp.scss'
 })
 export class BulkEditComp extends BaseModalDirectiveNew<ConfirmationType> {
+  private readonly PLACEHOLDER_ID = 'placeholderId'
+
   protected readonly icons = {
     addIcon,
     removeIcon
   }
-  private readonly _fb = inject(NonNullableFormBuilder)
 
   learnables = input<UserLearnable[]>()
   singleEdit = input<boolean>(false)
   deletedLIDs = signal<string[]>([])
-  learnablesForm = this._fb.group({
-    learnables: this._fb.array<LearnableBase>([])
+
+  formModel = signal<LearneblesFormType>({
+    learnables: []
   })
+
+  form = form(
+    this.formModel,
+    (schemaPath) => {
+      minLength(schemaPath.learnables, 1)
+
+      applyEach(schemaPath.learnables, (item) => {
+        required(item.lexeme)
+        required(item.translation)
+        required(item.type)
+      })
+    },
+    {
+      submission: {
+        action: this.confirmForm
+      }
+    }
+  )
 
   constructor() {
     super()
-    effect(() => {
+    afterRenderEffect(() => {
       const preset = this.learnables()
-      untracked(() => {
-        if (!preset || preset.length === 0) {
-          this.addLearnable()
-        } else {
-          this.mapLearnablesToFormArray(preset)
-        }
-      })
+      if (!preset || preset.length === 0) {
+        this.formModel.set({
+          learnables: [this.newEmptyLearnable()]
+        })
+      } else {
+        this.formModel.set({
+          learnables: preset
+        })
+      }
     })
-  }
-
-  get learnablesFormArray(): FormArray {
-    return this.learnablesForm.get('learnables') as FormArray<AbstractControl<LearnableBase>>
   }
 
   addLearnable(): void {
-    this.learnablesFormArray.push(this.createLearnableFormGroup())
+    this.formModel.update((v) => ({
+      learnables: [...v.learnables, this.newEmptyLearnable()]
+    }))
   }
 
   removeLearnable(index: number): void {
-    const removedLId = this.learnablesFormArray.at(index).value.id
-    if (removedLId) this.deletedLIDs.update((ids) => [...ids, removedLId])
-    this.learnablesFormArray.removeAt(index)
+    // const removedLId = this.learnablesFormArray.at(index).value.id
+    // if (removedLId) this.deletedLIDs.update((ids) => [...ids, removedLId])
+    // this.learnablesFormArray.removeAt(index)
+
+    this.form
   }
 
-  private createLearnableFormGroup(preset?: UserLearnable): FormGroup {
-    if (!preset) {
-      return this._fb.group({
-        lexeme: ['', Validators.required],
-        translation: ['', Validators.required],
-        type: ['word'],
-        notes: [''],
-        id: [null]
-      })
+  private newEmptyLearnable(): LearnableBaseWithID {
+    // placeholder ID will be remapped in store aciton
+    // needed here for template track func
+
+    return {
+      lexeme: '',
+      translation: '',
+      type: 'word',
+      notes: '',
+      createdAt: new Date(),
+      id: this.PLACEHOLDER_ID
     }
-
-    return this._fb.group({
-      lexeme: [preset.lexeme, Validators.required],
-      translation: [preset.translation, Validators.required],
-      type: [preset.type],
-      notes: [preset.notes],
-      id: [preset.id || null]
-    })
   }
 
-  confirmForm(): void {
-    if (!this.learnablesForm.valid) return
-
-    const formArrayValue = this.learnablesFormArray.value as Partial<
-      LearnableBase & { id?: string }
-    >[]
+  async confirmForm() {
+    const learnables = this.form().value().learnables
 
     // learnables which came from preset, that the user wants to update
-    const updated = formArrayValue.filter((v) => v.id) as UserLearnablePartial[]
+    const update = learnables.filter((v) => v.id)
 
     // learnables which came not from preset, that the user wants to add
-    const added = formArrayValue.filter((v) => !v.id) as LearnableBase[]
+    const add = learnables.filter((v) => !v.id)
 
-    const confirm: ConfirmationType = {
-      deleteIDs: this.deletedLIDs(),
-      update: updated,
-      add: added
-    }
-    this.confirm(confirm)
-  }
+    const presetIDs = this.learnables()?.map((l) => l.id) || []
+    const formIDs = learnables.map((l) => l.id)
+    const deleteIDs = presetIDs.filter((id) => !formIDs.includes(id))
 
-  private mapLearnablesToFormArray(learnables: UserLearnable[]): void {
-    this.learnablesFormArray.clear()
-    learnables.forEach((learnable) =>
-      this.learnablesFormArray.push(this.createLearnableFormGroup(learnable))
-    )
+    this.confirm({
+      deleteIDs,
+      update,
+      add
+    })
   }
 }
