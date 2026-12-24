@@ -4,14 +4,14 @@ import { form, FormRoot } from '@angular/forms/signals'
 import { BankShareConfig, BankUser } from '@shared/types'
 import { RadioComp } from '../../radio-comp/radio-comp'
 import { BaseForm } from '../base-form/base-form'
-import { BaseModalDirective } from '../base-modal-directive'
+import { BaseModalForm } from '../base-modal-form'
 
 @Component({
   selector: 'app-share-form-comp',
   imports: [ReactiveFormsModule, RadioComp, BaseForm, FormRoot],
   templateUrl: './share-form-comp.html'
 })
-export class ShareFormComp extends BaseModalDirective<BankShareConfig> {
+export class ShareFormComp extends BaseModalForm<BankShareConfig> {
   private readonly _fb = inject(NonNullableFormBuilder)
   formModel = signal<BankShareConfig>({
     ttlMinutes: 5,

@@ -3,14 +3,14 @@ import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms'
 import { form, FormField, FormRoot, required } from '@angular/forms/signals'
 import { BankBase } from '@shared/types'
 import { BaseForm } from '../base-form/base-form'
-import { BaseModalDirective } from '../base-modal-directive'
+import { BaseModalForm } from '../base-modal-form'
 
 @Component({
   selector: 'app-edit-bank-comp',
   imports: [ReactiveFormsModule, BaseForm, FormRoot, FormField],
   templateUrl: './edit-bank-comp.html'
 })
-export class EditBankComp extends BaseModalDirective<BankBase> {
+export class EditBankComp extends BaseModalForm<BankBase> {
   private readonly _fb = inject(NonNullableFormBuilder)
 
   preset = input<BankBase>()

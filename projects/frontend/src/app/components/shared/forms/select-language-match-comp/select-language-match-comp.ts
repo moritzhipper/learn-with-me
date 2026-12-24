@@ -3,14 +3,14 @@ import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms'
 import { form, FormField, FormRoot } from '@angular/forms/signals'
 import { LanguageConfig } from '@shared/types'
 import { BaseForm } from '../base-form/base-form'
-import { BaseModalDirective } from '../base-modal-directive'
+import { BaseModalForm } from '../base-modal-form'
 
 @Component({
   selector: 'app-select-language-match-comp',
   imports: [ReactiveFormsModule, BaseForm, FormRoot, FormField],
   templateUrl: './select-language-match-comp.html'
 })
-export class SelectLanguageMatchComp extends BaseModalDirective<LanguageConfig> {
+export class SelectLanguageMatchComp extends BaseModalForm<LanguageConfig> {
   private readonly _fb = inject(NonNullableFormBuilder)
 
   preset = input<LanguageConfig>()

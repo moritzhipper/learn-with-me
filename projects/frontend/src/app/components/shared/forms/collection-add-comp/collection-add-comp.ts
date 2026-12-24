@@ -3,7 +3,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms'
 import { form, FormField, FormRoot } from '@angular/forms/signals'
 import { Collection } from '@shared/types'
 import { BaseForm } from '../base-form/base-form'
-import { BaseModalDirective } from '../base-modal-directive'
+import { BaseModalForm } from '../base-modal-form'
 
 export type ConfirmCollectionAddType = {
   createName: string
@@ -20,7 +20,7 @@ type CollectionVM = Collection & {
   templateUrl: './collection-add-comp.html',
   styleUrl: './collection-add-comp.scss'
 })
-export class CollectionAddComp extends BaseModalDirective<ConfirmCollectionAddType> {
+export class CollectionAddComp extends BaseModalForm<ConfirmCollectionAddType> {
   private readonly _fb = inject(NonNullableFormBuilder)
 
   formModel = signal<ConfirmCollectionAddType>({

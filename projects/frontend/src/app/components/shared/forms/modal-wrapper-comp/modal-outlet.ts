@@ -10,7 +10,7 @@ import {
   viewChild
 } from '@angular/core'
 import { ModalService } from '../../../../services/modal-service'
-import { BaseModalDirective } from '../base-modal-directive'
+import { BaseModalForm } from '../base-modal-form'
 
 @Component({
   selector: 'liz-modal-outlet',
@@ -28,7 +28,7 @@ export class ModalOutletComp {
 
   constructor() {
     effect(() => {
-      const instance = this.outlet()?.componentInstance as BaseModalDirective<unknown>
+      const instance = this.outlet()?.componentInstance as BaseModalForm<unknown>
 
       untracked(() => {
         if (instance) {

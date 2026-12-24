@@ -2,7 +2,7 @@ import { afterNextRender, Component, input, signal } from '@angular/core'
 import { ReactiveFormsModule } from '@angular/forms'
 import { form, FormField, FormRoot, minLength, required } from '@angular/forms/signals'
 import { BaseForm } from '../base-form/base-form'
-import { BaseModalDirective } from '../base-modal-directive'
+import { BaseModalForm } from '../base-modal-form'
 
 type RenameCollectionType = {
   name: string
@@ -14,7 +14,7 @@ type RenameCollectionType = {
   templateUrl: './edit-collection-comp.html',
   styleUrl: './edit-collection-comp.scss'
 })
-export class EditCollectionComp extends BaseModalDirective<RenameCollectionType> {
+export class EditCollectionComp extends BaseModalForm<RenameCollectionType> {
   formModel = signal<RenameCollectionType>({
     name: ''
   })

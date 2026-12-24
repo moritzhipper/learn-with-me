@@ -3,7 +3,7 @@ import { FormOptions } from '@angular/forms/signals'
 import { ModalResult } from './modal-types'
 
 @Directive()
-export abstract class BaseModalDirective<ReturnT> {
+export abstract class BaseModalForm<ReturnT> {
   readonly resolve = output<ModalResult<ReturnT>>()
 
   cancel(): void {

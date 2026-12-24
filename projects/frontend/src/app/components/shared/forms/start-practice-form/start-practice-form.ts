@@ -10,7 +10,7 @@ import { ConfidenceStats } from '../../confidence/confidence-stats/confidence-st
 import { InfoCard } from '../../info-card/info-card'
 import { RadioComp } from '../../radio-comp/radio-comp'
 import { BaseForm } from '../base-form/base-form'
-import { BaseModalDirective } from '../base-modal-directive'
+import { BaseModalForm } from '../base-modal-form'
 
 export type StartPracticeFormResult = {
   guessableField: PracticeConfig['guessableField']
@@ -37,7 +37,7 @@ export type StartPracticeFormConfig = {
   templateUrl: './start-practice-form.html',
   styleUrl: './start-practice-form.scss'
 })
-export class StartPracticeForm extends BaseModalDirective<StartPracticeFormResult> {
+export class StartPracticeForm extends BaseModalForm<StartPracticeFormResult> {
   formModel = signal<StartPracticeFormResult>({
     guessableField: 'translation'
   })

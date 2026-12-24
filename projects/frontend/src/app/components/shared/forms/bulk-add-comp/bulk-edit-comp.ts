@@ -12,7 +12,7 @@ import {
 import { AnimDelayWrapper } from '../../../../directives/anim-delay-wrapper'
 import { addIcon, removeIcon } from '../../../../icon-registry'
 import { RadioComp } from '../../../shared/radio-comp/radio-comp'
-import { BaseModalDirective } from '../base-modal-directive'
+import { BaseModalForm } from '../base-modal-form'
 
 export type ConfirmationType = {
   update: UserLearnablePartial[]
@@ -38,7 +38,7 @@ export type LearneblesFormType = {
   templateUrl: './bulk-edit-comp.html',
   styleUrl: './bulk-edit-comp.scss'
 })
-export class BulkEditComp extends BaseModalDirective<ConfirmationType> {
+export class BulkEditComp extends BaseModalForm<ConfirmationType> {
   private readonly PLACEHOLDER_ID = 'placeholderId'
 
   protected readonly icons = {
