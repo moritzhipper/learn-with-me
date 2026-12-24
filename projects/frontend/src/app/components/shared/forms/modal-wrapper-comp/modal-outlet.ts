@@ -28,7 +28,7 @@ export class ModalOutletComp {
 
   constructor() {
     effect(() => {
-      const instance = this.outlet()?.componentInstance as BaseModalDirective
+      const instance = this.outlet()?.componentInstance as BaseModalDirective<unknown>
 
       untracked(() => {
         if (instance) {

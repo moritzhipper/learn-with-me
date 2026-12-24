@@ -3,7 +3,7 @@ import { ReactiveFormsModule } from '@angular/forms'
 import { form, FormField, FormRoot } from '@angular/forms/signals'
 import { RadioComp } from '../../../shared/radio-comp/radio-comp'
 import { BaseForm } from '../base-form/base-form'
-import { BaseModalDirectiveNew } from '../base-modal-directive-signal'
+import { BaseModalDirective } from '../base-modal-directive'
 
 export type ConfirmCollectionDeletionType = {
   deletionType: 'dissolve' | 'remove'
@@ -15,7 +15,7 @@ export type ConfirmCollectionDeletionType = {
   templateUrl: './delete-collection-comp.html',
   styleUrl: './delete-collection-comp.scss'
 })
-export class DeleteCollectionComp extends BaseModalDirectiveNew<ConfirmCollectionDeletionType> {
+export class DeleteCollectionComp extends BaseModalDirective<ConfirmCollectionDeletionType> {
   formModel = signal<ConfirmCollectionDeletionType>({
     deletionType: 'dissolve'
   })

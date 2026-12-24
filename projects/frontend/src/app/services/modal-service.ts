@@ -1,11 +1,7 @@
 import { computed, inject, Injectable, signal } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { Router } from '@angular/router'
-import {
-  ModalComponent,
-  ModalConfigNew,
-  ModalResult
-} from '../components/shared/forms/modal-config'
+import { ModalComponent, ModalConfigNew, ModalResult } from '../components/shared/forms/modal-types'
 
 type Resolver = { resolve(result: ModalResult<any>): void }
 

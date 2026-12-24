@@ -5,7 +5,7 @@ import { BankExportOptions } from '../../../../utils/import-export-utils'
 import { InfoCard } from '../../info-card/info-card'
 import { RadioComp } from '../../radio-comp/radio-comp'
 import { BaseForm } from '../base-form/base-form'
-import { BaseModalDirectiveNew } from '../base-modal-directive-signal'
+import { BaseModalDirective } from '../base-modal-directive'
 
 export type ExportBankLocalFormResult = Pick<BankExportOptions, 'includeUserData'>
 
@@ -15,7 +15,7 @@ export type ExportBankLocalFormResult = Pick<BankExportOptions, 'includeUserData
   templateUrl: './export-bank-local-form.html',
   styleUrl: './export-bank-local-form.scss'
 })
-export class ExportBankLocalForm extends BaseModalDirectiveNew<ExportBankLocalFormResult> {
+export class ExportBankLocalForm extends BaseModalDirective<ExportBankLocalFormResult> {
   private readonly _fb = inject(NonNullableFormBuilder)
 
   protected formModel = signal<ExportBankLocalFormResult>({

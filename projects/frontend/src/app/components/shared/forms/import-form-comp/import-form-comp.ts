@@ -7,7 +7,7 @@ import { learnLanguageIcon, nextIcon, speakLanguageIcon } from '../../../../icon
 import { InfoCard } from '../../info-card/info-card'
 import { RadioComp } from '../../radio-comp/radio-comp'
 import { BaseForm } from '../base-form/base-form'
-import { BaseModalDirectiveNew } from '../base-modal-directive-signal'
+import { BaseModalDirective } from '../base-modal-directive'
 
 export type BankImportOptions = {
   strategy: 'merge' | 'new'
@@ -20,7 +20,7 @@ export type BankImportOptions = {
   templateUrl: './import-form-comp.html',
   styleUrl: './import-form-comp.scss'
 })
-export class ImportFormComp extends BaseModalDirectiveNew<BankImportOptions> {
+export class ImportFormComp extends BaseModalDirective<BankImportOptions> {
   protected readonly icons = {
     learnLanguageIcon,
     nextIcon,

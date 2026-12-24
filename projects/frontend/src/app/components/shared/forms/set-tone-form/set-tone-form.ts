@@ -2,7 +2,7 @@ import { afterNextRender, Component, input, signal } from '@angular/core'
 import { ReactiveFormsModule } from '@angular/forms'
 import { form, FormField, FormRoot, required } from '@angular/forms/signals'
 import { BaseForm } from '../base-form/base-form'
-import { BaseModalDirectiveNew } from '../base-modal-directive-signal'
+import { BaseModalDirective } from '../base-modal-directive'
 
 type ToneFormType = {
   text: string
@@ -14,7 +14,7 @@ type ToneFormType = {
   templateUrl: './set-tone-form.html',
   styleUrl: './set-tone-form.scss'
 })
-export class SetToneForm extends BaseModalDirectiveNew<ToneFormType> {
+export class SetToneForm extends BaseModalDirective<ToneFormType> {
   preset = input<string>()
 
   formModel = signal<ToneFormType>({
