@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core'
 import { BankUser, LanguageConfig } from '@shared/types'
-import { ExportBankLocalForm } from '../../components/shared/forms/export-bank-local-form/export-bank-local-form'
-import { ImportFormComp } from '../../components/shared/forms/import-form-comp/import-form-comp'
+import { BankExportLocalForm } from '../../components/shared/forms/bank-export-local-form/bank-export-local-form'
+import { BankImportForm } from '../../components/shared/forms/bank-import-form/bank-import-form'
 import { LearnablesStore } from '../../store/learnables-store'
 import { mapBankToExportable } from '../../utils/import-export-utils'
 import { ModalService } from '../modal-service'
@@ -61,7 +61,7 @@ export class DebugHelper {
       learning: 'Dutch'
     }
 
-    const result = await this.ms.openComp(ImportFormComp, {
+    const result = await this.ms.openComp(BankImportForm, {
       bank,
       activeBankLanguage: activeBankLang
     })
@@ -77,7 +77,7 @@ export class DebugHelper {
   }
 
   async triggerExportBankForm() {
-    this.ms.openComp(ExportBankLocalForm)
+    this.ms.openComp(BankExportLocalForm)
   }
 
   triggerToast(config: ToastOptions) {

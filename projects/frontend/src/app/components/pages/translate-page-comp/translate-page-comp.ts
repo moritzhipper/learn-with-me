@@ -11,8 +11,8 @@ import { LearnablesStore } from '../../../store/learnables-store'
 import { LearnableComp } from '../../shared/banks-and-collections/learnable-comp/learnable-comp'
 import { Bubble } from '../../shared/bubbles/bubble/bubble'
 import { Bubbles } from '../../shared/bubbles/bubbles'
-import { CollectionAddComp } from '../../shared/forms/collection-add-comp/collection-add-comp'
-import { SetToneForm } from '../../shared/forms/set-tone-form/set-tone-form'
+import { CollectionAddForm } from '../../shared/forms/collection-add-form/collection-add-form'
+import { ToneSetForm } from '../../shared/forms/tone-set-form/tone-set-form'
 import { InfoCard } from '../../shared/info-card/info-card'
 import { PageWrapper } from '../page-wrapper/page-wrapper'
 import { MagicTranslate } from './magic-translate/magic-translate'
@@ -78,7 +78,7 @@ export class TranslatePageComp {
   protected tone = computed(() => this.ls.activeBank().translations.tone)
 
   protected async setTone() {
-    const result = await this.modalService.openComp(SetToneForm, {
+    const result = await this.modalService.openComp(ToneSetForm, {
       preset: this.tone()
     })
     if (result.type === 'cancel') return
@@ -120,7 +120,7 @@ export class TranslatePageComp {
 
     const collections = this.ls.activeBank().collections
 
-    const result = await this.modalService.openComp(CollectionAddComp, {
+    const result = await this.modalService.openComp(CollectionAddForm, {
       collections,
       cardIds: selectedCards.map((c) => c.id)
     })

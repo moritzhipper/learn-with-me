@@ -13,9 +13,9 @@ import { LearnablesStore } from '../../../store/learnables-store'
 import { SettingsStore } from '../../../store/settings-store'
 import { BankSettingsComp } from '../../shared/banks-and-collections/bank-settings-comp/bank-settings-comp'
 import { CardsStack } from '../../shared/banks-and-collections/cards-stack/cards-stack'
-import { ConfirmFormComp } from '../../shared/forms/confirm-form-comp/confirm-form-comp'
-import { EditBankComp } from '../../shared/forms/edit-bank-comp/edit-bank-comp'
-import { ExportBankLocalForm } from '../../shared/forms/export-bank-local-form/export-bank-local-form'
+import { ConfirmForm } from '../../shared/forms/confirm-form/confirm-form'
+import { BankEditForm } from '../../shared/forms/bank-edit-form/bank-edit-form'
+import { BankExportLocalForm } from '../../shared/forms/bank-export-local-form/bank-export-local-form'
 import { PageHeaderComp } from '../../shared/page-header-comp/page-header-comp'
 import { PageWrapper } from '../page-wrapper/page-wrapper'
 import { SettingsItemComp } from './settings-item-comp/settings-item-comp'
@@ -75,7 +75,7 @@ export class SettingsComp {
   }
 
   async reset() {
-    const result = await this._modalService.openComp(ConfirmFormComp, {
+    const result = await this._modalService.openComp(ConfirmForm, {
       message: 'Reset everything',
       warning: `All cards, banks, collections and cards will be removed from your device.`,
       label: 'Yup, do it!'
@@ -88,7 +88,7 @@ export class SettingsComp {
   }
 
   async createNewBank() {
-    const result = await this._modalService.openComp(EditBankComp)
+    const result = await this._modalService.openComp(BankEditForm)
     if (result.type !== 'confirm') return
 
     const id = this.ls.createBank(result.value)
@@ -100,7 +100,7 @@ export class SettingsComp {
   }
 
   async editBank(bank: BankUser) {
-    const result = await this._modalService.openComp(EditBankComp, {
+    const result = await this._modalService.openComp(BankEditForm, {
       preset: bank
     })
     if (result.type !== 'confirm') return
@@ -113,7 +113,7 @@ export class SettingsComp {
   }
 
   async deleteBank(id: string) {
-    const result = await this._modalService.openComp(ConfirmFormComp, {
+    const result = await this._modalService.openComp(ConfirmForm, {
       message: `Delete this Bank?`
     })
 
@@ -130,7 +130,7 @@ export class SettingsComp {
   }
 
   async downloadBank(bank: BankUser) {
-    const result = await this._modalService.openComp(ExportBankLocalForm)
+    const result = await this._modalService.openComp(BankExportLocalForm)
     if (result.type !== 'confirm') return
 
     this._sharedBankS.saveBankToDevice(bank, result.value)

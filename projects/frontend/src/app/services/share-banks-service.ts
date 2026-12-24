@@ -3,9 +3,9 @@ import { BankShareBase, BankShareViaDB, BankUser } from '@shared/types'
 import { config } from '../../config'
 import {
   BankImportOptions,
-  ImportFormComp
-} from '../components/shared/forms/import-form-comp/import-form-comp'
-import { ShareFormComp } from '../components/shared/forms/share-form-comp/share-form-comp'
+  BankImportForm
+} from '../components/shared/forms/bank-import-form/bank-import-form'
+import { BankShareForm } from '../components/shared/forms/bank-share-form/bank-share-form'
 import { LearnablesStore } from '../store/learnables-store'
 import {
   BankExportOptions,
@@ -101,7 +101,7 @@ export class ShareBanksService {
 
   async shareBank(bank: BankUser, onlyForCollectionIds?: string[]): Promise<void> {
     const mappedBank = mapBankToExportable(bank, { onlyForCollectionIds, includeUserData: false })
-    const result = await this.modalService.openComp(ShareFormComp, { bank: mappedBank })
+    const result = await this.modalService.openComp(BankShareForm, { bank: mappedBank })
 
     if (result.type !== 'confirm') return
 
@@ -124,7 +124,7 @@ export class ShareBanksService {
 
   async importOnlineBank(bank: BankShareViaDB): Promise<void> {
     const activeBankLanguage = this.store.activeBank().language
-    const result = await this.modalService.openComp(ImportFormComp, {
+    const result = await this.modalService.openComp(BankImportForm, {
       activeBankLanguage,
       bank
     })
@@ -139,7 +139,7 @@ export class ShareBanksService {
     try {
       const bank = await this.readFile(file)
       const activeBankLanguage = this.store.activeBank().language
-      const result = await this.modalService.openComp(ImportFormComp, {
+      const result = await this.modalService.openComp(BankImportForm, {
         activeBankLanguage,
         bank
       })

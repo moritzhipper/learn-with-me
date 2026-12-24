@@ -20,9 +20,9 @@ import {
 } from '../../../utils/genaral-utils'
 import { ConfidenceStats } from '../confidence/confidence-stats/confidence-stats'
 import {
-  StartPracticeForm,
+  PracticeStartForm,
   StartPracticeFormConfig
-} from '../forms/start-practice-form/start-practice-form'
+} from '../forms/practice-start-form/practice-start-form'
 import { SpacedRepetitionTimeline } from '../spaced-repetition-timeline/spaced-repetition-timeline'
 
 type PracticeConfigQuickAction<T extends PracticeConfig['type']> = {
@@ -133,7 +133,7 @@ export class PracticeQuickActions {
       hasActivePractice
     }
 
-    const resetAndDirectionConfirmChoice = await this.modalService.openComp(StartPracticeForm, {
+    const resetAndDirectionConfirmChoice = await this.modalService.openComp(PracticeStartForm, {
       config: modalConfig
     })
 

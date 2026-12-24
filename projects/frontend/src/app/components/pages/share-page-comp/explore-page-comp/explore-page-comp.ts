@@ -15,7 +15,7 @@ import { LearnablesStore } from '../../../../store/learnables-store'
 import { ApiFetchState, ExplorePageCategoryConfig } from '../../../../types/types'
 import { CardsStack } from '../../../shared/banks-and-collections/cards-stack/cards-stack'
 import { SharedBankComp } from '../../../shared/banks-and-collections/shared-bank-comp/shared-bank-comp'
-import { SelectLanguageMatchComp } from '../../../shared/forms/select-language-match-comp/select-language-match-comp'
+import { LanguageMatchSelectForm } from '../../../shared/forms/language-match-select-form/language-match-select-form'
 import { InfoCard } from '../../../shared/info-card/info-card'
 import { LanguageMatch } from '../../../shared/language-match/language-match'
 import { LoadingSpinner } from '../../../shared/loading-spinner/loading-spinner'
@@ -181,7 +181,7 @@ export class ExplorePageComp {
   }
 
   async changeLanguageMatch() {
-    const result = await this._modalService.openComp(SelectLanguageMatchComp, {
+    const result = await this._modalService.openComp(LanguageMatchSelectForm, {
       preset: {
         learning: this.params().learning,
         speaking: this.params().speaking
