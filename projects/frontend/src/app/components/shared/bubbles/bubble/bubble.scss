@@ -1,5 +1,6 @@
 :host {
   display: block;
+  animation-direction: both;
 }
 
 .bubble {
@@ -56,20 +57,19 @@
     animation: fly-in-bubble var(--duration-3) var(--overshot) both;
     animation-delay: calc(0.05s * #{$i});
   }
+}
 
-  :host.fly-out-bubble-#{$i} {
-    z-index: -1;
-    animation: fly-out-bubble var(--duration-0) both;
-    animation-delay: calc(0.1s - 0.03s * #{$i});
-  }
+:host.fly-out-bubble {
+  z-index: -1;
+  animation: fly-out-bubble var(--duration-0) both;
 }
 
 .pop-in {
-  animation: fly-out-bubble var(--duration-0) ease reverse;
+  animation: count-anim var(--duration-0) ease reverse;
 }
 
 .pop-out {
-  animation: fly-out-bubble var(--duration-0);
+  animation: count-anim var(--duration-0);
 }
 
 @keyframes fly-in-bubble {
@@ -83,6 +83,15 @@
 @keyframes fly-out-bubble {
   to {
     opacity: 0;
-    scale: 0.6;
+    scale: 0.8;
+    translate: 5px;
+  }
+}
+
+@keyframes count-anim {
+  to {
+    opacity: 0;
+    scale: 0.9;
+    translate: -2px 2px;
   }
 }
