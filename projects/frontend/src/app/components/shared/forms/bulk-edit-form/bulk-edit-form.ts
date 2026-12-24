@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common'
-import { afterRenderEffect, Component, input, signal } from '@angular/core'
+import { afterRenderEffect, Component, computed, input, signal } from '@angular/core'
 import { ReactiveFormsModule } from '@angular/forms'
-import { applyEach, form, FormField, FormRoot, minLength, required } from '@angular/forms/signals'
+import { applyEach, form, FormField, FormRoot, required } from '@angular/forms/signals'
 import { NgIcon } from '@ng-icons/core'
 import {
   LearnableBase,
@@ -14,7 +14,7 @@ import { addIcon, removeIcon } from '../../../../icon-registry'
 import { Radio } from '../../../shared/radio/radio'
 import { BaseModalForm } from '../base-modal-form'
 
-export type ConfirmationType = {
+export type ChangeSummary = {
   update: UserLearnablePartial[]
   add: LearnableBase[]
   deleteIDs: string[]
@@ -38,9 +38,7 @@ export type LearneblesFormType = {
   templateUrl: './bulk-edit-form.html',
   styleUrl: './bulk-edit-form.scss'
 })
-export class BulkEditForm extends BaseModalForm<ConfirmationType> {
-  private readonly PLACEHOLDER_ID = 'placeholderId'
-
+export class BulkEditForm extends BaseModalForm<ChangeSummary> {
   protected readonly icons = {
     addIcon,
     removeIcon
@@ -48,7 +46,10 @@ export class BulkEditForm extends BaseModalForm<ConfirmationType> {
 
   learnables = input<UserLearnable[]>()
   singleEdit = input<boolean>(false)
-  deletedLIDs = signal<string[]>([])
+
+  protected readonly changes = computed<ChangeSummary>(() => {
+    return this.summarizeChanges(this.formModel().learnables)
+  })
 
   formModel = signal<LearneblesFormType>({
     learnables: []
@@ -57,8 +58,6 @@ export class BulkEditForm extends BaseModalForm<ConfirmationType> {
   form = form(
     this.formModel,
     (schemaPath) => {
-      minLength(schemaPath.learnables, 1)
-
       applyEach(schemaPath.learnables, (item) => {
         required(item.lexeme)
         required(item.translation)
@@ -67,7 +66,10 @@ export class BulkEditForm extends BaseModalForm<ConfirmationType> {
     },
     {
       submission: {
-        action: this.confirmForm
+        action: async (field) => {
+          const changes = this.summarizeChanges(field().value().learnables)
+          this.confirm(changes)
+        }
       }
     }
   )
@@ -94,12 +96,10 @@ export class BulkEditForm extends BaseModalForm<ConfirmationType> {
     }))
   }
 
-  removeLearnable(index: number): void {
-    // const removedLId = this.learnablesFormArray.at(index).value.id
-    // if (removedLId) this.deletedLIDs.update((ids) => [...ids, removedLId])
-    // this.learnablesFormArray.removeAt(index)
-
-    this.form
+  removeLearnable(id: string): void {
+    this.formModel.update((v) => ({
+      learnables: v.learnables.filter((l) => l.id != id)
+    }))
   }
 
   private newEmptyLearnable(): LearnableBaseWithID {
@@ -112,13 +112,11 @@ export class BulkEditForm extends BaseModalForm<ConfirmationType> {
       type: 'word',
       notes: '',
       createdAt: new Date(),
-      id: this.PLACEHOLDER_ID
+      id: crypto.randomUUID()
     }
   }
 
-  async confirmForm() {
-    const learnables = this.form().value().learnables
-
+  private summarizeChanges(learnables: LearnableBaseWithID[]): ChangeSummary {
     // learnables which came from preset, that the user wants to update
     const update = learnables.filter((v) => v.id)
 
@@ -129,10 +127,10 @@ export class BulkEditForm extends BaseModalForm<ConfirmationType> {
     const formIDs = learnables.map((l) => l.id)
     const deleteIDs = presetIDs.filter((id) => !formIDs.includes(id))
 
-    this.confirm({
+    return {
       deleteIDs,
       update,
       add
-    })
+    }
   }
 }

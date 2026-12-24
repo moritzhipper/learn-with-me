@@ -1,13 +1,7 @@
-<form
-  [formRoot]="form"
-  (ngSubmit)="confirmForm()"
-  class="modal"
-  lizAnimDelayWrapper
-  applyClass="fly-in-y"
->
+<form [formRoot]="form" class="modal" lizAnimDelayWrapper applyClass="fly-in-y">
   <div class="learnables" #animItem>
-    @for (learnable of form.learnables; track learnable.id; let i = $index) {
-      <div class="learnable" [formGroupName]="i">
+    @for (learnable of form.learnables; track learnable; let i = $index) {
+      <div class="learnable">
         <liz-radio
           id="type-{{ i }}"
           [formField]="learnable.type"
@@ -17,7 +11,11 @@
           ]"
           label="type"
         />
-        <button type="button" class="small remove has-icon" (click)="removeLearnable(i)">
+        <button
+          type="button"
+          class="small remove has-icon"
+          (click)="removeLearnable(learnable.id().value())"
+        >
           <ng-icon [svg]="icons.removeIcon" size="20" />
         </button>
         <div class="fake-card wide">
@@ -53,12 +51,15 @@
 
   <div class="navigation">
     <div class="info">
-      <span class="big">
-        @if (deletedLIDs().length !== 0) {
-          {{ deletedLIDs().length }}
+      <p>
+        @let deletedCount = changes().deleteIDs.length;
+        @if (deletedCount) {
+          <strong>
+            {{ deletedCount }}
+          </strong>
           cards will be deleted
         }
-      </span>
+      </p>
     </div>
     @if (!singleEdit()) {
       <button

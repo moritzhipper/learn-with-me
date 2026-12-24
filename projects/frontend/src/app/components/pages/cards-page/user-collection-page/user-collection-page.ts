@@ -24,9 +24,9 @@ import { Bubbles } from '../../../shared/bubbles/bubbles'
 import { ConfidenceStats } from '../../../shared/confidence/confidence-stats/confidence-stats'
 import { BulkEditForm } from '../../../shared/forms/bulk-edit-form/bulk-edit-form'
 import { CollectionAddForm } from '../../../shared/forms/collection-add-form/collection-add-form'
-import { ConfirmForm } from '../../../shared/forms/confirm-form/confirm-form'
 import { CollectionDeleteForm } from '../../../shared/forms/collection-delete-form/collection-delete-form'
 import { CollectionEditForm } from '../../../shared/forms/collection-edit-form/collection-edit-form'
+import { ConfirmForm } from '../../../shared/forms/confirm-form/confirm-form'
 import {
   PracticeStartForm,
   StartPracticeFormConfig
@@ -248,6 +248,7 @@ export class UserCollectionPage {
     const collection = this.collection()
     if (collection) {
       this.ls.updateCollection({ id: collection.id, addIDs: idsOfAllAdded })
+      this.selector.reset()
     }
   }
 
