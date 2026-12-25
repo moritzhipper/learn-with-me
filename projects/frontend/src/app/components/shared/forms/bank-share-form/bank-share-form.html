@@ -7,7 +7,7 @@
 >
   <liz-radio
     label="Time online"
-    formControlName="ttlMinutes"
+    [formField]="form.ttlMinutes"
     [config]="[
       {
         value: 5,
@@ -29,7 +29,7 @@
   />
   <liz-radio
     label="Make community bank"
-    formControlName="isCommunityBank"
+    [formField]="form.isCommunityBank"
     [config]="[
       {
         value: true,

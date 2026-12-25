@@ -6,11 +6,10 @@
   @for (option of config(); track option) {
     <label>
       <input
-        [disabled]="isDisabled()"
+        [disabled]="disabled()"
         type="radio"
-        [checked]="option.value === value"
-        (change)="setValue(option.value)"
-        (blur)="onTouched()"
+        [checked]="option.value === value()"
+        (change)="value.set(option.value)"
       />
 
       <span
