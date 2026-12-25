@@ -119,8 +119,6 @@ export class StatsPage {
   }
 
   getCollectionNameFromId(id: string) {
-    return (
-      this.ls.activeBank().collections.find((c) => c.id === id)?.name || '( Deleted Collection )'
-    )
+    return this.ls.activeBank().collections.find((c) => c.id === id)?.name || '( Deleted )'
   }
 }
