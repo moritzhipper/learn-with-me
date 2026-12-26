@@ -1,9 +1,11 @@
 import { Component, effect, input, model } from '@angular/core'
 import { FormValueControl } from '@angular/forms/signals'
 import { IconType, NgIcon } from '@ng-icons/core'
+import { LizSize, LizVariantBase } from '../input-types'
 
 type RadioCompValueType = string | number | boolean | null
-export type RadioCompInputConfig = {
+
+export type LizRadioConfig = {
   label?: string
   icon?: IconType
   value: RadioCompValueType
@@ -16,14 +18,16 @@ export type RadioCompInputConfig = {
   styleUrl: './radio.scss',
   host: {
     '[class.disabled]': 'disabled()',
-    '[class]': 'size()'
+    '[class]': '[size(), variant()]'
   }
 })
 export class Radio implements FormValueControl<RadioCompValueType> {
-  config = input.required<RadioCompInputConfig>()
+  config = input.required<LizRadioConfig>()
   label = input<string>()
   disabled = input(false)
-  size = input<'small' | 'medium'>('small')
+
+  size = input<LizSize>('small')
+  variant = input<LizVariantBase>('secondary')
 
   value = model<RadioCompValueType>(null)
 

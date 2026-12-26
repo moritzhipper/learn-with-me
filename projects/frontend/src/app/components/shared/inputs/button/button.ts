@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core'
+import { LizSize, LizVariantBase } from '../input-types'
 
-export type LizSize = 'small' | 'medium' | 'big'
-export type LizVariant = 'primary' | 'secondary' | 'tertiary' | 'warn'
+export type LizVariantButton = LizVariantBase | 'tertiary' | 'warn'
 
 @Component({
   imports: [],
@@ -13,6 +13,6 @@ export type LizVariant = 'primary' | 'secondary' | 'tertiary' | 'warn'
   }
 })
 export class Button {
-  readonly variant = input<LizVariant>('primary')
+  readonly variant = input<LizVariantButton>('primary')
   readonly size = input<LizSize>('big')
 }

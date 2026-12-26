@@ -11,7 +11,7 @@ import { AiService } from '../../../../services/ai/ai.service'
 import { ToastService } from '../../../../services/toast-service'
 import { LearnablesStore } from '../../../../store/learnables-store'
 import { LearnableCreationConfig } from '../../../../types/types'
-import { Radio } from '../../../shared/radio/radio'
+import { Radio } from '../../../shared/inputs/radio/radio'
 
 type FormType = {
   mode: 'extract' | 'generate'

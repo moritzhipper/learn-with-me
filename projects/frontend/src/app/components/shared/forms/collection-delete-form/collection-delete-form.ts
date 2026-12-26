@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core'
 import { ReactiveFormsModule } from '@angular/forms'
 import { form, FormField, FormRoot } from '@angular/forms/signals'
-import { Radio } from '../../../shared/radio/radio'
+import { Radio } from '../../inputs/radio/radio'
 import { BaseForm } from '../base-form/base-form'
 import { BaseModalForm } from '../base-modal-form'
 

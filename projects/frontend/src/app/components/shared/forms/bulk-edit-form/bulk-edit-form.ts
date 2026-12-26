@@ -11,8 +11,8 @@ import {
 } from '@shared/types'
 import { AnimDelayWrapper } from '../../../../directives/anim-delay-wrapper'
 import { addIcon, removeIcon } from '../../../../icon-registry'
-import { Radio } from '../../../shared/radio/radio'
 import { Button } from '../../inputs/button/button'
+import { Radio } from '../../inputs/radio/radio'
 import { BaseModalForm } from '../base-modal-form'
 
 export type ChangeSummary = {

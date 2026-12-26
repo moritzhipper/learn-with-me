@@ -1,4 +1,4 @@
-<liz-page-wrapper [icon]="designIcon">
+<liz-page-wrapper [icon]="icons.designIcon">
   <liz-page-header title="Design" />
 
   <h2 class="indent first">Buttons</h2>
@@ -16,11 +16,17 @@
   <div class="showcase">
     <button liz-button>
       With icon
-      <ng-icon [svg]="designIcon" />
+      <ng-icon [svg]="icons.designIcon" />
     </button>
   </div>
 
   <h2 class="indent">Radio</h2>
 
-  <div class="showcase"></div>
+  <div class="showcase">
+    <liz-radio label="Label text" value="Option 1" [config]="radioConf" />
+    <liz-radio label="Label text" value="Option 1" size="medium" [config]="radioConf" />
+  </div>
+  <div class="showcase">
+    <liz-radio label="Label text" value="Option 1" [config]="radioConfIcon" />
+  </div>
 </liz-page-wrapper>

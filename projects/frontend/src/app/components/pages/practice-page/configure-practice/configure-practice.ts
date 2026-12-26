@@ -8,7 +8,7 @@ import { LearnablesFilterConfig } from '../../../../types/types'
 import { aggregateConfidence } from '../../../../utils/genaral-utils'
 import { filterLearnables } from '../../../../utils/learnables-filter'
 import { ConfidenceDots } from '../../../shared/confidence/confidence-dots/confidence-dots'
-import { Radio } from '../../../shared/radio/radio'
+import { Radio } from '../../../shared/inputs/radio/radio'
 import { SwiperPageLayout } from '../practice/swiper-page-layout/swiper-page-layout'
 
 type SelectOption = {

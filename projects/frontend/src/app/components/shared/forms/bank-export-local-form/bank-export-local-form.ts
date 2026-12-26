@@ -3,7 +3,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms'
 import { form, FormField, FormRoot } from '@angular/forms/signals'
 import { BankExportOptions } from '../../../../utils/import-export-utils'
 import { InfoCard } from '../../info-card/info-card'
-import { Radio } from '../../radio/radio'
+import { Radio } from '../../inputs/radio/radio'
 import { BaseForm } from '../base-form/base-form'
 import { BaseModalForm } from '../base-modal-form'
 

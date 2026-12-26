@@ -8,7 +8,7 @@ import { ConfidenceAggregate } from '../../../../utils/genaral-utils'
 import { ConfidenceDots } from '../../confidence/confidence-dots/confidence-dots'
 import { ConfidenceStats } from '../../confidence/confidence-stats/confidence-stats'
 import { InfoCard } from '../../info-card/info-card'
-import { Radio } from '../../radio/radio'
+import { Radio } from '../../inputs/radio/radio'
 import { BaseForm } from '../base-form/base-form'
 import { BaseModalForm } from '../base-modal-form'
 

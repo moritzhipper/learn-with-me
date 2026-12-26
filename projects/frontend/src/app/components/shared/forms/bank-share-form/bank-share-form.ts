@@ -2,7 +2,7 @@ import { Component, computed, inject, input, signal } from '@angular/core'
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms'
 import { form, FormField, FormRoot } from '@angular/forms/signals'
 import { BankShareConfig, BankUser } from '@shared/types'
-import { Radio } from '../../radio/radio'
+import { Radio } from '../../inputs/radio/radio'
 import { BaseForm } from '../base-form/base-form'
 import { BaseModalForm } from '../base-modal-form'
 
