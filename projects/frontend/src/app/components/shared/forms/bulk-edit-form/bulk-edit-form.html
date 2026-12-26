@@ -73,7 +73,11 @@
         <ng-icon [svg]="icons.addIcon" />
       </button>
     }
-    <button type="button" class="big cancel" #animItem (click)="cancel()">Cancel</button>
-    <button type="submit" class="submit" #animItem [disabled]="form().invalid()">Save</button>
+    <button liz-button variant="secondary" type="button" #animItem (click)="cancel()">
+      Cancel
+    </button>
+    <button type="submit" liz-button variant="primary" #animItem [disabled]="form().invalid()">
+      Save
+    </button>
   </div>
 </form>

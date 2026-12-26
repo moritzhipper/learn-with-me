@@ -1,0 +1,10 @@
+.showcase {
+  border: 1px solid var(--col-accent);
+  border-radius: var(--radius-2);
+  gap: var(--distance-4);
+  padding: var(--distance-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}

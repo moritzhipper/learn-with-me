@@ -1,10 +1,12 @@
 <liz-page-wrapper icon="settings" [icon]="icons.settingsPageIcon">
   <liz-page-header title="Settings" />
   <h2 class="indent first banks">
-    My Banks
+    <span class="mr-auto"> My Banks </span>
 
-    <button class="ml-auto small has-icon">Import <ng-icon [svg]="icons.uploadIcon" /></button>
-    <button class="small has-icon" (click)="createNewBank()">
+    <button liz-button variant="tertiary" size="small">
+      Import <ng-icon [svg]="icons.uploadIcon" />
+    </button>
+    <button liz-button variant="tertiary" size="small" (click)="createNewBank()">
       Create <ng-icon [svg]="icons.addIcon" />
     </button>
   </h2>
@@ -30,7 +32,7 @@
         Add your OpenAI API key here to use AI based features such as automatic creation of
         learnables.
       </p>
-      <label class="input">
+      <label action>
         <span> OpenAI API-key </span>
         <input type="password" [value]="apiKey()" (input)="updateKey($event)" />
       </label>
@@ -40,42 +42,46 @@
       <p class="description">
         Delete all of your data from this device. Data you shared with the community will remain.
       </p>
-      <button class="primary big delete input" (click)="reset()">Reset all data</button>
+      <button action liz-button variant="warn" (click)="reset()">Reset all data</button>
     </liz-settings-item>
     @if (isProduction === false) {
       <liz-settings-item header="Debug">
         <p class="description">For development purposes only.</p>
-        <div class="input debug">
-          <button class="primary small" (click)="triggerImportBankForm('single')">
+        <div action>
+          <button liz-button size="small" (click)="triggerImportBankForm('single')">
             Trigger single bank import
           </button>
-          <button class="primary small" (click)="triggerImportBankForm('multiple')">
+          <button liz-button size="small" (click)="triggerImportBankForm('multiple')">
             Trigger multi bank import
           </button>
-          <button class="primary small" (click)="triggerImportBankForm('multiple', 'invert-match')">
+          <button
+            liz-button
+            size="small"
+            (click)="triggerImportBankForm('multiple', 'invert-match')"
+          >
             Trigger invert match import
           </button>
-          <button class="primary small" (click)="triggerImportBankForm('multiple', 'no-match')">
+          <button liz-button size="small" (click)="triggerImportBankForm('multiple', 'no-match')">
             Trigger non match import
           </button>
-          <button class="primary small" (click)="triggerImportBankForm('multiple', 'match')">
+          <button liz-button size="small" (click)="triggerImportBankForm('multiple', 'match')">
             Trigger match import
           </button>
 
-          <button class="primary small" (click)="triggerExportBankForm()">
+          <button liz-button size="small" (click)="triggerExportBankForm()">
             Trigger export bank
           </button>
         </div>
       </liz-settings-item>
       <liz-settings-item header="Toasts">
         <p class="description">For development purposes only.</p>
-        <div class="input debug">
-          <button class="primary small" (click)="triggerToast('info')">Trigger info</button>
-          <button class="primary small" (click)="triggerToast('error')">Trigger error</button>
-          <button class="primary small" (click)="triggerToast('info', true)">
+        <div action>
+          <button liz-button size="small" (click)="triggerToast('info')">Trigger info</button>
+          <button liz-button size="small" (click)="triggerToast('error')">Trigger error</button>
+          <button liz-button size="small" (click)="triggerToast('info', true)">
             Trigger info with header
           </button>
-          <button class="primary small" (click)="triggerToast('error', true)">
+          <button liz-button size="small" (click)="triggerToast('error', true)">
             Trigger error with header
           </button>
         </div>

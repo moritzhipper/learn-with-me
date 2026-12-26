@@ -13,9 +13,10 @@ import { LearnablesStore } from '../../../store/learnables-store'
 import { SettingsStore } from '../../../store/settings-store'
 import { BankSettings } from '../../shared/banks-and-collections/bank-settings/bank-settings'
 import { CardsStack } from '../../shared/banks-and-collections/cards-stack/cards-stack'
-import { ConfirmForm } from '../../shared/forms/confirm-form/confirm-form'
 import { BankEditForm } from '../../shared/forms/bank-edit-form/bank-edit-form'
 import { BankExportLocalForm } from '../../shared/forms/bank-export-local-form/bank-export-local-form'
+import { ConfirmForm } from '../../shared/forms/confirm-form/confirm-form'
+import { Button } from '../../shared/inputs/button/button'
 import { PageHeader } from '../../shared/page-header/page-header'
 import { PageWrapper } from '../page-wrapper/page-wrapper'
 import { SettingsItem } from './settings-item/settings-item'
@@ -29,7 +30,8 @@ import { SettingsItem } from './settings-item/settings-item'
     SettingsItem,
     PageWrapper,
     CardsStack,
-    NgIcon
+    NgIcon,
+    Button
   ],
   templateUrl: './settings-page.html',
   styleUrl: './settings-page.scss'

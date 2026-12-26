@@ -1,0 +1,67 @@
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--distance-2);
+  border: none;
+
+  transition-property:
+    background-color, opacity, outline, color, box-shadow, padding, rotate, border, margin;
+  transition-duration: var(--duration-0);
+  transition-timing-function: ease-out;
+  white-space: nowrap;
+  border-radius: var(--radius-1);
+
+  ng-icon {
+    display: block;
+    font-size: 1lh;
+  }
+
+  // sizes
+  &.small {
+    padding: var(--distance-1) var(--distance-4);
+    line-height: var(--line-height-0);
+    font-size: var(--font-size-0);
+    font-weight: var(--font-weight-bold);
+  }
+  &.medium {
+    padding: var(--distance-2) var(--distance-4);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-1);
+    font-size: var(--font-size-1);
+  }
+  &.big {
+    padding: var(--distance-3) var(--distance-5);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-1);
+    font-size: var(--font-size-1);
+  }
+
+  // variants
+  &.primary {
+    background-color: var(--col-primary);
+    color: var(--col-bg);
+  }
+  &.secondary {
+    background-color: var(--col-accent);
+    color: var(--col-text);
+  }
+  &.tertiary {
+    background-color: rgb(from var(--col-accent) r g b / var(--opacity-0));
+  }
+
+  &.warn {
+    background-color: var(--col-warning);
+    color: var(--col-text);
+  }
+
+  &.ghost {
+    background-color: inherit;
+  }
+
+  &[disabled] {
+    opacity: var(--opacity-1);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+}

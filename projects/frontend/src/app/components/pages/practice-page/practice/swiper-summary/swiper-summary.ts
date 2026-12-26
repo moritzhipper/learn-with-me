@@ -47,11 +47,11 @@ export class SwiperSummary {
   }
 
   protected readonly subHeader: Record<PracticeRating, string> = {
-    noteven: 'You showed up, and that is what counts.',
-    atleast: 'That means you tried!',
-    okay: 'Not Bad.',
+    noteven: 'Believe in yourself!',
+    atleast: 'Well, you showed up!',
+    okay: 'Not Bad!',
     good: 'Well Done!',
-    excellent: 'Extremely impressive.'
+    excellent: 'Impressive stuff!'
   }
 
   finish = output<void>()

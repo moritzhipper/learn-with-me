@@ -4,6 +4,7 @@ import { AboutPage } from './components/pages/about-page/about-page'
 import { CardsPage } from './components/pages/cards-page/cards-page'
 import { UserCollectionPage } from './components/pages/cards-page/user-collection-page/user-collection-page'
 import { DashboardPage } from './components/pages/dashboard-page/dashboard-page'
+import { DesignPage } from './components/pages/design-page/design-page'
 import { PracticePage } from './components/pages/practice-page/practice-page'
 import { SettingsPage } from './components/pages/settings-page/settings-page'
 import { StatsPage } from './components/pages/stats-page/stats-page'
@@ -28,7 +29,11 @@ export const routes: Routes = [
     title: 'LinogLizard | Hi',
     component: AboutPage
   },
-
+  {
+    path: 'design',
+    title: 'LinogLizard | Design',
+    component: DesignPage
+  },
   {
     path: '',
     canActivate: [onboardedGuard.is],

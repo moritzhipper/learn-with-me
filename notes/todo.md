@@ -1,16 +1,11 @@
 # ToDo
 
+## Buttons
+
+- remove now dead styles form comp files
+- make the form buttons also disabled automatically -> form as optional property of baseDirective?
+
 ## Forms
-
-- clean up bulk edit -> add csv toggle after
-- bulk edit -> clean up add delete rename logic
-- after all migrate -> test all, check if input disabled and stuff works
-- resolve base form cancel through inject?
-- migrate CVA to signal form api
-- streamline form comp naming schema
-- rename new directive, remove old
-
-- show the quick practice cards more restrictive -> less overlap with collections
 
 ## Onboarding / About -> RIGHTNOW
 

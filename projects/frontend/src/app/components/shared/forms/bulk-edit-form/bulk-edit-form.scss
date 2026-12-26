@@ -48,7 +48,7 @@ form {
       opacity: var(--opacity-1);
     }
 
-    .submit {
+    button[type='submit'] {
       grid-area: 2 / 3 / 3 / 4;
     }
 

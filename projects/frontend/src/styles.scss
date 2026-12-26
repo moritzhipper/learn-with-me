@@ -114,15 +114,6 @@ button {
     gap: var(--distance-2);
   }
 
-  &[type='submit'] {
-    font-weight: var(--font-weight-bold);
-    font-size: var(--font-size-1);
-    padding: var(--distance-3) var(--distance-5);
-    background-color: var(--col-primary);
-    color: var(--col-bg);
-    border-radius: var(--radius-1);
-  }
-
   &[disabled] {
     box-shadow: none;
   }

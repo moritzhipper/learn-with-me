@@ -35,6 +35,7 @@ import {
   remixNavigationFill,
   remixPantoneFill,
   remixPencilFill,
+  remixPencilRuler2Fill,
   remixQuestionFill,
   remixReplyFill,
   remixSettings3Fill,
@@ -68,6 +69,7 @@ export const cardsPageIcon = remixPantoneFill
 export const settingsPageIcon = remixSettings3Fill
 export const translatePageIcon = remixTranslate
 export const onboardingIcon = remixSunFill
+export const designIcon = remixPencilRuler2Fill
 
 // Practice
 export const imageExtractIcon = remixCamera4Fill
@@ -108,3 +110,5 @@ export const calendarIcon = remixCalendar2Fill
 // Interface
 export const magicIcon = remixMagicFill
 export const navigationMenuIcon = remixMenuUnfold2Line
+
+//

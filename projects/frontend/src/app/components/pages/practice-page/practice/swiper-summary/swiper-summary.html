@@ -1,32 +1,32 @@
 @let sum = summary();
-<liz-swiper-page-layout lizAnimDelayWrapper applyClass="pop-in">
-  <div swiper-top class="overview" #animItem>
-    <liz-practice-rating-indicator [rating]="sum.rating" showNotEven />
+<liz-swiper-page-layout>
+  <div swiper-top class="overview" lizAnimDelayWrapper applyClass="pop-in">
+    <liz-practice-rating-indicator [rating]="sum.rating" showNotEven #animItem />
 
-    <liz-practice-stats [guesses]="sum.guesses" class="pt-2 pb-5 text size-2" />
-
-    <p class="size-3 bold pb-6">You got {{ sum.guessedRightPercent }}% right!</p>
-    <p class="size-2 bold light">{{ subHeader[sum.rating] }}</p>
+    <div class="rating" #animItem>
+      <p class="size-4 bold header">{{ subHeader[sum.rating] }}</p>
+      <liz-practice-stats [guesses]="sum.guesses" class="text size-1 light" />
+    </div>
   </div>
-  <div swiper-navigation>
+  <div swiper-navigation class="smooth-in">
     @if (sum.rating !== 'excellent') {
-      <liz-info-card title="Improve this rating?" #animItem>
-        Put the {{ sum.guesses.unanswered + sum.guesses.wrong }} cards you didnt get back on the
-        stack and continue.
+      <liz-info-card>
+        Continue with the {{ sum.guesses.unanswered + sum.guesses.wrong }} cards you didn't get
+        right yet to improve your score.
       </liz-info-card>
     }
     @if (sum.rating === 'excellent') {
-      <button class="big primary has-icon full" (click)="finish.emit()" #animItem>
+      <button class="big primary has-icon full" (click)="finish.emit()">
         Finish <ng-icon [svg]="icons.practiceFinishIcon" />
       </button>
     } @else if (sum.rating === 'good') {
-      <button class="big" (click)="continue.emit()" #animItem>Continue</button>
-      <button class="big primary has-icon" (click)="finish.emit()" #animItem>
+      <button class="big" (click)="continue.emit()">Continue</button>
+      <button class="big primary has-icon" (click)="finish.emit()">
         Finish <ng-icon [svg]="icons.practiceFinishIcon" />
       </button>
     } @else {
-      <button class="big" (click)="finish.emit()" #animItem>Finish</button>
-      <button class="big primary has-icon" (click)="continue.emit()" #animItem>
+      <button class="big" (click)="finish.emit()">Finish</button>
+      <button class="big primary has-icon" (click)="continue.emit()">
         Continue <ng-icon [svg]="icons.practiceSpeedIcon" />
       </button>
     }

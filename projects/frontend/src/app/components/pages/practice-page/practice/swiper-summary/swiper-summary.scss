@@ -16,10 +16,28 @@ liz-practice-rating-indicator {
   box-shadow: var(--shadow-big);
 }
 
+.rating {
+  display: flex;
+  flex-direction: column;
+  gap: var(--distance-4);
+
+  liz-practice-stats {
+    align-self: center;
+    opacity: var(--opacity-1);
+    margin-right: var(--distance-2);
+    rotate: 2deg;
+    display: block;
+  }
+
+  .header {
+    rotate: -2deg;
+  }
+}
 .overview {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: var(--distance-6);
 
   p {
     text-align: center;
@@ -46,9 +64,20 @@ liz-info-card {
   animation: popIn var(--duration-3) var(--overshot) backwards;
 }
 
+.smooth-in {
+  animation: smoothIn var(--duration-3) var(--duration-3) var(--soft-ease) backwards;
+}
+
 @keyframes popIn {
   from {
-    scale: 0.7;
+    scale: 0.5;
+    opacity: 0;
+  }
+}
+
+@keyframes smoothIn {
+  from {
+    translate: 0 10px;
     opacity: 0;
   }
 }

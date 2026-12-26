@@ -12,6 +12,7 @@ import {
 import { AnimDelayWrapper } from '../../../../directives/anim-delay-wrapper'
 import { addIcon, removeIcon } from '../../../../icon-registry'
 import { Radio } from '../../../shared/radio/radio'
+import { Button } from '../../inputs/button/button'
 import { BaseModalForm } from '../base-modal-form'
 
 export type ChangeSummary = {
@@ -33,7 +34,8 @@ export type LearneblesFormType = {
     NgIcon,
     AnimDelayWrapper,
     FormField,
-    FormRoot
+    FormRoot,
+    Button
   ],
   templateUrl: './bulk-edit-form.html',
   styleUrl: './bulk-edit-form.scss'
