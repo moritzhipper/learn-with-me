@@ -13,6 +13,7 @@ liz-page-wrapper {
   // and makes it act more like a native app
   overscroll-behavior: none;
 }
+
 html {
   background-color: var(--col-bg);
   overflow: hidden;
@@ -26,11 +27,19 @@ body {
   line-height: var(--line-height-1);
 }
 
+button {
+  background-color: transparent;
+  padding: 0;
+  margin: 0;
+  border-radius: var(--radius-1);
+  font-size: inherit;
+  text-align: inherit;
+}
+
 button,
 a {
   border: none;
   cursor: pointer;
-  background-color: transparent;
 }
 
 textarea,
@@ -51,72 +60,16 @@ textarea,
 a,
 select {
   outline: 0px solid transparent;
-  transition: outline var(--duration-0) ease-out;
+  transition-duration: var(--duration-0);
+  transition-timing-function: var(--soft-ease);
 
   &:focus-visible {
-    outline: 4px solid rgb(from var(--col-primary) r g b / var(--opacity-1));
+    outline: 4px solid rgb(from var(--col-text) r g b / var(--opacity-0));
   }
 }
 
-button {
-  transition-property:
-    background-color, opacity, outline, color, box-shadow, padding, rotate, border, margin;
-  transition-duration: var(--duration-0);
-  transition-timing-function: ease-out;
-  white-space: nowrap;
-
-  &.small {
-    border-radius: var(--radius-1);
-    padding: var(--distance-1) var(--distance-4);
-    font-size: var(--font-size-0);
-    line-height: var(--line-height-0);
-    font-weight: var(--font-weight-bold);
-    background-color: rgb(from var(--col-accent) r g b / var(--opacity-0));
-  }
-
-  &.big {
-    border-radius: var(--radius-1);
-    background-color: var(--col-accent);
-    font-size: var(--font-size-1);
-    padding: var(--distance-3) var(--distance-5);
-    font-weight: var(--font-weight-bold);
-  }
-  &.primary {
-    background-color: var(--col-primary);
-    color: var(--col-bg);
-  }
-  &.warning {
-    background-color: var(--col-warning);
-    color: var(--col-text);
-  }
-
-  &.header-action {
-    display: flex;
-    gap: var(--distance-3);
-    align-items: center;
-    border-radius: var(--radius-2);
-    font-size: var(--font-size-1);
-    font-weight: var(--font-weight-bold);
-    line-height: var(--line-height-1);
-    white-space: nowrap;
-    background-color: rgb(from var(--col-accent) r g b / var(--opacity-0));
-    padding: var(--distance-2) var(--distance-5);
-
-    ng-icon {
-      font-size: var(--line-height-1);
-    }
-  }
-
-  &.has-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--distance-2);
-  }
-
-  &[disabled] {
-    box-shadow: none;
-  }
+a {
+  border-radius: var(--radius-0);
 }
 
 [disabled] {
@@ -149,17 +102,6 @@ select {
   &.dark {
     border: 2px solid var(--col-accent);
     background-color: rgba(from var(--col-accent) r g b / var(--opacity-0));
-  }
-}
-
-button,
-select {
-  &.silent {
-    border-radius: var(--radius-1);
-    font-size: inherit;
-    text-align: inherit;
-    margin: 0;
-    padding: 0;
   }
 }
 

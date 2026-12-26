@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core'
 
 export type LizSize = 'small' | 'medium' | 'big'
-export type LizVariant = 'primary' | 'secondary' | 'tertiary' | 'warn' | 'ghost'
+export type LizVariant = 'primary' | 'secondary' | 'tertiary' | 'warn'
 
 @Component({
   imports: [],

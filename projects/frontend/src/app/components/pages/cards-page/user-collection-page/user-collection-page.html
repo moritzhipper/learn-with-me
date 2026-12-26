@@ -26,26 +26,55 @@
   <div class="content" lizAnimDelayWrapper applyClass="fly-in-y-wide">
     <div class="action-buttons full-width-scroll" #animItem>
       @let noSortedCards = sortedCards().length === 0;
-      <button class="header-action" (click)="practice()" [disabled]="noSortedCards && collection()">
+      <button
+        liz-button
+        variant="tertiary"
+        size="medium"
+        (click)="practice()"
+        [disabled]="noSortedCards && collection()"
+      >
         Practice
         <ng-icon [svg]="icons.practicePageIcon" />
       </button>
 
       @if (collection(); as coll) {
-        <button class="header-action" (click)="share()" [disabled]="noSortedCards">
+        <button
+          liz-button
+          variant="tertiary"
+          size="medium"
+          (click)="share()"
+          [disabled]="noSortedCards"
+        >
           Share
           <ng-icon [svg]="icons.shareIcon" />
         </button>
-        <button class="header-action" (click)="renameCollection(coll)">
+        <button
+          liz-button
+          variant="tertiary"
+          size="medium"
+          (click)="renameCollection(coll)"
+        >
           Edit
           <ng-icon [svg]="icons.editIcon" />
         </button>
-        <button class="header-action" (click)="export(coll.id)" [disabled]="noSortedCards">
+        <button
+          liz-button
+          variant="tertiary"
+          size="medium"
+          (click)="export(coll.id)"
+          [disabled]="noSortedCards"
+        >
           Download
           <ng-icon [svg]="icons.downloadIcon" />
         </button>
         <div class="flexible-flex-separator"></div>
-        <button class="header-action remove ml-auto" (click)="deleteCollection(coll)">
+        <button
+          liz-button
+          variant="warn"
+          size="medium"
+          class="ml-auto"
+          (click)="deleteCollection(coll)"
+        >
           Remove
           <ng-icon [svg]="icons.removeIcon" />
         </button>

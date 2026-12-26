@@ -3,11 +3,12 @@ import { Component, input, output } from '@angular/core'
 import { NgIcon } from '@ng-icons/core'
 import { BankUser } from '@shared/types'
 import { shareIcon } from '../../../../icon-registry'
+import { Button } from '../../inputs/button/button'
 import { LanguageMatch } from '../../language-match/language-match'
 
 @Component({
   selector: 'liz-bank-settings',
-  imports: [NgIcon, DatePipe, LanguageMatch],
+  imports: [NgIcon, DatePipe, LanguageMatch, Button],
   templateUrl: './bank-settings.html',
   styleUrls: ['./bank-settings.scss'],
 

@@ -2,20 +2,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--distance-2);
+  gap: var(--distance-3);
   border: none;
 
   transition-property:
     background-color, opacity, outline, color, box-shadow, padding, rotate, border, margin;
+
   transition-duration: var(--duration-0);
   transition-timing-function: ease-out;
+
   white-space: nowrap;
   border-radius: var(--radius-1);
-
-  ng-icon {
-    display: block;
-    font-size: 1lh;
-  }
 
   // sizes
   &.small {
@@ -49,19 +46,18 @@
   &.tertiary {
     background-color: rgb(from var(--col-accent) r g b / var(--opacity-0));
   }
-
   &.warn {
     background-color: var(--col-warning);
-    color: var(--col-text);
+    color: var(--col-bg);
   }
-
-  &.ghost {
-    background-color: inherit;
-  }
-
   &[disabled] {
     opacity: var(--opacity-1);
     box-shadow: none;
     cursor: not-allowed;
   }
+}
+
+:host ::ng-deep ng-icon {
+  display: block;
+  font-size: 1lh;
 }

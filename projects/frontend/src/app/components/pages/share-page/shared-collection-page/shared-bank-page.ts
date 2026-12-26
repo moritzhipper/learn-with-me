@@ -11,6 +11,7 @@ import { dateToTTLTerm } from '../../../../utils/genaral-utils'
 import { Learnable } from '../../../shared/banks-and-collections/learnable/learnable'
 import { PageHeaderCards } from '../../../shared/banks-and-collections/page-header-cards/page-header-cards'
 import { SharedBankStats } from '../../../shared/banks-and-collections/shared-bank-stats/shared-bank-stats'
+import { Button } from '../../../shared/inputs/button/button'
 import { LanguageMatch } from '../../../shared/language-match/language-match'
 import { LoadingSpinner } from '../../../shared/loading-spinner/loading-spinner'
 import { PageWrapper } from '../../page-wrapper/page-wrapper'
@@ -25,7 +26,8 @@ import { PageWrapper } from '../../page-wrapper/page-wrapper'
     SharedBankStats,
     LanguageMatch,
     LoadingSpinner,
-    NgIcon
+    NgIcon,
+    Button
   ],
   templateUrl: './shared-bank-page.html',
   styleUrl: './shared-bank-page.scss'

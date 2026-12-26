@@ -1,4 +1,4 @@
-<liz-page-wrapper icon="settings" [icon]="icons.settingsPageIcon">
+<liz-page-wrapper [icon]="icons.settingsPageIcon">
   <liz-page-header title="Settings" />
   <h2 class="indent first banks">
     <span class="mr-auto"> My Banks </span>
@@ -6,7 +6,12 @@
     <button liz-button variant="tertiary" size="small">
       Import <ng-icon [svg]="icons.uploadIcon" />
     </button>
-    <button liz-button variant="tertiary" size="small" (click)="createNewBank()">
+    <button
+      liz-button
+      variant="tertiary"
+      size="small"
+      (click)="createNewBank()"
+    >
       Create <ng-icon [svg]="icons.addIcon" />
     </button>
   </h2>

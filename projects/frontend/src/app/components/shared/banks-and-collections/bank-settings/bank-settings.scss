@@ -27,37 +27,8 @@
 
 .share {
   justify-self: end;
-  align-self: start;
-  opacity: var(--opacity-1);
-
-  ng-icon {
-    display: block;
-    font-size: 24px;
-  }
-}
-
-.download,
-.edit {
-  background-color: rgb(from var(--col-text) r g b / var(--opacity-0));
-}
-
-.delete {
-  background-color: rgb(from var(--col-warning) r g b / var(--opacity-1));
 }
 
 .activate {
   grid-column: span 3;
-}
-.small {
-  padding: var(--distance-2) var(--distance-3);
-}
-
-button.activate {
-  &.active {
-    background-color: var(--col-text);
-    color: var(--col-bg);
-  }
-  &:not(.active) {
-    background-color: rgb(from var(--col-text) r g b / var(--opacity-0));
-  }
 }

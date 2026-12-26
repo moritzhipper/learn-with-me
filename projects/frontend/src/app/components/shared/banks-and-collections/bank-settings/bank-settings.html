@@ -4,8 +4,8 @@
   {{ b.name }}
 </div>
 
-<button class="silent share" (click)="share.emit()">
-  <ng-icon [svg]="shareIcon" />
+<button (click)="share.emit()" class="share">
+  <ng-icon [svg]="shareIcon" size="24" />
 </button>
 <div class="details">
   <liz-language-match [languageConfig]="b.language" />
@@ -16,10 +16,18 @@
   <p class="size-0">{{ b.createdAt | date: 'mediumDate' }}</p>
 </div>
 
-<button class="small delete" (click)="delete.emit()">Delete</button>
-<button class="small download" (click)="download.emit()">Download</button>
-<button class="small edit" (click)="edit.emit()">Edit</button>
-<button class="small activate" [class.active]="isActive()" (click)="setActive.emit()">
+<button liz-button size="medium" variant="warn" (click)="delete.emit()">Delete</button>
+<button liz-button size="medium" variant="tertiary" class="download" (click)="download.emit()">
+  Download
+</button>
+<button liz-button size="medium" variant="tertiary" (click)="edit.emit()">Edit</button>
+<button
+  class="activate"
+  liz-button
+  size="medium"
+  [variant]="isActive() ? 'primary' : 'tertiary'"
+  (click)="setActive.emit()"
+>
   @if (isActive()) {
     This Bank is active
   } @else {

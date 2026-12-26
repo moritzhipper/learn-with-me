@@ -31,6 +31,7 @@ import {
   PracticeStartForm,
   StartPracticeFormConfig
 } from '../../../shared/forms/practice-start-form/practice-start-form'
+import { Button } from '../../../shared/inputs/button/button'
 import { PracticeRatingIndicator } from '../../../shared/practice-rating-indicator/practice-rating-indicator'
 import { PageWrapper } from '../../page-wrapper/page-wrapper'
 
@@ -46,7 +47,8 @@ import { PageWrapper } from '../../page-wrapper/page-wrapper'
     PracticeRatingIndicator,
     DatePipe,
     AnimDelayWrapper,
-    NgIcon
+    NgIcon,
+    Button
   ],
 
   providers: [CardsSelector],

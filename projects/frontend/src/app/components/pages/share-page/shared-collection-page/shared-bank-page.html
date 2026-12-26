@@ -10,27 +10,55 @@
     <div class="content" lizAnimDelayWrapper applyClass="fly-in-y-wide">
       <div class="full-width-scroll action-buttons" #animItem>
         @if (selectedCollection()) {
-          <button (click)="selectedCollection.set(null)" class="header-action all">
+          <button
+            liz-button
+            variant="tertiary"
+            size="medium"
+            (click)="selectedCollection.set(null)"
+            class="header-action all"
+          >
             <ng-icon [svg]="icons.collapseIcon" />
             All cards
           </button>
         } @else {
-          <button (click)="import(ban)" class="header-action">
+          <button
+            liz-button
+            variant="tertiary"
+            size="medium"
+            (click)="import(ban)"
+          >
             Import
             <ng-icon [svg]="icons.addIcon" />
           </button>
-          <button (click)="copyLink(ban)" class="header-action">
+          <button
+            (click)="copyLink(ban)"
+            liz-button
+            variant="tertiary"
+            size="medium"
+          >
             Copy link
             <ng-icon [svg]="icons.copyIcon" />
           </button>
-          <button class="header-action" (click)="download(ban)">
+          <button
+            liz-button
+            variant="tertiary"
+            size="medium"
+            (click)="download(ban)"
+          >
             Download
             <ng-icon [svg]="icons.downloadIcon" />
           </button>
           @if (ban.collections.length > 1) {
             <div class="flexible-flex-separator ml-auto"></div>
             @for (coll of ban.collections; track coll.id) {
-              <button class="coll" (click)="selectedCollection.set(coll)" class="header-action">
+              <button
+                liz-button
+                variant="tertiary"
+                size="medium"
+                class="coll"
+                (click)="selectedCollection.set(coll)"
+                class="header-action"
+              >
                 {{ coll.name }}
               </button>
             }
