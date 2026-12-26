@@ -1,0 +1,14 @@
+@if (label(); as label) {
+  <label>
+    <span>
+      @if (icon(); as icon) {
+        <ng-icon [svg]="icon" />
+      }
+
+      {{ label }}
+    </span>
+  </label>
+  <input [type]="type()" [(value)]="value" />
+} @else {
+  <input [type]="type()" [(value)]="value" />
+}

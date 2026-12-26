@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core'
 import { LizSize, LizVariantBase } from '../input-types'
 
-export type LizVariantButton = LizVariantBase | 'tertiary' | 'warn'
+type LizVariantButton = LizVariantBase | 'tertiary' | 'warn'
 
 @Component({
   imports: [],
