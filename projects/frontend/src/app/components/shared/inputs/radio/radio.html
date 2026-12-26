@@ -1,8 +1,8 @@
 @if (label(); as label) {
-  <p class="label size-0">{{ label }}</p>
+  <p class="pseudo-label light size-0">{{ label }}</p>
 }
 
-<div class="values">
+<div class="values" [class]="size()">
   @for (option of config(); track option) {
     <label>
       <input
@@ -12,8 +12,8 @@
         (change)="value.set(option.value)"
       />
 
-      <span
-        >{{ option.label || option.value }}
+      <span>
+        {{ option.label || option.value }}
         @if (option.icon; as icon) {
           <ng-icon [svg]="icon" />
         }

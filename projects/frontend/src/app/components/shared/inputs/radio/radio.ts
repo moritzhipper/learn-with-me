@@ -17,8 +17,7 @@ export type LizRadioConfig = {
   templateUrl: './radio.html',
   styleUrl: './radio.scss',
   host: {
-    '[class.disabled]': 'disabled()',
-    '[class]': '[size(), variant()]'
+    '[class.disabled]': 'disabled()'
   }
 })
 export class Radio implements FormValueControl<RadioCompValueType> {
