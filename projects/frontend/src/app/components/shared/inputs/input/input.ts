@@ -16,5 +16,5 @@ export class Input implements FormValueControl<string | number> {
   readonly type = input<string>()
   readonly icon = input<string | undefined>()
 
-  value = model<string | number>('')
+  readonly value = model<string | number>('')
 }

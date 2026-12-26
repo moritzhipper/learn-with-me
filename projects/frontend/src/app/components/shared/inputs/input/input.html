@@ -8,7 +8,7 @@
       {{ label }}
     </span>
   </label>
-  <input [type]="type()" [(value)]="value" />
+  <input [type]="type()" (input)="value.set($event.target.value)" [value]="value()" />
 } @else {
-  <input [type]="type()" [(value)]="value" />
+  <input [type]="type()" (input)="value.set($event.target.value)" [value]="value()" />
 }
