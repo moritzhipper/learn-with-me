@@ -82,11 +82,19 @@ select {
   box-sizing: border-box;
   border-radius: var(--radius-1);
   color: var(--col-text);
-  background-color: var(--col-accent);
-  border: none;
 
   &::placeholder {
     color: rgb(from var(--col-text) r g b / var(--opacity-1));
+  }
+
+  &.primary {
+    background-color: var(--col-accent);
+    border: none;
+  }
+
+  &.secondary {
+    border: 1px solid var(--col-accent);
+    background-color: rgb(from var(--col-accent) r g b / var(--opacity-0));
   }
 }
 

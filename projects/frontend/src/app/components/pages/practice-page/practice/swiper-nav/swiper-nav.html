@@ -3,7 +3,7 @@
     <ng-icon [svg]="collapseIcon" />
   </button>
   <div class="wrapper">
-    <button class="big warning" (click)="quit.emit()" [disabled]="!isOpen()">Give up</button>
-    <button class="big" (click)="edit.emit()" [disabled]="!isOpen()">Edit card</button>
+    <button liz-button variant="warn" (click)="quit.emit()" [disabled]="!isOpen()">Give up</button>
+    <button liz-button (click)="edit.emit()" [disabled]="!isOpen()">Edit card</button>
   </div>
 </div>

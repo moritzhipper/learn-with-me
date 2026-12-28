@@ -2,13 +2,15 @@ import { Component } from '@angular/core'
 import { NgIcon } from '@ng-icons/core'
 import { cardsPageIcon, designIcon, languageSwapIcon } from '../../../icon-registry'
 import { Button } from '../../shared/inputs/button/button'
+import { LizInputOption } from '../../shared/inputs/input-types'
 import { Input } from '../../shared/inputs/input/input'
 import { LizRadioConfig, Radio } from '../../shared/inputs/radio/radio'
+import { Select } from '../../shared/inputs/select/select'
 import { PageHeader } from '../../shared/page-header/page-header'
 import { PageWrapper } from '../page-wrapper/page-wrapper'
 
 @Component({
-  imports: [PageHeader, PageWrapper, Button, NgIcon, Radio, Input],
+  imports: [PageHeader, PageWrapper, Button, NgIcon, Radio, Input, Select],
   selector: 'liz-design-page',
   styleUrl: './design-page.scss',
   templateUrl: './design-page.html'
@@ -16,7 +18,7 @@ import { PageWrapper } from '../page-wrapper/page-wrapper'
 export class DesignPage {
   icons = { designIcon }
 
-  protected readonly radioConf: LizRadioConfig = [
+  protected readonly inputConf: LizInputOption[] = [
     {
       value: 'Option 1'
     },

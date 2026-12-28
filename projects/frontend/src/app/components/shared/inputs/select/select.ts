@@ -15,7 +15,7 @@ export class Select implements FormValueControl<LizInputValue> {
   disabled = input(false)
 
   size = input<LizSize>('small')
-  variant = input<LizVariantBase>('secondary')
+  variant = input<LizVariantBase>('primary')
 
   value = model<LizInputValue>(null)
 }

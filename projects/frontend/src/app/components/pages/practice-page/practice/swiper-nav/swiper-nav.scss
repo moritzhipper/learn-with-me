@@ -4,13 +4,13 @@
   grid-template-columns: 1fr 2fr;
   gap: var(--distance-4);
 
-  button.big {
+  [liz-button] {
     box-shadow: var(--shadow-big);
   }
 
   &.ongoing,
   ng-icon,
-  button.big {
+  [liz-button] {
     transition-duration: var(--duration-1);
     transition-timing-function: var(--soft-ease);
   }
@@ -45,7 +45,7 @@
     &:not(.open) {
       grid-template-rows: auto 0fr;
 
-      button.big {
+      [liz-button] {
         opacity: 0;
         translate: 0 40px;
       }
@@ -59,10 +59,6 @@
 
       ng-icon {
         rotate: 180deg;
-      }
-
-      button.big {
-        opacity: 1;
       }
     }
   }

@@ -10,7 +10,7 @@
 }
 
 <ng-template #selectTemplate>
-  <select>
+  <select [class]="variant()">
     @for (option of config(); track option) {
       <option [value]="option.value">
         {{ option.label ?? option.value }}

@@ -22,9 +22,9 @@
 
   <h2 class="indent">Radio</h2>
   <div class="showcase">
-    <liz-radio value="Option 1" [config]="radioConf" />
-    <liz-radio value="Option 1" size="medium" [config]="radioConf" />
-    <liz-radio value="Option 1" size="big" [config]="radioConf" />
+    <liz-radio value="Option 1" [config]="inputConf" />
+    <liz-radio value="Option 1" size="medium" [config]="inputConf" />
+    <liz-radio value="Option 1" size="big" [config]="inputConf" />
   </div>
   <div class="showcase">
     <liz-radio label="Label text" value="Option 1" [config]="radioConfIcon" />
@@ -32,7 +32,20 @@
 
   <h2 class="indent">Input</h2>
   <div class="showcase">
-    <liz-input label="Label text" />
+    <liz-input label="Label text" placeholder="Placeholder" />
+  </div>
+  <div class="showcase">
+    <liz-input variant="primary" placeholder="Placeholder" />
+    <liz-input variant="secondary" placeholder="Placeholder" />
+  </div>
+
+  <h2 class="indent">Select</h2>
+  <div class="showcase">
+    <liz-select [config]="inputConf" variant="primary" label="Label text" />
+  </div>
+  <div class="showcase">
+    <liz-select [config]="inputConf" variant="primary" />
+    <liz-select [config]="inputConf" variant="secondary" />
   </div>
 
   <h2>Modals</h2>
