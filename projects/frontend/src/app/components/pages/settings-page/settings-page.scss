@@ -13,9 +13,15 @@ h2.banks {
   gap: var(--distance-2);
 }
 
+.action-items {
+  display: flex;
+  gap: var(--distance-2);
+  overflow-x: auto;
+}
+
 .items {
   display: grid;
-  gap: var(--distance-4);
+  gap: var(--distance-2);
   grid-template-columns: var(--grid-auto-columns);
 }
 

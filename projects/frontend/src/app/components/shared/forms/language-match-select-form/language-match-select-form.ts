@@ -1,17 +1,22 @@
-import { afterNextRender, Component, inject, input, signal } from '@angular/core'
-import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms'
+import { afterNextRender, Component, input, signal } from '@angular/core'
+import { ReactiveFormsModule } from '@angular/forms'
 import { form, FormField, FormRoot } from '@angular/forms/signals'
 import { LanguageConfig } from '@shared/types'
+import { learnLanguageIcon, speakLanguageIcon } from '../../../../icon-registry'
+import { Input } from '../../inputs/input/input'
 import { BaseForm } from '../base-form/base-form'
 import { BaseModalForm } from '../base-modal-form'
 
 @Component({
   selector: 'liz-language-match-select-form',
-  imports: [ReactiveFormsModule, BaseForm, FormRoot, FormField],
+  imports: [ReactiveFormsModule, BaseForm, FormRoot, FormField, Input],
   templateUrl: './language-match-select-form.html'
 })
 export class LanguageMatchSelectForm extends BaseModalForm<LanguageConfig> {
-  private readonly _fb = inject(NonNullableFormBuilder)
+  icons = {
+    speakLanguageIcon,
+    learnLanguageIcon
+  }
 
   preset = input<LanguageConfig>()
 

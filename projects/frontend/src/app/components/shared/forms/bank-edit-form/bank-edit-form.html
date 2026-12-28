@@ -4,16 +4,15 @@
   (cancel)="cancel()"
   [header]="preset() ? 'Edit Bank' : 'Create new Bank'"
 >
-  <label>
-    <span>Bank Name </span>
-    <input [formField]="form.name" />
-  </label>
-  <label>
-    <span> Speaking Language </span>
-    <input [formField]="form.language.speaking" />
-  </label>
-  <label>
-    <span> Learning Language </span>
-    <input [formField]="form.language.learning" />
-  </label>
+  <liz-input label="Bank name" [formField]="form.name" />
+  <liz-input
+    label="Speaking language"
+    [formField]="form.language.speaking"
+    [icon]="icons.speakLanguageIcon"
+  />
+  <liz-input
+    label="Learning language"
+    [formField]="form.language.learning"
+    [icon]="icons.learnLanguageIcon"
+  />
 </form>

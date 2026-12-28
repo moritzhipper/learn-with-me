@@ -42,9 +42,7 @@ a {
   cursor: pointer;
 }
 
-textarea,
-input,
-select {
+textarea {
   font-size: var(--font-size-1);
   line-height: var(--line-height-1);
 }
@@ -72,13 +70,6 @@ a {
   border-radius: var(--radius-0);
 }
 
-[disabled] {
-  opacity: var(--opacity-1);
-  cursor: not-allowed;
-  box-shadow: none;
-  user-select: none;
-}
-
 a[download] {
   text-align: center;
   padding: var(--distance-3) var(--distance-5);
@@ -102,16 +93,6 @@ select {
   &.dark {
     border: 2px solid var(--col-accent);
     background-color: rgba(from var(--col-accent) r g b / var(--opacity-0));
-  }
-}
-
-label {
-  display: grid;
-  grid-template-columns: 1fr;
-  span {
-    opacity: var(--opacity-1);
-    padding: 0 0 var(--distance-1) var(--distance-2);
-    font-size: var(--font-size-0);
   }
 }
 

@@ -1,6 +1,8 @@
 # ToDo
 
-## Buttons
+## Disign
+
+-ensure small button and radio are same height
 
 - remove now dead styles form comp files
 - make the form buttons also disabled automatically -> form as optional property of baseDirective?

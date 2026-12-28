@@ -2,6 +2,7 @@ import { Component, computed, inject, input, signal } from '@angular/core'
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms'
 import { form, FormField, FormRoot } from '@angular/forms/signals'
 import { Collection } from '@shared/types'
+import { Input } from '../../inputs/input/input'
 import { BaseForm } from '../base-form/base-form'
 import { BaseModalForm } from '../base-modal-form'
 
@@ -16,7 +17,7 @@ type CollectionVM = Collection & {
 
 @Component({
   selector: 'liz-collection-add-form',
-  imports: [ReactiveFormsModule, BaseForm, FormRoot, FormField],
+  imports: [ReactiveFormsModule, BaseForm, FormRoot, FormField, Input],
   templateUrl: './collection-add-form.html',
   styleUrl: './collection-add-form.scss'
 })

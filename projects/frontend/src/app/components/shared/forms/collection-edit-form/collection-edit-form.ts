@@ -1,6 +1,7 @@
 import { afterNextRender, Component, input, signal } from '@angular/core'
 import { ReactiveFormsModule } from '@angular/forms'
-import { form, FormField, FormRoot, minLength, required } from '@angular/forms/signals'
+import { form, FormField, FormRoot, required } from '@angular/forms/signals'
+import { Input } from '../../inputs/input/input'
 import { BaseForm } from '../base-form/base-form'
 import { BaseModalForm } from '../base-modal-form'
 
@@ -10,7 +11,7 @@ type RenameCollectionType = {
 
 @Component({
   selector: 'liz-collection-edit-form',
-  imports: [ReactiveFormsModule, BaseForm, FormRoot, FormField],
+  imports: [ReactiveFormsModule, BaseForm, FormRoot, FormField, Input],
   templateUrl: './collection-edit-form.html',
   styleUrl: './collection-edit-form.scss'
 })
@@ -23,7 +24,6 @@ export class CollectionEditForm extends BaseModalForm<RenameCollectionType> {
     this.formModel,
     (shemaPath) => {
       required(shemaPath.name)
-      minLength(shemaPath.name, 1)
     },
     this.bindConfirm()
   )

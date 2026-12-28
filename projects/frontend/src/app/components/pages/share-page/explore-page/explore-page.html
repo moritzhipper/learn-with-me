@@ -4,11 +4,12 @@
   </liz-page-header>
 
   <div class="params-config" #animItem>
-    <button class="small change has-icon" (click)="changeLanguageMatch()">
+    <button liz-button variant="tertiary" size="small" (click)="changeLanguageMatch()">
       Change pair
       <ng-icon class="icon" [svg]="icons.editIcon" />
     </button>
     <liz-radio
+      class="ml-auto"
       [config]="[
         { value: 'top', label: 'Top' },
         { value: 'new', label: 'New' }

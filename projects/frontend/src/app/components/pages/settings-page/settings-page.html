@@ -6,12 +6,7 @@
     <button liz-button variant="tertiary" size="small">
       Import <ng-icon [svg]="icons.uploadIcon" />
     </button>
-    <button
-      liz-button
-      variant="tertiary"
-      size="small"
-      (click)="createNewBank()"
-    >
+    <button liz-button variant="tertiary" size="small" (click)="createNewBank()">
       Create <ng-icon [svg]="icons.addIcon" />
     </button>
   </h2>
@@ -37,10 +32,12 @@
         Add your OpenAI API key here to use AI based features such as automatic creation of
         learnables.
       </p>
-      <label action>
-        <span> OpenAI API-key </span>
-        <input type="password" [value]="apiKey()" (input)="updateKey($event)" />
-      </label>
+      <liz-input
+        label="OpenAI API-key"
+        type="password"
+        [value]="apiKey()"
+        (valueChange)="updateKey($event)"
+      />
     </liz-settings-item>
 
     <liz-settings-item header="Reset">
@@ -52,7 +49,7 @@
     @if (isProduction === false) {
       <liz-settings-item header="Debug">
         <p class="description">For development purposes only.</p>
-        <div action>
+        <div action class="action-items">
           <button liz-button size="small" (click)="triggerImportBankForm('single')">
             Trigger single bank import
           </button>
@@ -80,7 +77,7 @@
       </liz-settings-item>
       <liz-settings-item header="Toasts">
         <p class="description">For development purposes only.</p>
-        <div action>
+        <div action class="action-items">
           <button liz-button size="small" (click)="triggerToast('info')">Trigger info</button>
           <button liz-button size="small" (click)="triggerToast('error')">Trigger error</button>
           <button liz-button size="small" (click)="triggerToast('info', true)">

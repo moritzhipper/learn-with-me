@@ -17,6 +17,7 @@ import { BankEditForm } from '../../shared/forms/bank-edit-form/bank-edit-form'
 import { BankExportLocalForm } from '../../shared/forms/bank-export-local-form/bank-export-local-form'
 import { ConfirmForm } from '../../shared/forms/confirm-form/confirm-form'
 import { Button } from '../../shared/inputs/button/button'
+import { Input } from '../../shared/inputs/input/input'
 import { PageHeader } from '../../shared/page-header/page-header'
 import { PageWrapper } from '../page-wrapper/page-wrapper'
 import { SettingsItem } from './settings-item/settings-item'
@@ -31,7 +32,8 @@ import { SettingsItem } from './settings-item/settings-item'
     PageWrapper,
     CardsStack,
     NgIcon,
-    Button
+    Button,
+    Input
   ],
   templateUrl: './settings-page.html',
   styleUrl: './settings-page.scss'
@@ -138,8 +140,7 @@ export class SettingsPage {
     this._sharedBankS.saveBankToDevice(bank, result.value)
   }
 
-  protected updateKey(event: Event) {
-    const input = event.target as HTMLInputElement
-    this._settingsS.updateSettings({ apiKey: input.value })
+  protected updateKey(apiKey: string) {
+    this._settingsS.updateSettings({ apiKey })
   }
 }

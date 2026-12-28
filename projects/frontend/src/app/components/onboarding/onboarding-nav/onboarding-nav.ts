@@ -1,8 +1,9 @@
 import { Component, input, model, output } from '@angular/core'
+import { Button } from '../../shared/inputs/button/button'
 
 @Component({
   selector: 'liz-onboarding-nav',
-  imports: [],
+  imports: [Button],
   templateUrl: './onboarding-nav.html',
   styleUrl: './onboarding-nav.scss'
 })

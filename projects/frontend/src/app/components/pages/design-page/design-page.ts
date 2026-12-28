@@ -2,12 +2,13 @@ import { Component } from '@angular/core'
 import { NgIcon } from '@ng-icons/core'
 import { cardsPageIcon, designIcon, languageSwapIcon } from '../../../icon-registry'
 import { Button } from '../../shared/inputs/button/button'
+import { Input } from '../../shared/inputs/input/input'
 import { LizRadioConfig, Radio } from '../../shared/inputs/radio/radio'
 import { PageHeader } from '../../shared/page-header/page-header'
 import { PageWrapper } from '../page-wrapper/page-wrapper'
 
 @Component({
-  imports: [PageHeader, PageWrapper, Button, NgIcon, Radio],
+  imports: [PageHeader, PageWrapper, Button, NgIcon, Radio, Input],
   selector: 'liz-design-page',
   styleUrl: './design-page.scss',
   templateUrl: './design-page.html'

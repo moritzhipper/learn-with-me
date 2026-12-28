@@ -1,17 +1,22 @@
-import { afterNextRender, Component, inject, input, signal } from '@angular/core'
-import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms'
+import { afterNextRender, Component, input, signal } from '@angular/core'
+import { ReactiveFormsModule } from '@angular/forms'
 import { form, FormField, FormRoot, required } from '@angular/forms/signals'
 import { BankBase } from '@shared/types'
+import { learnLanguageIcon, speakLanguageIcon } from '../../../../icon-registry'
+import { Input } from '../../inputs/input/input'
 import { BaseForm } from '../base-form/base-form'
 import { BaseModalForm } from '../base-modal-form'
 
 @Component({
   selector: 'liz-bank-edit-form',
-  imports: [ReactiveFormsModule, BaseForm, FormRoot, FormField],
+  imports: [ReactiveFormsModule, BaseForm, FormRoot, FormField, Input],
   templateUrl: './bank-edit-form.html'
 })
 export class BankEditForm extends BaseModalForm<BankBase> {
-  private readonly _fb = inject(NonNullableFormBuilder)
+  icons = {
+    learnLanguageIcon,
+    speakLanguageIcon
+  }
 
   preset = input<BankBase>()
 

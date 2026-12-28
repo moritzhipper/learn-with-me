@@ -18,15 +18,10 @@
       </label>
     }
   </div>
-  <label>
-    <span>Create new</span>
-    <input
-      type="text"
-      class="create"
-      [formField]="form.createName"
-      [class.selected]="form.createName() && !form.addToId()"
-      (input)="resetCollectionSelection()"
-      (click)="resetCollectionSelection()"
-    />
-  </label>
+  <liz-input
+    label="Create new"
+    [formField]="form.createName"
+    (click)="resetCollectionSelection()"
+    (input)="resetCollectionSelection()"
+  />
 </form>

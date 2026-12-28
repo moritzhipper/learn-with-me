@@ -17,6 +17,7 @@ import { CardsStack } from '../../../shared/banks-and-collections/cards-stack/ca
 import { SharedBank } from '../../../shared/banks-and-collections/shared-bank/shared-bank'
 import { LanguageMatchSelectForm } from '../../../shared/forms/language-match-select-form/language-match-select-form'
 import { InfoCard } from '../../../shared/info-card/info-card'
+import { Button } from '../../../shared/inputs/button/button'
 import { Radio } from '../../../shared/inputs/radio/radio'
 import { LanguageMatch } from '../../../shared/language-match/language-match'
 import { LoadingSpinner } from '../../../shared/loading-spinner/loading-spinner'
@@ -37,7 +38,8 @@ import { PageWrapper } from '../../page-wrapper/page-wrapper'
     PageWrapper,
     LanguageMatch,
     CardsStack,
-    RouterLink
+    RouterLink,
+    Button
   ],
   templateUrl: './explore-page.html',
   styleUrl: './explore-page.scss'
