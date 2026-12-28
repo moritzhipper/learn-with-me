@@ -2,32 +2,31 @@
   @switch (type) {
     @case ('translate') {
       <a class="quick-link" routerLink="/translate" #translate>
-        Translate
-
+        <span> Translate </span>
         <ng-icon [svg]="icons.translatePageIcon" />
       </a>
     }
     @case ('generate') {
       <a class="quick-link" routerLink="/translate" [state]="{ mode: 'magic' }">
-        Generate
+        <span> Generate </span>
         <ng-icon [svg]="icons.magicIcon" />
       </a>
     }
     @case ('create') {
       <button class="quick-link" (click)="createCards()">
-        Create
+        <span> Create </span>
         <ng-icon [svg]="icons.editIcon" />
       </button>
     }
     @case ('community') {
       <a class="quick-link" routerLink="/community">
-        Community
+        <span> Community </span>
         <ng-icon [svg]="icons.shareIcon" />
       </a>
     }
     @case ('stats') {
       <a class="quick-link stats" routerLink="/stats">
-        Stats
+        <span> Stats </span>
         <ng-icon [svg]="icons.statsIcon" />
       </a>
     }

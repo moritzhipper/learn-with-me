@@ -5,8 +5,7 @@
   gap: var(--distance-3);
   border: none;
 
-  transition-property:
-    background-color, opacity, outline, color, box-shadow, padding, rotate, border, margin;
+  transition-property: opacity, outline, box-shadow;
 
   transition-duration: var(--duration-0);
   transition-timing-function: ease-out;

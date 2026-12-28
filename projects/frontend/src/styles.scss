@@ -57,6 +57,7 @@ button,
 textarea,
 a,
 select {
+  transition-property: outline;
   outline: 0px solid transparent;
   transition-duration: var(--duration-0);
   transition-timing-function: var(--soft-ease);
