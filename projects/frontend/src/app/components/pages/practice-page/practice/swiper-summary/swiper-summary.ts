@@ -15,6 +15,7 @@ import {
   PracticeSummaryDetailed
 } from '../../../../../utils/genaral-utils'
 import { InfoCard } from '../../../../shared/info-card/info-card'
+import { Button } from '../../../../shared/inputs/button/button'
 import { PracticeRatingIndicator } from '../../../../shared/practice-rating-indicator/practice-rating-indicator'
 import { PracticeStats } from '../../../../shared/practice-stats/practice-stats'
 import { SwiperPageLayout } from '../swiper-page-layout/swiper-page-layout'
@@ -27,7 +28,8 @@ import { SwiperPageLayout } from '../swiper-page-layout/swiper-page-layout'
     AnimDelayWrapper,
     InfoCard,
     SwiperPageLayout,
-    PracticeStats
+    PracticeStats,
+    Button
   ],
   templateUrl: './swiper-summary.html',
   styleUrls: ['./swiper-summary.scss']

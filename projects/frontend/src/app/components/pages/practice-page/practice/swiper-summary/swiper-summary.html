@@ -12,7 +12,7 @@
     @if (sum.rating !== 'excellent') {
       <liz-info-card>
         Continue with the {{ sum.guesses.unanswered + sum.guesses.wrong }} cards you didn't get
-        right yet to improve your score.
+        right to improve your score.
       </liz-info-card>
     }
     @if (sum.rating === 'excellent') {
@@ -20,13 +20,14 @@
         Finish <ng-icon [svg]="icons.practiceFinishIcon" />
       </button>
     } @else if (sum.rating === 'good') {
-      <button class="big" (click)="continue.emit()">Continue</button>
-      <button class="big primary has-icon" (click)="finish.emit()">
+      <button liz-button variant="secondary" (click)="continue.emit()">Continue</button>
+      <button liz-button (click)="finish.emit()">
         Finish <ng-icon [svg]="icons.practiceFinishIcon" />
       </button>
     } @else {
-      <button class="big" (click)="finish.emit()">Finish</button>
-      <button class="big primary has-icon" (click)="continue.emit()">
+      <!-- bad rating -->
+      <button liz-button variant="warn" (click)="finish.emit()">Finish</button>
+      <button liz-button (click)="continue.emit()">
         Continue <ng-icon [svg]="icons.practiceSpeedIcon" />
       </button>
     }
