@@ -1,30 +1,43 @@
-import { Component, computed, inject } from '@angular/core'
-import { toSignal } from '@angular/core/rxjs-interop'
-import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms'
-import { PracticeActive } from '@shared/types'
+import { Component, computed, inject, signal } from '@angular/core'
+import { ReactiveFormsModule } from '@angular/forms'
+import { form, FormField, FormRoot } from '@angular/forms/signals'
+import { PracticeConfig, UserLearnable } from '@shared/types'
 import { learnLanguageIcon, speakLanguageIcon } from '../../../../icon-registry'
 import { LearnablesStore } from '../../../../store/learnables-store'
-import { LearnablesFilterConfig } from '../../../../types/types'
-import { aggregateConfidence } from '../../../../utils/genaral-utils'
+import { aggregateConfidence, ConfidenceAggregate } from '../../../../utils/genaral-utils'
 import { filterLearnables } from '../../../../utils/learnables-filter'
 import { ConfidenceDots } from '../../../shared/confidence/confidence-dots/confidence-dots'
+import { Button } from '../../../shared/inputs/button/button'
+import { LizInputOption } from '../../../shared/inputs/input-types'
 import { Radio } from '../../../shared/inputs/radio/radio'
+import { Select } from '../../../shared/inputs/select/select'
 import { SwiperPageLayout } from '../practice/swiper-page-layout/swiper-page-layout'
 
-type SelectOption = {
-  label: string
-  confidence: number
-  id: string | null
+type ConfigForm = {
+  filter: {
+    confidence: 'medium' | 'low' | null
+    type: 'phrase' | 'word' | null
+  }
+  practice: Pick<PracticeConfig, 'guessableField'>
+  collectionId: string | null
 }
 
 @Component({
   selector: 'liz-configure-practice',
-  imports: [Radio, ReactiveFormsModule, ConfidenceDots, SwiperPageLayout],
+  imports: [
+    Radio,
+    ReactiveFormsModule,
+    ConfidenceDots,
+    SwiperPageLayout,
+    Select,
+    FormField,
+    Button,
+    FormRoot
+  ],
   templateUrl: './configure-practice.html',
   styleUrls: ['./configure-practice.scss']
 })
 export class ConfigurePractice {
-  private readonly _fb = inject(NonNullableFormBuilder)
   private readonly ls = inject(LearnablesStore)
   protected bank = this.ls.activeBank
 
@@ -36,62 +49,76 @@ export class ConfigurePractice {
   protected collections = this.ls.collections
   protected learnables = this.ls.learnables
 
-  protected form = this._fb.group({
-    type: null,
-    collectionIdentifier: null,
-    confidence: undefined,
-    guessableField: 'translation'
+  protected formModel = signal<ConfigForm>({
+    filter: {
+      confidence: null,
+      type: null
+    },
+    practice: {
+      guessableField: 'translation'
+    },
+    collectionId: null
   })
 
-  private readonly _formSignal = toSignal(this.form.valueChanges, {
-    initialValue: this.form.value
+  protected form = form(this.formModel, {
+    submission: {
+      action: async (field) => {
+        const config = this.mapToPracticeConfg(field().value())
+
+        this.ls.startPractice(config)
+      }
+    }
   })
 
-  protected readonly selectedLearnables = computed(() => {
-    const formValue = this._formSignal()
+  private mapToPracticeConfg(form: ConfigForm): PracticeConfig {
+    let learnableIDs = this.filterSelectedLearnables(form).map((l) => l.id)
 
-    const filter = {
-      type: formValue.type,
-      confidence: formValue.confidence
-    } as LearnablesFilterConfig
-
-    const filteredLearnables = filterLearnables(this.learnables(), filter)
-
-    // Form allows selecting 'All Cards'. When this is selected, set collection id to null and return all cards
-    const collection = this.collections().find(
-      (c) => c.id === (formValue.collectionIdentifier as string | null)
-    )
-    if (!collection) return filteredLearnables
-
-    return filteredLearnables.filter((l) => collection.cardIds.includes(l.id))
-  })
-
-  confidence = computed(() => aggregateConfidence(this.selectedLearnables()))
-
-  start() {
-    const iDs = this.selectedLearnables().map((l) => l.id)
-    const guessableField = this.form.value.guessableField as PracticeActive['guessableField']
-    this.ls.startPractice({
+    return {
       type: 'custom',
-      learnableIDs: iDs,
-      guessableField
-    })
+      learnableIDs,
+      guessableField: form.practice.guessableField
+    }
   }
 
-  protected selectOptions = computed<SelectOption[]>(() => {
-    const { collections, learnables } = this.bank()
+  private filterSelectedLearnables(form: ConfigForm): UserLearnable[] {
+    let learnables = filterLearnables(this.learnables(), form.filter)
 
-    const allOption: SelectOption = {
-      label: 'All Cards',
-      confidence: aggregateConfidence(learnables).all,
-      id: null
+    if (form.collectionId) {
+      const collection = this.ls.collections().find((c) => c.id === form.collectionId)
+
+      learnables = learnables.filter((l) => {
+        if (!collection) return true
+
+        return collection.cardIds.includes(l.id)
+      })
     }
 
-    const collectionOptions: SelectOption[] = collections.map((c) => {
+    return learnables
+  }
+
+  protected readonly infoVM = computed<{ count: number; confidence: ConfidenceAggregate }>(() => {
+    const form = this.form().value()
+    const cards = this.filterSelectedLearnables(form)
+
+    return {
+      count: cards.length,
+      confidence: aggregateConfidence(cards)
+    }
+  })
+
+  protected collectionOptions = computed<LizInputOption[]>(() => {
+    const { collections, learnables } = this.bank()
+
+    const allOption: LizInputOption = {
+      label: `All Cards (${aggregateConfidence(learnables).all}%)`,
+      value: null
+    }
+
+    const collectionOptions: LizInputOption[] = collections.map((c) => {
       const cards = learnables.filter((l) => c.cardIds.includes(l.id))
       const confidence = aggregateConfidence(cards).all
 
-      return { label: c.name, id: c.id, confidence }
+      return { label: `${c.name} (${confidence}%)`, value: c.id }
     })
 
     return [allOption].concat(collectionOptions)

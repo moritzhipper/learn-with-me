@@ -1,7 +1,6 @@
 import { Component, inject, signal } from '@angular/core'
 import { form, FormField, required } from '@angular/forms/signals'
 import { Router } from '@angular/router'
-import { NgIcon } from '@ng-icons/core'
 import { LanguageConfig } from '@shared/types'
 import { config } from '../../../../config'
 import { AnimDelayWrapper } from '../../../directives/anim-delay-wrapper'
@@ -14,7 +13,7 @@ import { OnboardingNav } from '../onboarding-nav/onboarding-nav'
 
 @Component({
   selector: 'liz-onboarding-clean',
-  imports: [SwiperPageLayout, OnboardingNav, NgIcon, AnimDelayWrapper, FormField, Input],
+  imports: [SwiperPageLayout, OnboardingNav, AnimDelayWrapper, FormField, Input],
   templateUrl: './onboarding-clean.html',
   styleUrls: ['./onboarding-clean.scss', '../onboarding-styles.scss']
 })
