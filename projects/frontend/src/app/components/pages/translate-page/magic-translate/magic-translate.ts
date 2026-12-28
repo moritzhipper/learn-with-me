@@ -11,6 +11,7 @@ import { AiService } from '../../../../services/ai/ai.service'
 import { ToastService } from '../../../../services/toast-service'
 import { LearnablesStore } from '../../../../store/learnables-store'
 import { LearnableCreationConfig } from '../../../../types/types'
+import { Button } from '../../../shared/inputs/button/button'
 import { Radio } from '../../../shared/inputs/radio/radio'
 
 type FormType = {
@@ -21,7 +22,7 @@ type FormType = {
 
 @Component({
   selector: 'liz-magic-translate',
-  imports: [NgIcon, Radio, ReactiveFormsModule],
+  imports: [NgIcon, Radio, ReactiveFormsModule, Button],
   templateUrl: './magic-translate.html',
   styleUrl: './magic-translate.scss'
 })

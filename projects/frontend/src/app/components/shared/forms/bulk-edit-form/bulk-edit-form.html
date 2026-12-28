@@ -9,11 +9,13 @@
             { value: 'word', label: 'Word' },
             { value: 'phrase', label: 'Phrase' }
           ]"
-          label="type"
         />
         <button
+          liz-button
           type="button"
-          class="small remove has-icon"
+          variant="tertiary"
+          size="small"
+          class="remove"
           (click)="removeLearnable(learnable.id().value())"
         >
           <ng-icon [svg]="icons.removeIcon" size="20" />
@@ -64,9 +66,12 @@
     @if (!singleEdit()) {
       <button
         type="button"
+        liz-button
+        size="small"
+        variant="tertiary"
         (click)="addLearnable()"
         [disabled]="form().invalid()"
-        class="add small has-icon"
+        class="add"
         #animItem
       >
         Add

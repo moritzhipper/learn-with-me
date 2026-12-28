@@ -48,7 +48,7 @@
       formControlName="cardType"
     />
 
-    <button type="submit" class="has-icon" [disabled]="isConverting() || !createLearnablesConfig()">
+    <button liz-button type="submit" [disabled]="isConverting() || !createLearnablesConfig()">
       Do the Magic
       <ng-icon [svg]="icons.magicIcon" size="24" />
     </button>
