@@ -147,6 +147,7 @@ ng-icon.vote {
         transition-duration: var(--duration-0);
         box-shadow: var(--shadow-bigger);
         transform: translate(var(--x), var(--y)) rotate(var(--rotate));
+        border-color: var(--col-primary);
       }
     }
     &:not(.swiping) [offset-to-active='0'] {
@@ -204,7 +205,6 @@ ng-icon.vote {
   .card[offset-to-active='0']:not(.larry) {
     background-color: var(--col-accent);
     color: var(--col-text);
-    border-color: var(--col-accent);
   }
 
   &[guess-state='done'] .card {
