@@ -10,7 +10,7 @@ import { LizSize, LizVariantBase } from '../input-types'
   styleUrl: './input.scss',
   templateUrl: './input.html'
 })
-export class Input implements FormValueControl<string | number> {
+export class Input implements FormValueControl<string> {
   readonly label = input<string>('')
   readonly placeholder = input<string>('')
   readonly size = input<LizSize>('big')
@@ -18,5 +18,5 @@ export class Input implements FormValueControl<string | number> {
   readonly type = input<string>()
   readonly icon = input<string | undefined>()
 
-  readonly value = model<string | number>('')
+  readonly value = model<string>('')
 }
