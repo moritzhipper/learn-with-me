@@ -89,7 +89,6 @@ export class SettingsPage {
 
     this.ls.reset()
     this._settingsS.reset()
-    debugger
 
     this.router.navigate(['/'])
   }

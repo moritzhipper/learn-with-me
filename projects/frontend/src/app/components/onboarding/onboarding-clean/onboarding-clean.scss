@@ -6,8 +6,9 @@ form {
 
 @include isPhone {
   form {
-    gap: var(--distance-2);
+    gap: var(--distance-3);
     margin-top: auto;
+    margin-bottom: var(--distance-2);
   }
 }
 
@@ -18,7 +19,6 @@ form {
     padding-top: var(--distance-5);
     margin-top: var(--distance-4);
     grid-template-columns: 1fr 1fr;
-
     gap: var(--distance-5);
   }
 }
