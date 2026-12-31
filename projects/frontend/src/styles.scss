@@ -98,6 +98,10 @@ select {
   }
 }
 
+textarea {
+  border-width: 0px;
+}
+
 input,
 select {
   padding: var(--distance-3) var(--distance-4);

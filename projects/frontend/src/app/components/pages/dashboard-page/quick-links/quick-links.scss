@@ -13,11 +13,11 @@
   text-align: center;
 
   &:not(.stats) {
-    background-color: rgb(from var(--col-text) r g b / var(--opacity-0));
+    background-color: rgb(from var(--col-accent) r g b / var(--opacity-1));
   }
 
   &.stats {
-    background-color: rgb(from var(--col-accent-2) r g b / var(--opacity-0));
+    background-color: rgb(from var(--col-accent-2) r g b / var(--opacity-1));
   }
 
   span {
