@@ -57,7 +57,7 @@ const buildCollectionPractices = (
   daysAgoList: number[],
   now: Date
 ): PracticeSummary[] =>
-  daysAgoList.map((daysAgo, practiceIndex) => ({
+  daysAgoList.map((daysAgo, _practiceIndex) => ({
     type: 'collection',
     collectionId: collection.id,
     createdAt: daysAgoToDate(now, daysAgo),

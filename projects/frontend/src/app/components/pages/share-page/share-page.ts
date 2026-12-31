@@ -134,7 +134,7 @@ export class SharePage {
     }
   }
 
-  private resolveApiError(error: any): void {
+  private resolveApiError(): void {
     this.fetchState.set('error')
     this._toastS.showToast({
       header: 'Error',

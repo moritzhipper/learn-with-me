@@ -86,8 +86,8 @@ type BankRemapOptions = {
 }
 
 export const remapImportedBankLanguages = <T = BankShareBase | BankUser>(
-  bank: T,
-  options: BankRemapOptions
+  _bank: T,
+  _options: BankRemapOptions
 ): T => {
   throw new Error('Not implemented yet')
 }

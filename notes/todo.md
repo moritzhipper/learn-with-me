@@ -1,12 +1,10 @@
 # ToDo
 
-## Disign
+# Investigate
 
-- make the form buttons also disabled automatically -> form as optional property of baseDirective?
-  - remove manual cancel
-  - make submit disabled automatically
-
-## Forms
+- remove nonsenciscal or dead code
+- remove unused vars
+- generally set up eslint in here to enforce stricter code checks
 
 ## Onboarding / About -> RIGHTNOW
 

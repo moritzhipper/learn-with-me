@@ -19,8 +19,7 @@ export const cardBaseLayout: Record<Guess | 'default', CardPosition> = {
 
 export const addPositionsForOngoingPractice = (
   cards: Omit<CardVM, 'position'>[],
-  guessState: GuessState,
-  hostDimension: Dimension
+  guessState: GuessState
 ): CardVM[] => {
   return cards.map((card) => {
     let { x, y, rotate } =

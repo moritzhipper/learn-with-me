@@ -34,7 +34,7 @@ export class ModalService {
     })
   }
 
-  resolveModal<T>(result: ModalResult<unknown>): void {
+  resolveModal(result: ModalResult<unknown>): void {
     if (this.resolver === null) return
     this._openModalConfig.set(null)
     this.resolver.resolve(result)

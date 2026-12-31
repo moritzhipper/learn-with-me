@@ -134,7 +134,7 @@ const orderByConfidence = (a: UserLearnable, b: UserLearnable): number => {
   return getWrongGuesses(a) - getWrongGuesses(b)
 }
 
-const orderByRandom = (a: UserLearnable, b: UserLearnable): number => {
+const orderByRandom = (_a: UserLearnable, _b: UserLearnable): number => {
   return Math.random() - 0.5
 }
 
