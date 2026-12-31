@@ -6,23 +6,23 @@ import { ApiService } from '../../../services/api-service'
 import { LearnablesStore } from '../../../store/learnables-store'
 import { CardsQuickSelector } from '../../shared/banks-and-collections/cards-quick-selector/cards-quick-selector'
 import { CardsStack } from '../../shared/banks-and-collections/cards-stack/cards-stack'
-import { SharedBankComp } from '../../shared/banks-and-collections/shared-bank-comp/shared-bank-comp'
+import { SharedBank } from '../../shared/banks-and-collections/shared-bank/shared-bank'
 import { HeaderLink } from '../../shared/header-link/header-link'
 import { InfoCard } from '../../shared/info-card/info-card'
 import { LanguageMatch } from '../../shared/language-match/language-match'
-import { PageHeaderComp } from '../../shared/page-header-comp/page-header-comp'
+import { PageHeader } from '../../shared/page-header/page-header'
 import { PracticeQuickActions } from '../../shared/practice-quick-actions/practice-quick-actions'
 import { PageWrapper } from '../page-wrapper/page-wrapper'
 import { QuickLinks } from './quick-links/quick-links'
 
 @Component({
-  selector: 'app-dashboard-page',
+  selector: 'liz-dashboard-page',
   imports: [
-    PageHeaderComp,
+    PageHeader,
     HeaderLink,
     PracticeQuickActions,
     CardsQuickSelector,
-    SharedBankComp,
+    SharedBank,
     PageWrapper,
     InfoCard,
     QuickLinks,

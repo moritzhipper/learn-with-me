@@ -1,0 +1,61 @@
+@use './../../../../style/mixins.scss' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  max-width: 100%;
+  width: fit-content;
+  box-sizing: border-box;
+  transform-origin: top left;
+  position: relative;
+
+  h1 {
+    font-weight: var(--font-weight-bold);
+  }
+
+  .content {
+    padding-top: var(--distance-2);
+  }
+}
+
+@include isPhone() {
+  :host {
+    height: 200px;
+    width: 100%;
+    place-items: center;
+    text-align: center;
+
+    h1 {
+      width: 100%;
+      hyphens: auto;
+
+      &.big {
+        line-height: var(--line-height-4);
+        font-size: var(--font-size-4);
+      }
+      &.medium {
+        line-height: var(--line-height-3);
+        font-size: var(--font-size-3);
+      }
+      &.small {
+        line-height: var(--line-height-2);
+        font-size: var(--font-size-2);
+      }
+    }
+  }
+}
+
+@include isDesktop() {
+  :host {
+    padding-left: var(--distance-8);
+    white-space: nowrap;
+    height: 230px;
+
+    h1 {
+      line-height: var(--line-height-5);
+      font-size: var(--font-size-5);
+    }
+  }
+}

@@ -44,7 +44,7 @@
       background-color: var(--col-accent-2);
       border: 1px solid var(--col-accent-2);
 
-      app-practice-rating-comp {
+      liz-practice-rating-indicator {
         filter: drop-shadow(5px 5px 9px rgb(from (var(--col-shadow) r g b / var(--opacity-1))));
       }
     }
@@ -77,7 +77,7 @@
   }
 }
 
-app-practice-timeline {
+liz-practice-timeline {
   position: fixed;
   bottom: 0;
   left: 0;

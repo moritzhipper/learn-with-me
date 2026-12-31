@@ -1,0 +1,27 @@
+<form [formRoot]="form" liz-base-form header="Add to collection">
+  <p form-description>{{ cardIds().length }} cards selected</p>
+
+  <div class="collections">
+    @for (collectionVM of collectionsVM(); track collectionVM.id) {
+      <label class="radio">
+        <input type="radio" [value]="collectionVM.id" [formField]="form.addToId" />
+
+        <div class="display-text">
+          <p>
+            {{ collectionVM.name }}
+          </p>
+          <p class="count">
+            adds
+            {{ collectionVM.cardsWillBeAddedCount }}
+          </p>
+        </div>
+      </label>
+    }
+  </div>
+  <liz-input
+    label="Create new"
+    [formField]="form.createName"
+    (click)="resetCollectionSelection()"
+    (input)="resetCollectionSelection()"
+  />
+</form>

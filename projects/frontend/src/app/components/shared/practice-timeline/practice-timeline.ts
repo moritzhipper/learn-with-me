@@ -24,7 +24,7 @@ type PracticeTimelineData = {
 }
 
 @Component({
-  selector: 'app-practice-timeline',
+  selector: 'liz-practice-timeline',
   imports: [DatePipe],
   templateUrl: './practice-timeline.html',
   styleUrl: './practice-timeline.scss',

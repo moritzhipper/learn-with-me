@@ -1,0 +1,134 @@
+@use '../../../../../style/mixins.scss' as *;
+
+:host {
+  overflow: hidden;
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr auto;
+  padding: var(--page-padding);
+  box-sizing: border-box;
+  gap: var(--distance-6) var(--distance-4);
+  height: 100%;
+  max-height: var(--app-height);
+  overflow: hidden;
+
+  .learnables {
+    display: grid;
+    grid-auto-rows: min-content;
+    place-items: start stretch;
+    border-radius: var(--radius-1);
+
+    gap: var(--distance-4);
+    overflow-y: auto;
+
+    .empty {
+      grid-row: 1 / -1;
+      grid-column: 1 / -1;
+      text-align: center;
+    }
+  }
+
+  .wide {
+    grid-column: span 2;
+  }
+
+  .navigation {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: var(--distance-4);
+
+    .info {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      grid-column: span 2;
+      opacity: var(--opacity-1);
+    }
+
+    button[type='submit'] {
+      grid-area: 2 / 2 / 2 / 4;
+      place-self: stretch;
+    }
+
+    .cancel {
+      grid-area: 2 / 1 / 3 / 2;
+    }
+
+    .add {
+      place-self: end;
+    }
+  }
+}
+
+.learnable {
+  display: grid;
+  gap: var(--distance-2);
+  grid-template-columns: 2fr 1fr;
+
+  .remove {
+    place-self: center end;
+  }
+
+  .fake-card {
+    display: grid;
+    grid-column: span 2;
+    background-color: var(--col-accent);
+    border-radius: var(--radius-1);
+    overflow: hidden;
+
+    input {
+      background-color: transparent;
+      border: none;
+      width: 100%;
+      box-sizing: border-box;
+      outline: none;
+    }
+
+    .lexeme {
+      padding: var(--distance-4);
+      font-weight: var(--font-weight-bold);
+    }
+
+    .translation {
+      padding: var(--distance-4);
+      border-radius: 0;
+      font-style: italic;
+    }
+
+    .notes {
+      padding: var(--distance-4);
+    }
+  }
+}
+
+@include isDesktop() {
+  form {
+    height: 80dvh;
+    width: 80vw;
+    padding: var(--distance-5);
+
+    .learnables {
+      height: 100%;
+      width: 100%;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    }
+
+    .navigation {
+      width: 600px;
+      place-self: center;
+    }
+  }
+}
+
+@include isPhone() {
+  .learnables {
+    grid-template-columns: 1fr;
+  }
+  .navigation {
+    width: 100%;
+    place-self: end;
+  }
+}

@@ -18,7 +18,7 @@ const extractBankID = (state: RouterStateSnapshot): string | null => {
 
 const isOnboardedGuardFactory =
   (prohibitOnboardedUsers: boolean): CanActivateFn & CanActivateChildFn =>
-  (route, state) => {
+  (_, state) => {
     const router = inject(Router)
     const sStore = inject(SettingsStore)
 

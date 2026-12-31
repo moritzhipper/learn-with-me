@@ -1,0 +1,85 @@
+<liz-bubbles>
+  <liz-bubble
+    [config]="bubbleIconConfig()"
+    size="big"
+    (select)="toggleMode()"
+    [count]="selector.selected().size"
+  />
+  <liz-bubble config="checkbox-multiple" size="medium" (select)="toggleAll()" />
+  @if (!selector.isEmpty()) {
+    <liz-bubble config="move" [animateIndex]="1" (select)="importCards()" />
+
+    @if (selectedMode() === 'translate') {
+      <liz-bubble config="trash" [animateIndex]="2" (select)="deleteSelection()" />
+    }
+  }
+</liz-bubbles>
+
+<liz-page-wrapper [icon]="icons.translatePageIcon">
+  <div header>
+    <button class="tone-wrapper silent" (click)="setTone()">
+      <p class="label size-0">Tone <ng-icon [svg]="icons.editIcon" /></p>
+      <p class="tone size-2 ellipsis">{{ tone() || 'Neutral' }}</p>
+    </button>
+    @if (selectedMode() === 'translate') {
+      <liz-quick-translate />
+    } @else {
+      <liz-magic-translate [(preset)]="magicPreset" (newCardsCreated)="scrollToCards()" />
+    }
+  </div>
+
+  @if (cards().length !== 0) {
+    <div #cardsWrapper lizAnimDelayWrapper applyClass="fly-in-y-wide">
+      @if (selectedMode() === 'magic') {
+        <h2 class="indent" #animItem>Cards</h2>
+        <div class="cards">
+          @for (card of cards(); track card.id) {
+            <button
+              liz-learnable
+              #animItem
+              [learnable]="card"
+              (click)="selector.toggle(card.id)"
+              [isSelected]="selector.selected().has(card.id)"
+            ></button>
+          }
+        </div>
+      } @else {
+        <h2 class="mb-4" #animItem>History</h2>
+        <div class="history">
+          @for (card of cards(); track card.id) {
+            <div class="history-entry" #animItem>
+              <p class="bold ellipsis lexeme">
+                {{ card.lexeme }}
+              </p>
+              @if (allowDirectImport(card)) {
+                <button
+                  class="select small"
+                  (click)="selector.toggle(card.id)"
+                  [class.selected]="selector.selected().has(card.id)"
+                >
+                  <span>Select</span>
+                  <ng-icon [svg]="icons.checkMark" size="20" />
+                </button>
+              } @else {
+                <button class="small has-icon" (click)="splitHistoryItem(card)">
+                  Split
+                  <ng-icon [svg]="icons.magicIcon" />
+                </button>
+              }
+              <p class="italic translation">
+                {{ card.translation }}
+              </p>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  } @else {
+    <liz-info-card title="No history available yet" fullPage class="fly-in-y-wide">
+      <p>
+        Your history will appear here once you use the translate tools. Then you can import the
+        cards into your collections.
+      </p>
+    </liz-info-card>
+  }
+</liz-page-wrapper>

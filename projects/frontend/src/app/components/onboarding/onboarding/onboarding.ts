@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject } from '@angular/core'
+import { Component, computed, inject } from '@angular/core'
 import { rxResource } from '@angular/core/rxjs-interop'
 import { BankShareViaDB } from '@shared/types'
 import { ApiService } from '../../../services/api-service'
@@ -30,11 +30,6 @@ export class Onboarding {
   readonly api = inject(ApiService)
 
   readonly toastS = inject(ToastService)
-  constructor() {
-    effect(() => {
-      console.log(this.sStore.onboardingBankID())
-    })
-  }
 
   sharedBank = rxResource({
     params: computed(() => {

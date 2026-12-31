@@ -17,34 +17,38 @@ import { ShareBanksService } from '../../../../services/share-banks-service'
 import { ToastService } from '../../../../services/toast-service'
 import { LearnablesStore } from '../../../../store/learnables-store'
 import { aggregateConfidence } from '../../../../utils/genaral-utils'
-import { LearnableComp } from '../../../shared/banks-and-collections/learnable-comp/learnable-comp'
+import { Learnable } from '../../../shared/banks-and-collections/learnable/learnable'
 import { PageHeaderCards } from '../../../shared/banks-and-collections/page-header-cards/page-header-cards'
 import { Bubble } from '../../../shared/bubbles/bubble/bubble'
 import { Bubbles } from '../../../shared/bubbles/bubbles'
 import { ConfidenceStats } from '../../../shared/confidence/confidence-stats/confidence-stats'
-import { ConfirmationType } from '../../../shared/forms/bulk-add-comp/bulk-edit-comp'
-import { ConfirmCollectionAddType } from '../../../shared/forms/collection-add-comp/collection-add-comp'
-import { ConfirmCollectionDeletionType } from '../../../shared/forms/delete-collection-comp/delete-collection-comp'
+import { BulkEditForm } from '../../../shared/forms/bulk-edit-form/bulk-edit-form'
+import { CollectionAddForm } from '../../../shared/forms/collection-add-form/collection-add-form'
+import { CollectionDeleteForm } from '../../../shared/forms/collection-delete-form/collection-delete-form'
+import { CollectionEditForm } from '../../../shared/forms/collection-edit-form/collection-edit-form'
+import { ConfirmForm } from '../../../shared/forms/confirm-form/confirm-form'
 import {
-  StartPracticeFormConfig,
-  StartPracticeFormResult
-} from '../../../shared/forms/start-practice-form/start-practice-form'
-import { PracticeRatingComp } from '../../../shared/practice-rating-comp/practice-rating-comp'
+  PracticeStartForm,
+  StartPracticeFormConfig
+} from '../../../shared/forms/practice-start-form/practice-start-form'
+import { Button } from '../../../shared/inputs/button/button'
+import { PracticeRatingIndicator } from '../../../shared/practice-rating-indicator/practice-rating-indicator'
 import { PageWrapper } from '../../page-wrapper/page-wrapper'
 
 @Component({
   selector: 'liz-user-collection-page',
   imports: [
     PageWrapper,
-    LearnableComp,
+    Learnable,
     Bubbles,
     Bubble,
     PageHeaderCards,
     ConfidenceStats,
-    PracticeRatingComp,
+    PracticeRatingIndicator,
     DatePipe,
     AnimDelayWrapper,
-    NgIcon
+    NgIcon,
+    Button
   ],
 
   providers: [CardsSelector],
@@ -77,7 +81,10 @@ export class UserCollectionPage {
   }
 
   export(id: string) {
-    this.shareBanksS.saveBankToDevice(this.ls.activeBank(), { onlyForCollectionIds: [id] })
+    this.shareBanksS.saveBankToDevice(this.ls.activeBank(), {
+      onlyForCollectionIds: [id],
+      includeUserData: false
+    })
   }
 
   protected confidence = computed(() => {
@@ -106,7 +113,7 @@ export class UserCollectionPage {
   })
 
   async renameCollection(coll: Collection): Promise<void> {
-    const result = await this.modalService.open<string>('collection-rename', {
+    const result = await this.modalService.openComp(CollectionEditForm, {
       name: coll.name
     })
 
@@ -114,13 +121,13 @@ export class UserCollectionPage {
 
     this.ls.updateCollection({
       id: coll.id,
-      name: result.value
+      name: result.value.name
     })
-    this.toastService.showToast(`Collection renamed to ${result.value}.`)
+    this.toastService.showToast(`Collection renamed to ${result.value.name}.`)
   }
 
   async deleteCollection(coll: Collection): Promise<void> {
-    const result = await this.modalService.open<ConfirmCollectionDeletionType>('collection-delete')
+    const result = await this.modalService.openComp(CollectionDeleteForm)
 
     if (result.type !== 'confirm') return
 
@@ -141,12 +148,9 @@ export class UserCollectionPage {
       hasActivePractice
     }
 
-    const resetAndDirectionConfirmChoice = await this.modalService.open<StartPracticeFormResult>(
-      'start-practice',
-      {
-        config: modalConfig
-      }
-    )
+    const resetAndDirectionConfirmChoice = await this.modalService.openComp(PracticeStartForm, {
+      config: modalConfig
+    })
 
     if (resetAndDirectionConfirmChoice.type === 'cancel') return
 
@@ -179,7 +183,7 @@ export class UserCollectionPage {
   async deleteSelection() {
     const learnableIds = [...this.selector.selected()]
 
-    const result = await this.modalService.open<ConfirmationType>('confirm', {
+    const result = await this.modalService.openComp(ConfirmForm, {
       message: 'Delete cards',
       warning: 'Remove the selection permanently device.'
     })
@@ -194,7 +198,7 @@ export class UserCollectionPage {
   async addToCollection() {
     const learnableIds = [...this.selector.selected()]
 
-    const result = await this.modalService.open<ConfirmCollectionAddType>('collection-add', {
+    const result = await this.modalService.openComp(CollectionAddForm, {
       collections: this.ls.collections(),
       cardIds: learnableIds
     })
@@ -211,7 +215,7 @@ export class UserCollectionPage {
     const collection = this.collection()
     if (!collection) return
 
-    const result = await this.modalService.open('confirm', {
+    const result = await this.modalService.openComp(ConfirmForm, {
       message: 'Remove from collection',
       info: `The cards will still remain in your active bank.`
     })
@@ -232,7 +236,7 @@ export class UserCollectionPage {
     const selected = this.selector.selected()
     const learnables = this.ls.learnables().filter((l) => selected.has(l.id))
 
-    const result = await this.modalService.open<ConfirmationType>('bulk-edit', {
+    const result = await this.modalService.openComp(BulkEditForm, {
       learnables
     })
 
@@ -246,6 +250,7 @@ export class UserCollectionPage {
     const collection = this.collection()
     if (collection) {
       this.ls.updateCollection({ id: collection.id, addIDs: idsOfAllAdded })
+      this.selector.reset()
     }
   }
 

@@ -1,0 +1,65 @@
+.nav {
+  place-self: end stretch;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--distance-4);
+
+  [liz-button] {
+    box-shadow: var(--shadow-big);
+  }
+
+  &.ongoing,
+  ng-icon,
+  [liz-button] {
+    transition-duration: var(--duration-1);
+    transition-timing-function: var(--soft-ease);
+  }
+
+  &.ongoing {
+    transition-property: grid-template-rows;
+    grid-template-rows: auto 0fr;
+
+    button.collapse {
+      display: grid;
+      place-self: center;
+      grid-column: span 2;
+
+      ng-icon {
+        transition-property: rotate;
+        font-size: 48px;
+      }
+    }
+    button {
+      transition-property: translate, opacity, outline;
+    }
+
+    .wrapper {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: var(--distance-4);
+      transition: all 0.3s;
+      grid-column: span 2;
+      min-height: 0;
+    }
+
+    &:not(.open) {
+      grid-template-rows: auto 0fr;
+
+      [liz-button] {
+        opacity: 0;
+        translate: 0 40px;
+      }
+      button.collapse {
+        opacity: var(--opacity-1);
+      }
+    }
+
+    &.open {
+      grid-template-rows: auto 1fr;
+
+      ng-icon {
+        rotate: 180deg;
+      }
+    }
+  }
+}

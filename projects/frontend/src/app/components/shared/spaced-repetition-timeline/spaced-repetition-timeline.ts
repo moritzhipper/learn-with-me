@@ -9,7 +9,7 @@ type TimeMarker = {
 }
 
 @Component({
-  selector: 'app-spaced-repetition-timeline',
+  selector: 'liz-spaced-repetition-timeline',
   imports: [NgIcon],
   templateUrl: './spaced-repetition-timeline.html',
   styleUrl: './spaced-repetition-timeline.scss'

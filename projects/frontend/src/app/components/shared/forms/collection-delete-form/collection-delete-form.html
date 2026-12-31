@@ -1,0 +1,9 @@
+<form [formRoot]="form" liz-base-form header="Delete collection?">
+  <liz-radio
+    [formField]="form.deletionType"
+    [config]="[
+      { value: 'dissolve', label: 'Keep cards' },
+      { value: 'remove', label: 'Remove cards' }
+    ]"
+  />
+</form>

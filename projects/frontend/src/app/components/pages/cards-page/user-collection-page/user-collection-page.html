@@ -1,51 +1,75 @@
-<app-bubbles>
-  <app-bubble
+<liz-bubbles>
+  <liz-bubble
     config="bulk-edit"
     size="big"
     (select)="bulkEdit()"
     [count]="selector.selected().size"
   />
-  <app-bubble config="checkbox-multiple" size="medium" (select)="toggleAll()" />
+  <liz-bubble config="checkbox-multiple" size="medium" (select)="toggleAll()" />
   @if (!selector.isEmpty()) {
-    <app-bubble config="move" [animateIndex]="1" (select)="addToCollection()" />
+    <liz-bubble config="move" [animateIndex]="1" (select)="addToCollection()" />
     @if (collection()) {
-      <app-bubble config="remove" [animateIndex]="2" (select)="removeFromCollection()" />
+      <liz-bubble config="remove" [animateIndex]="2" (select)="removeFromCollection()" />
     }
-    <app-bubble config="trash" (select)="deleteSelection()" [animateIndex]="3" />
+    <liz-bubble config="trash" (select)="deleteSelection()" [animateIndex]="3" />
   }
-</app-bubbles>
+</liz-bubbles>
 
-<app-page-wrapper>
+<liz-page-wrapper>
   <liz-page-header-cards header [title]="collection()?.name ?? 'All cards'">
     <liz-confidence-stats [confidence]="confidence()" class="pb-0 text size-2" />
     @if (collection(); as coll) {
       <p class="light">{{ coll.createdAt | date: 'mediumDate' }}</p>
     }
-    <app-practice-rating-comp [rating]="confidence().allRating" />
+    <liz-practice-rating-indicator [rating]="confidence().allRating" />
   </liz-page-header-cards>
   <div class="content" lizAnimDelayWrapper applyClass="fly-in-y-wide">
     <div class="action-buttons full-width-scroll" #animItem>
       @let noSortedCards = sortedCards().length === 0;
-      <button class="header-action" (click)="practice()" [disabled]="noSortedCards && collection()">
+      <button
+        liz-button="tertiary"
+        size="medium"
+        (click)="practice()"
+        [disabled]="noSortedCards && collection()"
+      >
         Practice
         <ng-icon [svg]="icons.practicePageIcon" />
       </button>
 
       @if (collection(); as coll) {
-        <button class="header-action" (click)="share()" [disabled]="noSortedCards">
+        <button
+          liz-button="tertiary"
+          size="medium"
+          (click)="share()"
+          [disabled]="noSortedCards"
+        >
           Share
           <ng-icon [svg]="icons.shareIcon" />
         </button>
-        <button class="header-action" (click)="renameCollection(coll)">
+        <button
+          liz-button="tertiary"
+          size="medium"
+          (click)="renameCollection(coll)"
+        >
           Edit
           <ng-icon [svg]="icons.editIcon" />
         </button>
-        <button class="header-action" (click)="export(coll.id)" [disabled]="noSortedCards">
+        <button
+          liz-button="tertiary"
+          size="medium"
+          (click)="export(coll.id)"
+          [disabled]="noSortedCards"
+        >
           Download
           <ng-icon [svg]="icons.downloadIcon" />
         </button>
         <div class="flexible-flex-separator"></div>
-        <button class="header-action remove ml-auto" (click)="deleteCollection(coll)">
+        <button
+          liz-button="warn"
+          size="medium"
+          class="ml-auto"
+          (click)="deleteCollection(coll)"
+        >
           Remove
           <ng-icon [svg]="icons.removeIcon" />
         </button>
@@ -56,7 +80,7 @@
         @for (card of sortedCards(); track card.id) {
           <button
             #animItem
-            app-learnable-comp
+            liz-learnable
             [learnable]="card"
             (click)="selector.toggle(card.id)"
             [isSelected]="selector.selected().has(card.id)"
@@ -73,7 +97,7 @@
           <button
             #animItem
             class="fly-in-y-wide"
-            app-learnable-comp
+            liz-learnable
             [learnable]="card"
             (click)="selector.toggle(card.id)"
             [isSelected]="selector.selected().has(card.id)"
@@ -82,4 +106,4 @@
       </div>
     }
   </div>
-</app-page-wrapper>
+</liz-page-wrapper>

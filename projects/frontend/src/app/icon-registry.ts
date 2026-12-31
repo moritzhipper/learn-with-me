@@ -8,8 +8,11 @@ import {
   remixCalendar2Fill,
   remixCalendarScheduleFill,
   remixCamera4Fill,
+  remixCheckboxBlankLine,
   remixCheckboxCircleFill,
+  remixCheckboxFill,
   remixCheckboxMultipleLine,
+  remixCheckFill,
   remixCloseCircleFill,
   remixCloseLine,
   remixDeleteBinLine,
@@ -32,6 +35,7 @@ import {
   remixNavigationFill,
   remixPantoneFill,
   remixPencilFill,
+  remixPencilRuler2Fill,
   remixQuestionFill,
   remixReplyFill,
   remixSettings3Fill,
@@ -52,6 +56,9 @@ export const collapseIcon = remixArrowDownSLine
 export const languageSwapIcon = remixArrowLeftRightLine
 export const nextIcon = remixArrowRightLine
 export const continuePracticeIcon = remixArrowUpCircleFill
+export const checkboxBlank = remixCheckboxBlankLine
+export const checbkoxSelected = remixCheckboxFill
+export const checkMark = remixCheckFill
 
 // Navigation
 export const dashboardPageIcon = remixBookMarkedFill
@@ -62,6 +69,7 @@ export const cardsPageIcon = remixPantoneFill
 export const settingsPageIcon = remixSettings3Fill
 export const translatePageIcon = remixTranslate
 export const onboardingIcon = remixSunFill
+export const designIcon = remixPencilRuler2Fill
 
 // Practice
 export const imageExtractIcon = remixCamera4Fill
@@ -102,3 +110,5 @@ export const calendarIcon = remixCalendar2Fill
 // Interface
 export const magicIcon = remixMagicFill
 export const navigationMenuIcon = remixMenuUnfold2Line
+
+//

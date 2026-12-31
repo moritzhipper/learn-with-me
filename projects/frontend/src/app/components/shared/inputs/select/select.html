@@ -1,0 +1,20 @@
+@if (label(); as label) {
+  <label>
+    <span class="text size-0 light">
+      {{ label }}
+    </span>
+  </label>
+  <ng-container *ngTemplateOutlet="selectTemplate" />
+} @else {
+  <ng-container *ngTemplateOutlet="selectTemplate" />
+}
+
+<ng-template #selectTemplate>
+  <select [class]="variant()">
+    @for (option of config(); track option) {
+      <option [value]="option.value">
+        {{ option.label ?? option.value }}
+      </option>
+    }
+  </select>
+</ng-template>

@@ -3,11 +3,11 @@ import { Component, input } from '@angular/core'
 import { Collection } from '@shared/types'
 import { ConfidenceAggregate } from '../../../../utils/genaral-utils'
 import { ConfidenceStats } from '../../confidence/confidence-stats/confidence-stats'
-import { PracticeRatingComp } from '../../practice-rating-comp/practice-rating-comp'
+import { PracticeRatingIndicator } from '../../practice-rating-indicator/practice-rating-indicator'
 
 @Component({
   selector: 'liz-user-collection',
-  imports: [ConfidenceStats, DatePipe, PracticeRatingComp],
+  imports: [ConfidenceStats, DatePipe, PracticeRatingIndicator],
   templateUrl: './user-collection.html',
   styleUrls: ['./user-collection.scss']
 })

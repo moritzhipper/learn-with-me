@@ -1,0 +1,44 @@
+<form [formRoot]="form" liz-swiper-page-layout>
+  <div swiper-top>
+    <div class="counter">
+      <p class="count">
+        {{ infoVM().count }}
+      </p>
+      <p class="label size-3 light pt-0">Cards in set</p>
+    </div>
+    <liz-confidence-dots [confidence]="infoVM().confidence" />
+
+    <liz-radio
+      [config]="[
+        { label: 'All', value: null },
+        { value: 'word', label: 'Word' },
+        { value: 'phrase', label: 'Phrase' }
+      ]"
+      [formField]="form.filter.type"
+      label="Type"
+    />
+    <liz-radio
+      [config]="[
+        { value: null, label: 'All' },
+        { value: 'low', label: 'Low' },
+        { value: 'medium', label: 'Medium' }
+      ]"
+      [formField]="form.filter.confidence"
+      label="Confidence"
+    />
+    <liz-radio
+      [config]="[
+        { value: 'translation', label: bank().language.speaking, icon: icons.learnLanguageIcon },
+        { value: 'lexeme', label: bank().language.learning, icon: icons.speakLanguageIcon }
+      ]"
+      label="Guess"
+      [formField]="form.practice.guessableField"
+      class="full"
+    />
+    <liz-select [config]="collectionOptions()" label="Collection" [formField]="form.collectionId" />
+  </div>
+
+  <button liz-button type="submit" [disabled]="!infoVM().count" swiper-navigation>
+    Start Practice
+  </button>
+</form>

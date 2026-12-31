@@ -20,9 +20,9 @@ import {
 } from '../../../utils/genaral-utils'
 import { ConfidenceStats } from '../confidence/confidence-stats/confidence-stats'
 import {
-  StartPracticeFormConfig,
-  StartPracticeFormResult
-} from '../forms/start-practice-form/start-practice-form'
+  PracticeStartForm,
+  StartPracticeFormConfig
+} from '../forms/practice-start-form/practice-start-form'
 import { SpacedRepetitionTimeline } from '../spaced-repetition-timeline/spaced-repetition-timeline'
 
 type PracticeConfigQuickAction<T extends PracticeConfig['type']> = {
@@ -63,7 +63,7 @@ type QuickAction =
   | AddedOnDayQuickAction
 
 @Component({
-  selector: 'app-practice-quick-actions',
+  selector: 'liz-practice-quick-actions',
   imports: [NgIcon, DatePipe, SpacedRepetitionTimeline, ConfidenceStats],
   templateUrl: './practice-quick-actions.html',
   styleUrl: './practice-quick-actions.scss'
@@ -133,12 +133,9 @@ export class PracticeQuickActions {
       hasActivePractice
     }
 
-    const resetAndDirectionConfirmChoice = await this.modalService.open<StartPracticeFormResult>(
-      'start-practice',
-      {
-        config: modalConfig
-      }
-    )
+    const resetAndDirectionConfirmChoice = await this.modalService.openComp(PracticeStartForm, {
+      config: modalConfig
+    })
 
     if (resetAndDirectionConfirmChoice.type === 'cancel') return
 

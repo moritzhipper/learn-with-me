@@ -1,0 +1,35 @@
+@let b = bank();
+
+<div class="name">
+  {{ b.name }}
+</div>
+
+<button (click)="share.emit()" class="share">
+  <ng-icon [svg]="shareIcon" size="24" />
+</button>
+<div class="details">
+  <liz-language-match [languageConfig]="b.language" />
+  <p class="size-0">
+    <span class="word-list-item"> {{ b.collections.length }} collections </span>
+    <span class="word-list-item"> {{ b.learnables.length }} learnables </span>
+  </p>
+  <p class="size-0">{{ b.createdAt | date: 'mediumDate' }}</p>
+</div>
+
+<button liz-button="warn" size="medium" (click)="delete.emit()">Delete</button>
+<button liz-button="tertiary" size="medium" class="download" (click)="download.emit()">
+  Download
+</button>
+<button liz-button="tertiary" size="medium" (click)="edit.emit()">Edit</button>
+<button
+  class="activate"
+  [liz-button]="isActive() ? 'primary' : 'tertiary'"
+  size="medium"
+  (click)="setActive.emit()"
+>
+  @if (isActive()) {
+    This Bank is active
+  } @else {
+    Set as active
+  }
+</button>

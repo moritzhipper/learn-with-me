@@ -1,0 +1,13 @@
+<form [formRoot]="form" liz-base-form [header]="preset() ? 'Edit Bank' : 'Create new Bank'">
+  <liz-input label="Bank name" [formField]="form.name" />
+  <liz-input
+    label="Speaking language"
+    [formField]="form.language.speaking"
+    [icon]="icons.speakLanguageIcon"
+  />
+  <liz-input
+    label="Learning language"
+    [formField]="form.language.learning"
+    [icon]="icons.learnLanguageIcon"
+  />
+</form>

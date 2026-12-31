@@ -1,0 +1,14 @@
+import { Type } from '@angular/core'
+import { BaseModalForm } from './base-modal-form'
+
+/**
+ * Modal Components need to implement this class to register the open / close / resolve logic of the modal outlet
+ */
+export type ModalComponent<T> = Type<BaseModalForm<T>>
+
+export type ModalConfigNew<T> = {
+  component: ModalComponent<T>
+  inputs?: Record<string, unknown>
+}
+
+export type ModalResult<T> = { type: 'confirm'; value: T } | { type: 'cancel' }

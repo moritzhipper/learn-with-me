@@ -1,6 +1,10 @@
 # ToDo
 
-- show the quick practice cards more restrictive -> less overlap with collections
+# Investigate
+
+- remove nonsenciscal or dead code
+- remove unused vars
+- generally set up eslint in here to enforce stricter code checks
 
 ## Onboarding / About -> RIGHTNOW
 

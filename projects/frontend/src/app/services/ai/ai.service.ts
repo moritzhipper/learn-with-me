@@ -88,7 +88,7 @@ export class AiService {
       return responses.flatMap((r) => r.cards)
     } else {
       const responses = await Promise.all(
-        chunks.map((chunk) =>
+        chunks.map(() =>
           this.createStructuredOutput(systemPrompt, config.source, LearnableFromAiListSchema)
         )
       )

@@ -1,0 +1,38 @@
+<form [formRoot]="form" liz-base-form [header]="'Share ' + title() + '?'" confirmLabel="Share">
+  <liz-radio
+    label="Time online"
+    [formField]="form.ttlMinutes"
+    [config]="[
+      {
+        value: 5,
+        label: '5 min'
+      },
+      {
+        value: 1440,
+        label: '1 day'
+      },
+      {
+        value: 10080,
+        label: '1 week'
+      },
+      {
+        value: null,
+        label: 'forever'
+      }
+    ]"
+  />
+  <liz-radio
+    label="Make community bank"
+    [formField]="form.isCommunityBank"
+    [config]="[
+      {
+        value: true,
+        label: 'Yes'
+      },
+      {
+        value: false,
+        label: 'No'
+      }
+    ]"
+  />
+</form>

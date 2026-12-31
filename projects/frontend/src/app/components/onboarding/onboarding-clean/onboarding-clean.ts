@@ -1,19 +1,19 @@
 import { Component, inject, signal } from '@angular/core'
 import { form, FormField, required } from '@angular/forms/signals'
 import { Router } from '@angular/router'
-import { NgIcon } from '@ng-icons/core'
 import { LanguageConfig } from '@shared/types'
 import { config } from '../../../../config'
 import { AnimDelayWrapper } from '../../../directives/anim-delay-wrapper'
 import { learnLanguageIcon, speakLanguageIcon } from '../../../icon-registry'
 import { LearnablesStore } from '../../../store/learnables-store'
 import { SettingsStore } from '../../../store/settings-store'
-import { SwiperPageLayout } from '../../pages/practice-page-comp/practice/swiper-page-layout/swiper-page-layout'
+import { SwiperPageLayout } from '../../pages/practice-page/practice/swiper-page-layout/swiper-page-layout'
+import { Input } from '../../shared/inputs/input/input'
 import { OnboardingNav } from '../onboarding-nav/onboarding-nav'
 
 @Component({
   selector: 'liz-onboarding-clean',
-  imports: [SwiperPageLayout, OnboardingNav, NgIcon, AnimDelayWrapper, FormField],
+  imports: [SwiperPageLayout, OnboardingNav, AnimDelayWrapper, FormField, Input],
   templateUrl: './onboarding-clean.html',
   styleUrls: ['./onboarding-clean.scss', '../onboarding-styles.scss']
 })

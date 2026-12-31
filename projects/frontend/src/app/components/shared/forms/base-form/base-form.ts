@@ -1,9 +1,10 @@
 import { Component, input, output } from '@angular/core'
 import { AnimDelayWrapper } from '../../../../directives/anim-delay-wrapper'
+import { Button } from '../../inputs/button/button'
 
 @Component({
   selector: '[liz-base-form]',
-  imports: [AnimDelayWrapper],
+  imports: [AnimDelayWrapper, Button],
   templateUrl: './base-form.html',
   styleUrl: './base-form.scss'
 })

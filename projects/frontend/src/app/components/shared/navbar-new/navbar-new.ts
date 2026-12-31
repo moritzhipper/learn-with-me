@@ -17,7 +17,7 @@ import {
 import { LearnablesStore } from '../../../store/learnables-store'
 
 @Component({
-  selector: 'app-navbar-new',
+  selector: 'liz-navbar-new',
   imports: [RouterLink, RouterLinkActive, NgIcon],
   templateUrl: './navbar-new.html',
   styleUrls: ['./navbar-new.scss']

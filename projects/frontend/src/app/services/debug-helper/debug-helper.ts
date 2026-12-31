@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core'
 import { BankUser, LanguageConfig } from '@shared/types'
-import { BankImportOptions } from '../../components/shared/forms/import-form-comp/import-form-comp'
+import { BankExportLocalForm } from '../../components/shared/forms/bank-export-local-form/bank-export-local-form'
+import { BankImportForm } from '../../components/shared/forms/bank-import-form/bank-import-form'
 import { LearnablesStore } from '../../store/learnables-store'
 import { mapBankToExportable } from '../../utils/import-export-utils'
 import { ModalService } from '../modal-service'
@@ -49,7 +50,10 @@ export class DebugHelper {
     const firstCollectionID = userBank.collections[0].id
     const bank =
       type === 'single'
-        ? mapBankToExportable(userBank, { onlyForCollectionIds: [firstCollectionID] })
+        ? mapBankToExportable(userBank, {
+            onlyForCollectionIds: [firstCollectionID],
+            includeUserData: false
+          })
         : mapBankToExportable(userBank, { includeUserData: true })
 
     const activeBankLang: LanguageConfig = {
@@ -57,7 +61,7 @@ export class DebugHelper {
       learning: 'Dutch'
     }
 
-    const result = await this.ms.open<BankImportOptions>('bank-import', {
+    const result = await this.ms.openComp(BankImportForm, {
       bank,
       activeBankLanguage: activeBankLang
     })
@@ -73,7 +77,7 @@ export class DebugHelper {
   }
 
   async triggerExportBankForm() {
-    this.ms.open('export-bank-local')
+    this.ms.openComp(BankExportLocalForm)
   }
 
   triggerToast(config: ToastOptions) {

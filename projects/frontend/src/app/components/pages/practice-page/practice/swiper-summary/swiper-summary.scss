@@ -1,0 +1,85 @@
+liz-practice-rating-indicator {
+  place-self: center;
+  display: block;
+  filter: drop-shadow(3px 10px 12px var(--col-shadow));
+
+  height: auto;
+  width: 100%;
+  max-width: 400px;
+  min-width: 0px;
+  aspect-ratio: 1 / 1;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+[swiper-navigation] button {
+  box-shadow: var(--shadow-big);
+}
+
+.rating {
+  display: flex;
+  flex-direction: column;
+  gap: var(--distance-4);
+
+  liz-practice-stats {
+    align-self: center;
+    opacity: var(--opacity-1);
+    margin-right: var(--distance-2);
+    rotate: 2deg;
+    display: block;
+  }
+
+  .header {
+    rotate: -2deg;
+  }
+}
+.overview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--distance-6);
+
+  p {
+    text-align: center;
+  }
+}
+
+liz-info-card {
+  grid-column: span 2;
+  box-shadow: var(--shadow-big);
+  backdrop-filter: blur(5px);
+}
+
+[swiper-navigation] {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--distance-5) var(--distance-4);
+
+  .full {
+    grid-column: span 2;
+  }
+}
+
+.pop-in {
+  animation: popIn var(--duration-3) var(--overshot) backwards;
+}
+
+.smooth-in {
+  animation: smoothIn var(--duration-3) var(--duration-3) var(--soft-ease) backwards;
+}
+
+@keyframes popIn {
+  from {
+    scale: 0.5;
+    opacity: 0;
+    rotate: -5deg;
+    translate: 0 20px;
+  }
+}
+
+@keyframes smoothIn {
+  from {
+    translate: 0 10px;
+    opacity: 0;
+  }
+}

@@ -8,11 +8,11 @@ import {
   viewChild
 } from '@angular/core'
 import { IconType } from '@ng-icons/core'
-import { PageIconComp } from '../../shared/page-icon-comp/page-icon-comp'
+import { PageIcon } from '../../shared/page-icon/page-icon'
 
 @Component({
-  selector: 'app-page-wrapper',
-  imports: [PageIconComp],
+  selector: 'liz-page-wrapper',
+  imports: [PageIcon],
   templateUrl: './page-wrapper.html',
   styleUrl: './page-wrapper.scss',
   host: {

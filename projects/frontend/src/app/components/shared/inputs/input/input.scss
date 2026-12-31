@@ -1,0 +1,36 @@
+label {
+  display: grid;
+  grid-template-columns: 1fr;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--distance-1);
+    opacity: var(--opacity-1);
+    padding: 0 0 var(--distance-1) var(--distance-2);
+    font-size: var(--font-size-0);
+
+    ng-icon {
+      display: block;
+
+      &.warn {
+        transition-property: transform, opacity;
+        transition-duration: var(--duration-2);
+        transition-timing-function: var(--overshot);
+        transform: scale(1.7) rotate(10deg) translate(2px, -2px);
+        color: var(--col-warning);
+
+        @starting-style {
+          transform: none;
+          opacity: 0;
+        }
+      }
+    }
+  }
+}
+
+input {
+  line-height: var(--line-height-1);
+  font-size: var(--font-size-1);
+  width: 100%;
+}

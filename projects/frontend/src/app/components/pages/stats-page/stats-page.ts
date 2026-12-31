@@ -10,8 +10,8 @@ import {
   PracticeSummaryDetailed
 } from '../../../utils/genaral-utils'
 import { InfoCard } from '../../shared/info-card/info-card'
-import { PageHeaderComp } from '../../shared/page-header-comp/page-header-comp'
-import { PracticeRatingComp } from '../../shared/practice-rating-comp/practice-rating-comp'
+import { PageHeader } from '../../shared/page-header/page-header'
+import { PracticeRatingIndicator } from '../../shared/practice-rating-indicator/practice-rating-indicator'
 import { PracticeStats } from '../../shared/practice-stats/practice-stats'
 import { PracticeTimeline } from '../../shared/practice-timeline/practice-timeline'
 import { PageWrapper } from '../page-wrapper/page-wrapper'
@@ -28,15 +28,15 @@ type RatingSummary = {
 }
 
 @Component({
-  selector: 'app-stats-page',
+  selector: 'liz-stats-page',
   imports: [
-    PageHeaderComp,
+    PageHeader,
     DatePipe,
     PracticeTimeline,
     PageWrapper,
     InfoCard,
     PracticeStats,
-    PracticeRatingComp
+    PracticeRatingIndicator
   ],
   templateUrl: './stats-page.html',
   styleUrl: './stats-page.scss'
@@ -119,8 +119,6 @@ export class StatsPage {
   }
 
   getCollectionNameFromId(id: string) {
-    return (
-      this.ls.activeBank().collections.find((c) => c.id === id)?.name || '( Deleted Collection )'
-    )
+    return this.ls.activeBank().collections.find((c) => c.id === id)?.name || '( Deleted )'
   }
 }

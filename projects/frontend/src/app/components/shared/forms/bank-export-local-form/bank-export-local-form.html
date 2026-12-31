@@ -1,0 +1,13 @@
+<form [formRoot]="form" liz-base-form header="Export Bank" confirmLabel="Export">
+  <liz-info-card title="Include history?">
+    <p>You can include your practice history, translation history and stats in the export.</p>
+    <liz-radio
+      class="pt-3"
+      [config]="[
+        { value: false, label: 'Exclude' },
+        { value: true, label: 'Include' }
+      ]"
+      [formField]="form.includeUserData"
+    />
+  </liz-info-card>
+</form>

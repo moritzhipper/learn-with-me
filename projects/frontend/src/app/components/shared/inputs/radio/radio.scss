@@ -1,0 +1,98 @@
+.pseudo-label {
+  padding: 0 0 var(--distance-1) var(--distance-2);
+}
+.values {
+  --col-selected: var(--col-accent);
+  --col-background: rgb(from var(--col-accent) r g b / var(--opacity-0));
+
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: var(--distance-1);
+  border-radius: var(--radius-1);
+  background-color: rgb(from var(--col-background) r g b / var(--opacity-0));
+
+  span {
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-0);
+    line-height: var(--line-height-0);
+    border-radius: var(--radius-0);
+    opacity: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--distance-1);
+
+    ng-icon {
+      display: block;
+    }
+
+    &:has(ng-icon) {
+      padding-left: var(--distance-4);
+    }
+  }
+
+  label {
+    user-select: none;
+    text-align: center;
+
+    input {
+      position: absolute;
+      left: 0;
+      width: 0;
+      opacity: 0;
+    }
+
+    input:focus + span {
+      background-color: rgb(from var(--col-selected) r g b / var(--opacity-0));
+    }
+
+    input:checked + span {
+      background-color: var(--col-selected);
+      color: var(--col-text);
+    }
+  }
+}
+
+.values {
+  padding: var(--pad);
+
+  &.small {
+    --pad: var(--distance-0);
+
+    span {
+      padding: calc(var(--distance-1) - var(--pad)) var(--distance-4);
+      line-height: var(--line-height-0);
+      font-size: var(--font-size-0);
+    }
+  }
+  &.medium {
+    --pad: var(--distance-1);
+
+    span {
+      line-height: var(--line-height-1);
+      font-size: var(--font-size-1);
+      padding: calc(var(--distance-2) - var(--pad)) var(--distance-4);
+    }
+  }
+  &.big {
+    --pad: var(--distance-1);
+
+    span {
+      line-height: var(--line-height-1);
+      font-size: var(--font-size-1);
+      padding: calc(var(--distance-3) - var(--pad)) var(--distance-5);
+    }
+  }
+
+  &.disabled {
+    opacity: var(--opacity-1);
+
+    label {
+      cursor: not-allowed;
+    }
+  }
+  &:not(.disabled) label {
+    cursor: pointer;
+  }
+}

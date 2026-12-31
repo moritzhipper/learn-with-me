@@ -1,0 +1,12 @@
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--distance-5);
+}
+
+.modal-triggers {
+  margin-top: var(--distance-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--distance-4);
+}

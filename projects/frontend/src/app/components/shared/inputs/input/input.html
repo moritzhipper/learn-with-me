@@ -1,0 +1,31 @@
+@if (label(); as label) {
+  <label>
+    <span>
+      @if (icon(); as icon) {
+        <ng-icon [svg]="icon" />
+      }
+
+      {{ label }}
+      @if (!required()) {
+        (optional)
+      }
+
+      @if (showErrorI()) {
+        <ng-icon [svg]="warningIcon" class="warn" />
+      }
+    </span>
+  </label>
+  <ng-container *ngTemplateOutlet="inputTemplate" />
+} @else {
+  <ng-container *ngTemplateOutlet="inputTemplate" />
+}
+
+<ng-template #inputTemplate>
+  <input
+    [class]="variant()"
+    [type]="type()"
+    (input)="value.set($event.target.value)"
+    [value]="value()"
+    [placeholder]="placeholder()"
+  />
+</ng-template>

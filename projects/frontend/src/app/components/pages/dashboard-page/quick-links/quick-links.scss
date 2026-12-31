@@ -2,31 +2,39 @@
   display: contents;
 }
 .quick-link {
-  display: flex;
-  align-items: center;
   position: relative;
   border-radius: var(--radius-2);
   font-weight: var(--font-weight-bold);
-  padding: var(--distance-3) 60px var(--distance-3) var(--distance-6);
+  padding: var(--distance-3) var(--distance-6);
   overflow: hidden;
   min-width: max-content;
   line-height: var(--line-height-1);
   font-size: var(--font-size-1);
+  text-align: center;
 
   &:not(.stats) {
-    background-color: rgb(from var(--col-primary) r g b / var(--opacity-0));
+    background-color: rgb(from var(--col-accent) r g b / var(--opacity-1));
   }
 
   &.stats {
-    background-color: rgb(from var(--col-accent-2) r g b / var(--opacity-0));
+    background-color: rgb(from var(--col-accent-2) r g b / var(--opacity-1));
+  }
+
+  span {
+    position: relative;
+    display: block;
+    z-index: 5;
   }
 
   ng-icon {
+    display: block;
     position: absolute;
     right: -10px;
     top: -20px;
     width: 60px;
     height: 60px;
     opacity: var(--opacity-1);
+    z-index: 0;
+    color: var(--col-bg);
   }
 }

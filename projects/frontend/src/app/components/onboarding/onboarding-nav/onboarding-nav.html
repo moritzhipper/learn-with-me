@@ -1,8 +1,11 @@
-<button class="big back" [disabled]="activePage() === 0" (click)="back()">Back</button>
+<button liz-button="tertiary" class="back" [disabled]="activePage() === 0" (click)="back()">
+  Back
+</button>
+
 <button
-  class="big next"
+  class="next"
+  [liz-button]="activePage() === pageCount() - 1 ? 'primary' : 'secondary'"
   [disabled]="disableNext()"
-  [class.primary]="activePage() === pageCount() - 1"
   (click)="next()"
 >
   @let index = activePage();

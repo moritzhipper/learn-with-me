@@ -12,8 +12,8 @@
           Dive in directly with a pre-made bank from the community or create your own.
         </p>
         <p #animItem>
-          <strong> Cards are also created for every translation you make.</strong> Practice those to
-          build a vocabulary that fits your everyday life.
+          <strong>The built in translator creates cards for every translation you make.</strong>
+          Practice those to build a vocabulary that fits you best.
         </p>
       }
       @case (2) {
@@ -35,23 +35,19 @@
         <p #animItem>
           Add the
           <strong> language you speak </strong>
-          and the <strong> language you want to learn </strong> so you ar eready to go.
+          and the <strong> language you want to learn </strong> and you are ready to go.
         </p>
         <form #animItem>
-          <label>
-            <span>
-              <ng-icon [svg]="icons.speakLanguageIcon" />
-              Speaking
-            </span>
-            <input class="dark" type="text" [formField]="languageForm.speaking" />
-          </label>
-          <label>
-            <span>
-              <ng-icon [svg]="icons.learnLanguageIcon" />
-              Learning
-            </span>
-            <input class="dark" type="text" [formField]="languageForm.learning" />
-          </label>
+          <liz-input
+            [icon]="icons.speakLanguageIcon"
+            label="Speaking"
+            [formField]="languageForm.speaking"
+          />
+          <liz-input
+            [icon]="icons.learnLanguageIcon"
+            label="Learning"
+            [formField]="languageForm.learning"
+          />
         </form>
       }
     }

@@ -1,0 +1,86 @@
+<form [formRoot]="form" class="modal" lizAnimDelayWrapper applyClass="fly-in-y">
+  <div class="learnables" #animItem>
+    @for (learnable of form.learnables; track learnable; let i = $index) {
+      <div class="learnable">
+        <liz-radio
+          id="type-{{ i }}"
+          [formField]="learnable.type"
+          [config]="[
+            { value: 'word', label: 'Word' },
+            { value: 'phrase', label: 'Phrase' }
+          ]"
+        />
+        <button
+          liz-button="tertiary"
+          type="button"
+          size="small"
+          class="remove"
+          (click)="removeLearnable(learnable.id().value())"
+        >
+          <ng-icon [svg]="icons.removeIcon" size="20" />
+        </button>
+        <div class="fake-card wide">
+          <input
+            id="lexeme-{{ i }}"
+            type="text"
+            [formField]="learnable.lexeme"
+            class="lexeme"
+            placeholder="lexeme"
+          />
+          <input
+            id="translation-{{ i }}"
+            type="text"
+            [formField]="learnable.translation"
+            class="translation"
+            placeholder="translation"
+          />
+          <input
+            type="text"
+            id="notes-{{ i }}"
+            [formField]="learnable.notes"
+            class="notes"
+            placeholder="notes"
+          />
+        </div>
+      </div>
+    } @empty {
+      <div class="empty">
+        Press the plus button to add one or select one in the overview and then open this to edit
+      </div>
+    }
+  </div>
+
+  <div class="navigation">
+    <div class="info">
+      <p>
+        @let deletedCount = changes().deleteIDs.length;
+        @if (deletedCount) {
+          <strong>
+            {{ deletedCount }}
+          </strong>
+          cards will be deleted
+        }
+      </p>
+    </div>
+    @if (!singleEdit()) {
+      <button
+        type="button"
+        liz-button="tertiary"
+        size="small"
+        (click)="addLearnable()"
+        [disabled]="form().invalid()"
+        class="add"
+        #animItem
+      >
+        Add
+        <ng-icon [svg]="icons.addIcon" />
+      </button>
+    }
+    <button liz-button="secondary" type="button" class="cancel" #animItem (click)="cancel()">
+      Cancel
+    </button>
+    <button type="submit" liz-button #animItem [disabled]="form().invalid()">
+      Save
+    </button>
+  </div>
+</form>

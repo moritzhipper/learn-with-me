@@ -14,13 +14,13 @@ export type BubbleConfig =
   'magic' | 'translate' | 'remove' | 'bulk-edit' | 'move' | 'trash' | 'checkbox-multiple'
 
 @Component({
-  selector: 'app-bubble',
+  selector: 'liz-bubble',
   imports: [NgIcon],
   templateUrl: './bubble.html',
   styleUrl: './bubble.scss',
   host: {
     '[animate.enter]': '`fly-in-bubble-${animateIndex()}`',
-    '[animate.leave]': '`fly-out-bubble-${animateIndex()}`'
+    '[animate.leave]': '`fly-out-bubble`'
   }
 })
 export class Bubble {

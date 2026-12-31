@@ -1,0 +1,7 @@
+@if (backLink(); as link) {
+  <liz-header-link eyebrow [label]="backLinkText() || 'back'" [route]="link" />
+}
+<h1 [class]="textSize()">{{ title() }}</h1>
+<div class="content">
+  <ng-content />
+</div>

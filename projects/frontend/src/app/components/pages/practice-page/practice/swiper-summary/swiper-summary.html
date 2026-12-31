@@ -1,0 +1,35 @@
+@let sum = summary();
+<liz-swiper-page-layout>
+  <div swiper-top class="overview" lizAnimDelayWrapper applyClass="pop-in">
+    <liz-practice-rating-indicator [rating]="sum.rating" showNotEven #animItem />
+
+    <div class="rating" #animItem>
+      <p class="size-4 bold header">{{ subHeader[sum.rating] }}</p>
+      <liz-practice-stats [guesses]="sum.guesses" class="text size-1 light" />
+    </div>
+  </div>
+  <div swiper-navigation class="smooth-in">
+    @if (sum.rating !== 'excellent') {
+      <liz-info-card>
+        Continue with the {{ sum.guesses.unanswered + sum.guesses.wrong }} cards you didn't get
+        right to improve your score.
+      </liz-info-card>
+    }
+    @if (sum.rating === 'excellent') {
+      <button class="big primary has-icon full" (click)="finish.emit()">
+        Finish <ng-icon [svg]="icons.practiceFinishIcon" />
+      </button>
+    } @else if (sum.rating === 'good') {
+      <button liz-button="secondary" (click)="continue.emit()">Continue</button>
+      <button liz-button (click)="finish.emit()">
+        Finish <ng-icon [svg]="icons.practiceFinishIcon" />
+      </button>
+    } @else {
+      <!-- bad rating -->
+      <button liz-button="warn" (click)="finish.emit()">Finish</button>
+      <button liz-button (click)="continue.emit()">
+        Continue <ng-icon [svg]="icons.practiceSpeedIcon" />
+      </button>
+    }
+  </div>
+</liz-swiper-page-layout>

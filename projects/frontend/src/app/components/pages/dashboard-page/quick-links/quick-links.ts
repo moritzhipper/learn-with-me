@@ -10,7 +10,7 @@ import {
 } from '../../../../icon-registry'
 import { ModalService } from '../../../../services/modal-service'
 import { LearnablesStore } from '../../../../store/learnables-store'
-import { ConfirmationType } from '../../../shared/forms/bulk-add-comp/bulk-edit-comp'
+import { BulkEditForm } from '../../../shared/forms/bulk-edit-form/bulk-edit-form'
 
 type QuickLinkType = 'create' | 'community' | 'generate' | 'translate' | 'stats'
 
@@ -33,7 +33,7 @@ export class QuickLinks {
   readonly modalService = inject(ModalService)
 
   async createCards() {
-    const result = await this.modalService.open<ConfirmationType>('bulk-edit')
+    const result = await this.modalService.openComp(BulkEditForm)
     if (result.type !== 'confirm') return
     this.ls.importCards(result.value.add)
   }

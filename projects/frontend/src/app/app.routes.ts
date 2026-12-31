@@ -1,11 +1,12 @@
 import { Routes } from '@angular/router'
 import { Onboarding } from './components/onboarding/onboarding/onboarding'
-import { AboutPageComp } from './components/pages/about-page-comp/about-page-comp'
+import { AboutPage } from './components/pages/about-page/about-page'
 import { CardsPage } from './components/pages/cards-page/cards-page'
 import { UserCollectionPage } from './components/pages/cards-page/user-collection-page/user-collection-page'
 import { DashboardPage } from './components/pages/dashboard-page/dashboard-page'
-import { PracticeComp } from './components/pages/practice-page-comp/practice-page-comp'
-import { SettingsComp } from './components/pages/settings-page-comp/settings-page-comp'
+import { DesignPage } from './components/pages/design-page/design-page'
+import { PracticePage } from './components/pages/practice-page/practice-page'
+import { SettingsPage } from './components/pages/settings-page/settings-page'
 import { StatsPage } from './components/pages/stats-page/stats-page'
 import { hasCardsGuard } from './guards/has-cards-guard'
 import { onboardedGuard } from './guards/is-onboarded-guard'
@@ -26,9 +27,13 @@ export const routes: Routes = [
   {
     path: 'about',
     title: 'LinogLizard | Hi',
-    component: AboutPageComp
+    component: AboutPage
   },
-
+  {
+    path: 'design',
+    title: 'LinogLizard | Design',
+    component: DesignPage
+  },
   {
     path: '',
     canActivate: [onboardedGuard.is],
@@ -48,7 +53,7 @@ export const routes: Routes = [
             component: UserCollectionPage
           },
           {
-            component: PracticeComp,
+            component: PracticePage,
             path: 'practice',
             title: 'lingolizard | Practice'
           },
@@ -60,15 +65,13 @@ export const routes: Routes = [
         ]
       },
       {
-        component: SettingsComp,
+        component: SettingsPage,
         path: 'settings',
         title: 'lingolizard | Settings'
       },
       {
         loadComponent: () =>
-          import('./components/pages/translate-page-comp/translate-page-comp').then(
-            (m) => m.TranslatePageComp
-          ),
+          import('./components/pages/translate-page/translate-page').then((m) => m.TranslatePage),
         path: 'translate',
         title: 'lingolizard | Translate'
       },
@@ -79,21 +82,19 @@ export const routes: Routes = [
           {
             path: '',
             loadComponent: () =>
-              import('./components/pages/share-page-comp/share-page-comp').then(
-                (m) => m.SharePageComp
-              )
+              import('./components/pages/share-page/share-page').then((m) => m.SharePage)
           },
           {
             path: 'explore',
             loadComponent: () =>
-              import('./components/pages/share-page-comp/explore-page-comp/explore-page-comp').then(
-                (m) => m.ExplorePageComp
+              import('./components/pages/share-page/explore-page/explore-page').then(
+                (m) => m.ExplorePage
               )
           },
           {
             path: 'bank/:id',
             loadComponent: () =>
-              import('./components/pages/share-page-comp/shared-collection-page/shared-bank-page').then(
+              import('./components/pages/share-page/shared-collection-page/shared-bank-page').then(
                 (m) => m.SharedBankPage
               )
           }

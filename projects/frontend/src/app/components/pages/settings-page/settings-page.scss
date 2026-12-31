@@ -1,0 +1,31 @@
+@use '../../../../style/mixins.scss' as *;
+
+liz-settings-item {
+  border: 1px solid rgb(from var(--col-text) r g b / var(--opacity-0));
+  border-radius: var(--radius-2);
+  background-color: var(--col-bg);
+}
+
+h2.banks {
+  display: flex;
+  flex-direction: row;
+  gap: var(--distance-2);
+}
+
+.action-items {
+  display: flex;
+  gap: var(--distance-2);
+  overflow-x: auto;
+}
+
+.items {
+  display: grid;
+  gap: var(--distance-2);
+  grid-template-columns: var(--grid-auto-columns);
+}
+
+@include isPhone() {
+  .items {
+    grid-template-columns: 1fr;
+  }
+}
