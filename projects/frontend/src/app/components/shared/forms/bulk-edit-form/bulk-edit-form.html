@@ -11,9 +11,8 @@
           ]"
         />
         <button
-          liz-button
+          liz-button="tertiary"
           type="button"
-          variant="tertiary"
           size="small"
           class="remove"
           (click)="removeLearnable(learnable.id().value())"
@@ -66,9 +65,8 @@
     @if (!singleEdit()) {
       <button
         type="button"
-        liz-button
+        liz-button="tertiary"
         size="small"
-        variant="tertiary"
         (click)="addLearnable()"
         [disabled]="form().invalid()"
         class="add"
@@ -78,10 +76,10 @@
         <ng-icon [svg]="icons.addIcon" />
       </button>
     }
-    <button liz-button variant="secondary" type="button" #animItem (click)="cancel()">
+    <button liz-button="secondary" type="button" class="cancel" #animItem (click)="cancel()">
       Cancel
     </button>
-    <button type="submit" liz-button variant="primary" #animItem [disabled]="form().invalid()">
+    <button type="submit" liz-button #animItem [disabled]="form().invalid()">
       Save
     </button>
   </div>

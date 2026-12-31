@@ -16,16 +16,15 @@
   <p class="size-0">{{ b.createdAt | date: 'mediumDate' }}</p>
 </div>
 
-<button liz-button size="medium" variant="warn" (click)="delete.emit()">Delete</button>
-<button liz-button size="medium" variant="tertiary" class="download" (click)="download.emit()">
+<button liz-button="warn" size="medium" (click)="delete.emit()">Delete</button>
+<button liz-button="tertiary" size="medium" class="download" (click)="download.emit()">
   Download
 </button>
-<button liz-button size="medium" variant="tertiary" (click)="edit.emit()">Edit</button>
+<button liz-button="tertiary" size="medium" (click)="edit.emit()">Edit</button>
 <button
   class="activate"
-  liz-button
+  [liz-button]="isActive() ? 'primary' : 'tertiary'"
   size="medium"
-  [variant]="isActive() ? 'primary' : 'tertiary'"
   (click)="setActive.emit()"
 >
   @if (isActive()) {

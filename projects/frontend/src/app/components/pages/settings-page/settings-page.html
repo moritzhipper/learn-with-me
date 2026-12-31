@@ -3,10 +3,10 @@
   <h2 class="indent first banks">
     <span class="mr-auto"> My Banks </span>
 
-    <button liz-button variant="tertiary" size="small">
+    <button liz-button="tertiary" size="small">
       Import <ng-icon [svg]="icons.uploadIcon" />
     </button>
-    <button liz-button variant="tertiary" size="small" (click)="createNewBank()">
+    <button liz-button="tertiary" size="small" (click)="createNewBank()">
       Create <ng-icon [svg]="icons.addIcon" />
     </button>
   </h2>
@@ -45,7 +45,7 @@
       <p class="description">
         Delete all of your data from this device. Data you shared with the community will remain.
       </p>
-      <button action liz-button variant="warn" (click)="reset()">Reset all data</button>
+      <button action liz-button="warn" (click)="reset()">Reset all data</button>
     </liz-settings-item>
     @if (isProduction === false) {
       <liz-settings-item header="Debug">

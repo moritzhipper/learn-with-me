@@ -13,6 +13,10 @@ type LizVariantButton = LizVariantBase | 'tertiary' | 'warn'
   }
 })
 export class Button {
-  readonly variant = input<LizVariantButton>('primary')
+  readonly variant = input<LizVariantButton, LizVariantButton | ''>('primary', {
+    alias: 'liz-button',
+    transform: (value) => value || 'primary'
+  })
+
   readonly size = input<LizSize>('big')
 }

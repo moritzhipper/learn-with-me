@@ -20,13 +20,13 @@
         Finish <ng-icon [svg]="icons.practiceFinishIcon" />
       </button>
     } @else if (sum.rating === 'good') {
-      <button liz-button variant="secondary" (click)="continue.emit()">Continue</button>
+      <button liz-button="secondary" (click)="continue.emit()">Continue</button>
       <button liz-button (click)="finish.emit()">
         Finish <ng-icon [svg]="icons.practiceFinishIcon" />
       </button>
     } @else {
       <!-- bad rating -->
-      <button liz-button variant="warn" (click)="finish.emit()">Finish</button>
+      <button liz-button="warn" (click)="finish.emit()">Finish</button>
       <button liz-button (click)="continue.emit()">
         Continue <ng-icon [svg]="icons.practiceSpeedIcon" />
       </button>

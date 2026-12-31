@@ -11,8 +11,7 @@
       <div class="full-width-scroll action-buttons" #animItem>
         @if (selectedCollection()) {
           <button
-            liz-button
-            variant="tertiary"
+            liz-button="tertiary"
             size="medium"
             (click)="selectedCollection.set(null)"
             class="header-action all"
@@ -22,8 +21,7 @@
           </button>
         } @else {
           <button
-            liz-button
-            variant="tertiary"
+            liz-button="tertiary"
             size="medium"
             (click)="import(ban)"
           >
@@ -32,16 +30,14 @@
           </button>
           <button
             (click)="copyLink(ban)"
-            liz-button
-            variant="tertiary"
+            liz-button="tertiary"
             size="medium"
           >
             Copy link
             <ng-icon [svg]="icons.copyIcon" />
           </button>
           <button
-            liz-button
-            variant="tertiary"
+            liz-button="tertiary"
             size="medium"
             (click)="download(ban)"
           >
@@ -52,8 +48,7 @@
             <div class="flexible-flex-separator ml-auto"></div>
             @for (coll of ban.collections; track coll.id) {
               <button
-                liz-button
-                variant="tertiary"
+                liz-button="tertiary"
                 size="medium"
                 class="coll"
                 (click)="selectedCollection.set(coll)"

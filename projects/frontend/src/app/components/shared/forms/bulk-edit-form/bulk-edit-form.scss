@@ -54,7 +54,7 @@ form {
     }
 
     .cancel {
-      grid-area: 2 / 1 / 3 / 3;
+      grid-area: 2 / 1 / 3 / 2;
     }
 
     .add {
@@ -85,6 +85,8 @@ form {
     overflow: hidden;
 
     input {
+      background-color: transparent;
+      border: none;
       width: 100%;
       box-sizing: border-box;
       outline: none;

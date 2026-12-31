@@ -27,8 +27,7 @@
     <div class="action-buttons full-width-scroll" #animItem>
       @let noSortedCards = sortedCards().length === 0;
       <button
-        liz-button
-        variant="tertiary"
+        liz-button="tertiary"
         size="medium"
         (click)="practice()"
         [disabled]="noSortedCards && collection()"
@@ -39,8 +38,7 @@
 
       @if (collection(); as coll) {
         <button
-          liz-button
-          variant="tertiary"
+          liz-button="tertiary"
           size="medium"
           (click)="share()"
           [disabled]="noSortedCards"
@@ -49,8 +47,7 @@
           <ng-icon [svg]="icons.shareIcon" />
         </button>
         <button
-          liz-button
-          variant="tertiary"
+          liz-button="tertiary"
           size="medium"
           (click)="renameCollection(coll)"
         >
@@ -58,8 +55,7 @@
           <ng-icon [svg]="icons.editIcon" />
         </button>
         <button
-          liz-button
-          variant="tertiary"
+          liz-button="tertiary"
           size="medium"
           (click)="export(coll.id)"
           [disabled]="noSortedCards"
@@ -69,8 +65,7 @@
         </button>
         <div class="flexible-flex-separator"></div>
         <button
-          liz-button
-          variant="warn"
+          liz-button="warn"
           size="medium"
           class="ml-auto"
           (click)="deleteCollection(coll)"
