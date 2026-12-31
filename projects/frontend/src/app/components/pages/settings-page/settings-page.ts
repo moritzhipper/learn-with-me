@@ -86,8 +86,11 @@ export class SettingsPage {
     })
 
     if (result.type !== 'confirm') return
+
     this.ls.reset()
     this._settingsS.reset()
+    debugger
+
     this.router.navigate(['/'])
   }
 

@@ -1,4 +1,4 @@
-import { Component, input, output, signal } from '@angular/core'
+import { Component, input, output } from '@angular/core'
 import { AnimDelayWrapper } from '../../../../directives/anim-delay-wrapper'
 import { Button } from '../../inputs/button/button'
 
@@ -14,6 +14,4 @@ export class BaseForm {
   readonly cancelLabel = input<string>('Cancel')
 
   readonly cancel = output<void>()
-
-  readonly confirmDisabled = signal<boolean>(false)
 }

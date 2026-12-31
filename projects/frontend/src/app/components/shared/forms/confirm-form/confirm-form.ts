@@ -1,12 +1,12 @@
-import { Component, input } from '@angular/core'
-import { ReactiveFormsModule } from '@angular/forms'
+import { Component, input, signal } from '@angular/core'
+import { form, FormRoot } from '@angular/forms/signals'
 import { InfoCard } from '../../info-card/info-card'
 import { BaseForm } from '../base-form/base-form'
 import { BaseModalForm } from '../base-modal-form'
 
 @Component({
   selector: 'liz-confirm-form',
-  imports: [ReactiveFormsModule, BaseForm, InfoCard],
+  imports: [BaseForm, InfoCard, FormRoot],
   templateUrl: './confirm-form.html'
 })
 export class ConfirmForm extends BaseModalForm<true> {
@@ -15,5 +15,6 @@ export class ConfirmForm extends BaseModalForm<true> {
   info = input<string>()
   description = input<string>()
   label = input<string>('Confirm')
-  form = null
+
+  form = form(signal<true>(true), this.bindConfirm())
 }

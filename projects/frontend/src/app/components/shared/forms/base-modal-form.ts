@@ -1,4 +1,4 @@
-import { afterNextRender, afterRenderEffect, Directive, output, viewChild } from '@angular/core'
+import { afterNextRender, Directive, output, viewChild } from '@angular/core'
 import { FieldTree, FormOptions } from '@angular/forms/signals'
 import { BaseForm } from './base-form/base-form'
 import { ModalResult } from './modal-types'
@@ -9,7 +9,7 @@ import { ModalResult } from './modal-types'
 @Directive()
 export abstract class BaseModalForm<ReturnT> {
   readonly resolve = output<ModalResult<ReturnT>>()
-  abstract form: FieldTree<unknown> | null
+  abstract form: FieldTree<unknown>
 
   private readonly formComp = viewChild(BaseForm)
 
@@ -21,14 +21,6 @@ export abstract class BaseModalForm<ReturnT> {
       formComp.cancel.subscribe(() => {
         this.resolve.emit({ type: 'cancel' })
       })
-    })
-
-    afterRenderEffect(() => {
-      const formComp = this.formComp()
-      const form = this.form
-      if (!formComp || !form) return
-
-      formComp.confirmDisabled.set(form().invalid())
     })
   }
 

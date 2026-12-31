@@ -1,9 +1,4 @@
-<form
-  liz-base-form
-  (ngSubmit)="confirm(true)"
-  [header]="message() ?? 'Confirm'"
-  [confirmLabel]="label()"
->
+<form liz-base-form [formRoot]="form" [header]="message() ?? 'Confirm'" [confirmLabel]="label()">
   @if (description(); as des) {
     <p form-description>
       {{ des }}
