@@ -1,15 +1,3 @@
-label,
-.collections {
-  grid-column: span 2;
-}
-label {
-}
-
-input.create.selected {
-  color: var(--col-bg);
-  background-color: var(--col-primary);
-}
-
 .collections {
   border-radius: var(--distance-2);
   display: flex;

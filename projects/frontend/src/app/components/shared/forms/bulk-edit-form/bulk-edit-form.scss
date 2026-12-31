@@ -69,11 +69,6 @@ form {
   grid-template-columns: 2fr 1fr;
 
   .remove {
-    ng-icon {
-      display: block;
-    }
-
-    border-radius: var(--radius-1);
     place-self: center end;
   }
 

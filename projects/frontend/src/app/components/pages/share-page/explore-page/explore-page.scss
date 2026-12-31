@@ -24,18 +24,10 @@
   .params-config {
     display: flex;
     grid-template-columns: 1fr auto;
-
-    .change {
-      flex: 1;
-    }
   }
 }
 @include isDesktop() {
   .params-config {
     display: flex;
-
-    .change {
-      margin-left: auto;
-    }
   }
 }

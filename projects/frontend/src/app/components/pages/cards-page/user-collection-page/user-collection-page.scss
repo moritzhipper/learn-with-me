@@ -1,25 +1,9 @@
 @use '../../../../../style/mixins' as *;
 
-.sub-title {
-  display: grid;
-  position: relative;
-  width: fit-content;
-
-  liz-practice-rating-indicator {
-    position: absolute;
-    place-self: center;
-    opacity: var(--opacity-1);
-  }
-}
-
 .action-buttons {
   display: flex;
   gap: var(--distance-4);
   align-items: center;
-
-  button.remove {
-    background-color: rgb(from var(--col-warning) r g b / var(--opacity-0));
-  }
 }
 
 liz-practice-rating-indicator {
