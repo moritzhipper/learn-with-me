@@ -1,8 +1,11 @@
-<h2>{{ title() }}</h2>
+<h2 class="indent first">{{ title() }}</h2>
+<ng-content />
 @for (section of sections(); track section) {
   <section>
-    <h3 class="size-0 light">{{ section.title() }}</h3>
     <div class="elements">
+      @if (section.title(); as secTitle) {
+        <h3 class="size-0 light">{{ secTitle }}</h3>
+      }
       <ng-container [ngTemplateOutlet]="section.content()" />
     </div>
   </section>

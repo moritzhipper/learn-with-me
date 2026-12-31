@@ -6,6 +6,6 @@ import { Component, input, TemplateRef, viewChild } from '@angular/core'
   template: '<ng-template><ng-content /></ng-template>'
 })
 export class DesignSection {
-  readonly title = input.required<string>()
+  readonly title = input<string>()
   readonly content = viewChild.required<TemplateRef<unknown>>(TemplateRef)
 }

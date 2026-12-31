@@ -1,17 +1,22 @@
 section {
-  h3 {
-    margin-left: var(--distance-3);
-    margin-top: var(--distance-4);
-  }
   .elements {
+    margin-top: var(--distance-3);
     position: relative;
     background-color: rgb(from var(--col-accent) r g b / var(--opacity-0));
     border-radius: var(--radius-2);
     gap: var(--distance-4);
-    padding: var(--distance-6);
+    padding: var(--distance-6) var(--distance-5) var(--distance-5) var(--distance-5);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
+
+    h3 {
+      margin: var(--distance-1) var(--distance-3);
+      position: absolute;
+      top: 0;
+      left: 0;
+      color: var(--col-primary);
+    }
   }
 }
