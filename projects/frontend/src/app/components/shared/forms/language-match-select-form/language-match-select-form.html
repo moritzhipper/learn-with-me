@@ -1,12 +1,14 @@
-<form [formRoot]="form" liz-base-form (cancel)="cancel()" header="Select language pair">
+<form [formRoot]="form" liz-base-form header="Select language pair">
   <liz-input
     label="Speaking language"
     [formField]="form.speaking"
     [icon]="icons.speakLanguageIcon"
+    placeholder="All"
   />
   <liz-input
     label="Learning language"
     [formField]="form.learning"
     [icon]="icons.learnLanguageIcon"
+    placeholder="All"
   />
 </form>

@@ -12,6 +12,19 @@ label {
 
     ng-icon {
       display: block;
+
+      &.warn {
+        transition-property: transform, opacity;
+        transition-duration: var(--duration-2);
+        transition-timing-function: var(--overshot);
+        transform: scale(1.7) rotate(10deg) translate(2px, -2px);
+        color: var(--col-warning);
+
+        @starting-style {
+          transform: none;
+          opacity: 0;
+        }
+      }
     }
   }
 }

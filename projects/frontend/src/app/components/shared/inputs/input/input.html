@@ -6,6 +6,13 @@
       }
 
       {{ label }}
+      @if (!required()) {
+        (optional)
+      }
+
+      @if (showErrorI()) {
+        <ng-icon [svg]="warningIcon" class="warn" />
+      }
     </span>
   </label>
   <ng-container *ngTemplateOutlet="inputTemplate" />

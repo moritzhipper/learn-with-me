@@ -1,4 +1,4 @@
-import { Component, effect, input, model } from '@angular/core'
+import { Component, input, model } from '@angular/core'
 import { FormValueControl } from '@angular/forms/signals'
 import { IconType, NgIcon } from '@ng-icons/core'
 import { LizInputOption, LizInputValue, LizSize, LizVariantBase } from '../input-types'
@@ -23,12 +23,5 @@ export class Radio implements FormValueControl<LizInputValue> {
 
   size = input<LizSize>('small')
   variant = input<LizVariantBase>('secondary')
-
   value = model<LizInputValue>(null)
-
-  constructor() {
-    effect(() => {
-      console.log(this.value())
-    })
-  }
 }

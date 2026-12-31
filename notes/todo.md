@@ -2,8 +2,9 @@
 
 ## Disign
 
-- remove now dead styles form comp files
 - make the form buttons also disabled automatically -> form as optional property of baseDirective?
+  - remove manual cancel
+  - make submit disabled automatically
 
 ## Forms
 

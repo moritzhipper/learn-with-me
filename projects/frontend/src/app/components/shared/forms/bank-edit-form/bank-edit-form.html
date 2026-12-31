@@ -1,9 +1,4 @@
-<form
-  [formRoot]="form"
-  liz-base-form
-  (cancel)="cancel()"
-  [header]="preset() ? 'Edit Bank' : 'Create new Bank'"
->
+<form [formRoot]="form" liz-base-form [header]="preset() ? 'Edit Bank' : 'Create new Bank'">
   <liz-input label="Bank name" [formField]="form.name" />
   <liz-input
     label="Speaking language"

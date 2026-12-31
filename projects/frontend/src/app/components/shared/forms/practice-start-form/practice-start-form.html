@@ -1,6 +1,6 @@
 @let conf = config();
 
-<form liz-base-form (cancel)="cancel()" header="Start new Practice" [formRoot]="form">
+<form liz-base-form header="Start new Practice" [formRoot]="form">
   @if (conf.confidence; as confidence) {
     <liz-confidence-stats form-description [confidence]="confidence" />
   }

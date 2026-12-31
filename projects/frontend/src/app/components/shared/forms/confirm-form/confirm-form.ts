@@ -15,4 +15,5 @@ export class ConfirmForm extends BaseModalForm<true> {
   info = input<string>()
   description = input<string>()
   label = input<string>('Confirm')
+  form = null
 }
