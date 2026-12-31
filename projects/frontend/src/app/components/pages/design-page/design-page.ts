@@ -8,9 +8,21 @@ import { LizRadioConfig, Radio } from '../../shared/inputs/radio/radio'
 import { Select } from '../../shared/inputs/select/select'
 import { PageHeader } from '../../shared/page-header/page-header'
 import { PageWrapper } from '../page-wrapper/page-wrapper'
+import { DesignSection } from './design-section/design-section'
+import { DesignShowcase } from './design-showcase/design-showcase'
 
 @Component({
-  imports: [PageHeader, PageWrapper, Button, NgIcon, Radio, Input, Select],
+  imports: [
+    PageHeader,
+    PageWrapper,
+    Button,
+    NgIcon,
+    Radio,
+    Input,
+    Select,
+    DesignShowcase,
+    DesignSection
+  ],
   selector: 'liz-design-page',
   styleUrl: './design-page.scss',
   templateUrl: './design-page.html'

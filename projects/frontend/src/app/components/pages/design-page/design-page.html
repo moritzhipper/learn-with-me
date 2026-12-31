@@ -1,56 +1,64 @@
 <liz-page-wrapper [icon]="icons.designIcon">
   <liz-page-header title="Design" />
 
-  <h2 class="indent first">Buttons</h2>
-  <div class="showcase">
-    <button liz-button size="big">Big</button>
-    <button liz-button size="medium">Medium</button>
-    <button liz-button size="small">Small</button>
-  </div>
-  <div class="showcase">
-    <button liz-button>Primary</button>
-    <button liz-button="secondary">Secondary</button>
-    <button liz-button="tertiary">Tertiary</button>
-    <button liz-button="warn">Warn</button>
-  </div>
-  <div class="showcase">
-    <button liz-button>
-      With icon
-      <ng-icon [svg]="icons.designIcon" />
-    </button>
-  </div>
+  <div class="sections">
+    <liz-design-showcase title="Buttons">
+      <liz-design-section title="Size">
+        <button liz-button size="big">Big</button>
+        <button liz-button size="medium">Medium</button>
+        <button liz-button size="small">Small</button>
+      </liz-design-section>
 
-  <h2 class="indent">Radio</h2>
-  <div class="showcase">
-    <liz-radio value="Option 1" [config]="inputConf" />
-    <liz-radio value="Option 1" size="medium" [config]="inputConf" />
-    <liz-radio value="Option 1" size="big" [config]="inputConf" />
-  </div>
-  <div class="showcase">
-    <liz-radio label="Label text" value="Option 1" [config]="radioConfIcon" />
-  </div>
+      <liz-design-section title="Variants">
+        <button liz-button>Primary</button>
+        <button liz-button="secondary">Secondary</button>
+        <button liz-button="tertiary">Tertiary</button>
+        <button liz-button="warn">Warn</button>
+      </liz-design-section>
+      <liz-design-section title="With Icon">
+        <button liz-button>
+          With icon
+          <ng-icon [svg]="icons.designIcon" />
+        </button>
+      </liz-design-section>
+    </liz-design-showcase>
 
-  <h2 class="indent">Input</h2>
-  <div class="showcase">
-    <liz-input label="Label text" placeholder="Placeholder" />
-  </div>
-  <div class="showcase">
-    <liz-input variant="primary" placeholder="Placeholder" />
-    <liz-input variant="secondary" placeholder="Placeholder" />
-  </div>
+    <liz-design-showcase title="Radio">
+      <liz-design-section title="Size">
+        <liz-radio value="Option 1" [config]="inputConf" />
+        <liz-radio value="Option 1" size="medium" [config]="inputConf" />
+        <liz-radio value="Option 1" size="big" [config]="inputConf" />
+      </liz-design-section>
+      <liz-design-section title="With Label & Icons">
+        <liz-radio label="Label text" value="Option 1" [config]="radioConfIcon" />
+      </liz-design-section>
+    </liz-design-showcase>
 
-  <h2 class="indent">Select</h2>
-  <div class="showcase">
-    <liz-select [config]="inputConf" variant="primary" label="Label text" />
-  </div>
-  <div class="showcase">
-    <liz-select [config]="inputConf" variant="primary" />
-    <liz-select [config]="inputConf" variant="secondary" />
-  </div>
+    <liz-design-showcase title="Input">
+      <liz-design-section title="With Label">
+        <liz-input label="Label text" placeholder="Placeholder" />
+      </liz-design-section>
+      <liz-design-section title="Variants">
+        <liz-input variant="primary" placeholder="Placeholder" />
+        <liz-input variant="secondary" placeholder="Placeholder" />
+      </liz-design-section>
+    </liz-design-showcase>
 
-  <h2>Modals</h2>
-  <div class="showcase">
-    <button liz-button="tertiary" size="small">Open Edit Bank</button>
-    <button liz-button="tertiary" size="small">Open Edit Bank</button>
+    <liz-design-showcase title="Select">
+      <liz-design-section title="With Label">
+        <liz-select [config]="inputConf" variant="primary" label="Label text" />
+      </liz-design-section>
+      <liz-design-section title="Variants">
+        <liz-select [config]="inputConf" variant="primary" />
+        <liz-select [config]="inputConf" variant="secondary" />
+      </liz-design-section>
+    </liz-design-showcase>
+
+    <liz-design-showcase title="Modals">
+      <liz-design-section title="Edit Bank">
+        <button liz-button="tertiary" size="small">Open Edit Bank</button>
+        <button liz-button="tertiary" size="small">Open Edit Bank</button>
+      </liz-design-section>
+    </liz-design-showcase>
   </div>
 </liz-page-wrapper>

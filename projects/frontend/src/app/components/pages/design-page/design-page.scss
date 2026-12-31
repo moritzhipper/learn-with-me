@@ -1,14 +1,5 @@
-.showcase {
-  border: 1px solid var(--col-accent);
-  border-radius: var(--radius-2);
-  gap: var(--distance-4);
-  padding: var(--distance-4);
+.sections {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-
-  &:not(h2 + &) {
-    margin-top: var(--distance-4);
-  }
+  flex-direction: column;
+  gap: var(--distance-5);
 }

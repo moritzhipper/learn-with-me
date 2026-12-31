@@ -1,0 +1,9 @@
+<h2>{{ title() }}</h2>
+@for (section of sections(); track section) {
+  <section>
+    <h3 class="size-0 light">{{ section.title() }}</h3>
+    <div class="elements">
+      <ng-container [ngTemplateOutlet]="section.content()" />
+    </div>
+  </section>
+}

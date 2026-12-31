@@ -56,6 +56,12 @@ h3 {
   > .bold {
     font-weight: var(--font-weight-bold);
   }
+
+  &.normal,
+  > .normal {
+    font-weight: var(--font-weight-normal);
+  }
+
   &.italic,
   > .italic {
     font-style: italic;
